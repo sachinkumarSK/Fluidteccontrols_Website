@@ -15,7 +15,7 @@ export function CategoryCard({
   return (
     <Link
       href={`/products/${category.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-all hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg hover:shadow-foreground/5"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition-all hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg hover:shadow-foreground/5"
     >
       <div className="relative">
         <SmartImage

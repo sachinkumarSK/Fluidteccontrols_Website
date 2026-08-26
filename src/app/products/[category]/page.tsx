@@ -50,8 +50,9 @@ export default async function CategoryPage({
 
   return (
     <>
-      <section className="border-b bg-muted/30">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden border-b bg-muted/40">
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-blueprint-grid-light" />
+        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem>
@@ -116,8 +117,9 @@ export default async function CategoryPage({
         </div>
       </section>
 
-      <section className="border-t bg-muted/30 py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden border-t bg-muted/40 py-16">
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-blueprint-grid-light" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Variants"
             title={`${category.name} we manufacture`}

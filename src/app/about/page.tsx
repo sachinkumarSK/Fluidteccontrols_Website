@@ -15,6 +15,7 @@ import { SectionHeading } from "@/components/section-heading";
 import { SmartImage } from "@/components/smart-image";
 import { CtaBand } from "@/components/cta-band";
 import { Reveal } from "@/components/reveal";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -44,8 +45,9 @@ const certifications = ["ISO 9001:2015", "CE Marking (on request)", "Third-Party
 export default function AboutPage() {
   return (
     <>
-      <section className="border-b bg-muted/30">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden border-b bg-muted/40">
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-blueprint-grid-light" />
+        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center">
             <div>
               <Badge variant="outline">About Fluidteccontrols</Badge>
@@ -75,7 +77,7 @@ export default function AboutPage() {
       {/* Mission & Vision */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-6 md:grid-cols-2">
-          <Reveal className="rounded-2xl border bg-card p-8">
+          <Reveal className="rounded-2xl border bg-card p-8 shadow-sm">
             <span className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
               <Target className="size-5" strokeWidth={1.5} />
             </span>
@@ -87,8 +89,8 @@ export default function AboutPage() {
               premature failure.
             </p>
           </Reveal>
-          <Reveal delay={80} className="rounded-2xl border bg-card p-8">
-            <span className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+          <Reveal delay={80} className="rounded-2xl border bg-card p-8 shadow-sm">
+            <span className="flex size-11 items-center justify-center rounded-xl bg-steel-accent-soft text-steel-accent">
               <ShieldCheck className="size-5" strokeWidth={1.5} />
             </span>
             <h2 className="mt-4 text-lg font-semibold text-foreground">Our Vision</h2>
@@ -102,8 +104,9 @@ export default function AboutPage() {
       </section>
 
       {/* Milestones */}
-      <section className="border-y bg-muted/30 py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden border-y bg-muted/40 py-16">
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-blueprint-grid-light" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Our journey" title="How we got here" />
           <div className="mt-10 space-y-8 border-l pl-8">
             {milestones.map((milestone, i) => (
@@ -134,8 +137,15 @@ export default function AboutPage() {
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {infrastructure.map((item, i) => (
             <Reveal key={item.title} delay={i * 60}>
-              <div className="group h-full rounded-2xl border bg-card p-6 transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-foreground/5">
-                <span className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+              <div className="group h-full rounded-2xl border bg-card p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-foreground/5">
+                <span
+                  className={cn(
+                    "flex size-11 items-center justify-center rounded-xl transition-colors",
+                    i % 2 === 0
+                      ? "bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground"
+                      : "bg-steel-accent-soft text-steel-accent group-hover:bg-steel-accent group-hover:text-steel-accent-foreground",
+                  )}
+                >
                   <item.icon className="size-5" strokeWidth={1.5} />
                 </span>
                 <h3 className="mt-4 text-base font-semibold text-foreground">{item.title}</h3>
@@ -149,8 +159,9 @@ export default function AboutPage() {
       </section>
 
       {/* Certifications */}
-      <section className="border-t bg-muted/30 py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden border-t bg-muted/40 py-16">
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-blueprint-grid-light" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Quality" title="Certifications & testing" align="center" className="mx-auto" />
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             {certifications.map((cert) => (

@@ -37,17 +37,46 @@ IMAGE QUALITY GUIDELINES (applies to every image below)
   look right in both a small thumbnail and a wide banner.
 
 
-1) HOMEPAGE HERO  (1 image)
+1) HOMEPAGE SCROLL SHOWCASES  (4 images)
+-------------------------------------------
+The very first thing visitors see. Four full-screen photo sections, one
+per product line, run right at the top of the homepage before anything
+else. On desktop, each photo opens completely full-screen and shrinks
+down to dock on the left or right (alternating) as the visitor scrolls,
+with that product's specification appearing beside it. (Simpler
+side-by-side layout on mobile/tablet — no scroll effect there.)
+
+Size for all 4: 1920 x 1200 px or larger, landscape — each needs to
+hold up both full-bleed (edge to edge of the screen) and cropped down
+to a narrower side panel, so keep the main subject centered rather
+than close to the left/right edges. These are your "wow" photos —
+whatever best shows off each product line: a finished unit, one
+mid-build, or a hero shot on the shop floor.
+
+File:     images/showcases/hydraulic-cylinders.jpg
+Subject:  Your best hydraulic cylinder shot.
+
+File:     images/showcases/hydraulic-power-packs.jpg
+Subject:  Your best hydraulic power pack shot.
+
+File:     images/showcases/hydraulic-presses.jpg
+Subject:  Your best hydraulic press shot.
+
+File:     images/showcases/special-purpose-machines.jpg
+Subject:  Your best SPM / assembly-line shot.
+
+
+2) HOMEPAGE HERO  (1 image)
 ----------------------------
 File:     images/hero.jpg
 Size:     1600 x 1600 px   (square, 1:1)
-Used on:  Homepage, top-right of the big dark banner
+Used on:  Homepage, top-right of the tagline banner (right after the
+          four showcases above).
 Subject:  Your best single "hero" shot — a finished machine, a
-          cylinder on a test bench, or your factory floor. This is
-          the first image every visitor sees.
+          cylinder on a test bench, or your factory floor.
 
 
-2) PRODUCT CATEGORY PHOTOS  (5 images)
+3) PRODUCT CATEGORY PHOTOS  (5 images)
 -----------------------------------------
 One photo per product line. Each is reused twice automatically (as a
 small thumbnail on the homepage/product grid, and as a wide banner on
@@ -72,7 +101,7 @@ File:     images/categories/quick-die-change-systems.jpg
 Subject:  A quick die change clamp, table, or cart system.
 
 
-3) INDIVIDUAL PRODUCT PHOTOS  (20 images)
+4) INDIVIDUAL PRODUCT PHOTOS  (20 images)
 --------------------------------------------
 One photo per product variant (the specific product page each one
 gets, e.g. "Tie-Rod Cylinders"). Each is reused twice automatically
@@ -112,14 +141,14 @@ variant yet? Leave it out — that one page will keep showing the
 placeholder until you add it, everything else still works.
 
 
-4) ABOUT PAGE  (1 image)
+5) ABOUT PAGE  (1 image)
 --------------------------
 File:     images/about-facility.jpg
 Size:     1600 x 900 px (16:9)
 Subject:  Your factory / workshop floor — the "About Us" page photo.
 
 
-5) CONTACT PAGE  (1 image)
+6) CONTACT PAGE  (1 image)
 -----------------------------
 File:     images/contact-map.jpg
 Size:     1600 x 900 px (16:9)
@@ -130,6 +159,10 @@ Subject:  A map/location graphic for how to find your factory (a
 
 QUICK CHECKLIST
 -----------------
+[ ] images/showcases/hydraulic-cylinders.jpg                        1920x1200
+[ ] images/showcases/hydraulic-power-packs.jpg                      1920x1200
+[ ] images/showcases/hydraulic-presses.jpg                          1920x1200
+[ ] images/showcases/special-purpose-machines.jpg                   1920x1200
 [ ] images/hero.jpg                                                1600x1600
 [ ] images/categories/hydraulic-cylinders.jpg                       1600x900
 [ ] images/categories/hydraulic-power-packs.jpg                     1600x900
@@ -159,6 +192,6 @@ QUICK CHECKLIST
 [ ] images/about-facility.jpg                                       1600x900
 [ ] images/contact-map.jpg                                          1600x900
 
-That's 28 images total for a fully "real" site. You don't have to do
+That's 32 images total for a fully "real" site. You don't have to do
 them all at once — add them whenever you have the photo, in any
 order, and each placeholder swaps out for the real thing on its own.

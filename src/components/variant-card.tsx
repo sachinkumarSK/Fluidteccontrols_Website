@@ -14,7 +14,7 @@ export function VariantCard({
   return (
     <Link
       href={`/products/${categorySlug}/${variant.slug}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border bg-card transition-all hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg hover:shadow-foreground/5 sm:flex-row"
+      className="group flex flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition-all hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg hover:shadow-foreground/5 sm:flex-row"
     >
       <SmartImage
         src={`images/products/${categorySlug}/${variant.slug}`}

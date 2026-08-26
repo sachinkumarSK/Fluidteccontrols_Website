@@ -20,7 +20,15 @@ import { StatsStrip } from "@/components/stats-strip";
 import { CategoryCard } from "@/components/category-card";
 import { CtaBand } from "@/components/cta-band";
 import { Reveal } from "@/components/reveal";
+import { ProductScrollShowcase } from "@/components/product-scroll-showcase";
 import { productCategories } from "@/lib/products-data";
+import { resolveImage } from "@/lib/image-source";
+import { cn } from "@/lib/utils";
+
+// The four categories that read as standalone "machines" — Quick Die
+// Change Systems is deliberately left out, it's more of an accessory
+// system than a machine in its own right.
+const showcaseCategories = productCategories.slice(0, 4);
 
 const categoryIcons: Record<string, React.ComponentType<{ className?: string }>> = {
   "hydraulic-cylinders": MoveVertical,
@@ -90,8 +98,42 @@ const process = [
 ];
 
 export default function Home() {
+  const showcases = showcaseCategories.map((category, i) => {
+    const variant = category.variants[0];
+    return {
+      key: category.slug,
+      imageSrc: resolveImage(`images/showcases/${category.slug}`),
+      imageAlt: variant.name,
+      eyebrow: `Featured — ${category.shortName}`,
+      title: variant.name,
+      description: variant.description,
+      specs: variant.specs.slice(0, 6),
+      href: `/products/${category.slug}/${variant.slug}`,
+      direction: (i % 2 === 0 ? "left" : "right") as "left" | "right",
+      priority: i === 0,
+    };
+  });
+
   return (
     <>
+      {/* Full-screen scroll showcases — one per machine type, alternating sides */}
+      {showcases.map((showcase, i) => (
+        <ProductScrollShowcase
+          key={showcase.key}
+          imageSrc={showcase.imageSrc}
+          imageAlt={showcase.imageAlt}
+          eyebrow={showcase.eyebrow}
+          title={showcase.title}
+          description={showcase.description}
+          specs={showcase.specs}
+          href={showcase.href}
+          direction={showcase.direction}
+          priority={showcase.priority}
+          ctaLabel="View full specifications"
+          className={i > 0 ? "border-t" : undefined}
+        />
+      ))}
+
       {/* Hero */}
       <section className="relative overflow-hidden bg-brand-navy">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-blueprint-grid" />
@@ -200,8 +242,9 @@ export default function Home() {
       </section>
 
       {/* Capabilities */}
-      <section className="border-y bg-muted/30 py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden border-y bg-muted/40 py-20">
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-blueprint-grid-light" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Why Fluidteccontrols"
             title="Built by engineers who also run the shop floor"
@@ -210,8 +253,15 @@ export default function Home() {
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {capabilities.map((item, i) => (
               <Reveal key={item.title} delay={i * 60}>
-                <div className="group h-full rounded-2xl border bg-card p-6 transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-foreground/5">
-                  <span className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                <div className="group h-full rounded-2xl border bg-card p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-foreground/5">
+                  <span
+                    className={cn(
+                      "flex size-11 items-center justify-center rounded-xl transition-colors",
+                      i % 2 === 0
+                        ? "bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground"
+                        : "bg-steel-accent-soft text-steel-accent group-hover:bg-steel-accent group-hover:text-steel-accent-foreground",
+                    )}
+                  >
                     <item.icon className="size-5" strokeWidth={1.5} />
                   </span>
                   <h3 className="mt-4 text-base font-semibold text-foreground">
@@ -257,8 +307,9 @@ export default function Home() {
       </section>
 
       {/* Industries */}
-      <section className="border-y bg-muted/30 py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden border-y bg-muted/40 py-16">
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-blueprint-grid-light" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Industries served"
             title="Deployed across heavy and precision manufacturing"

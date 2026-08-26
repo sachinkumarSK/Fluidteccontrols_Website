@@ -50,7 +50,7 @@ export default function ContactPage() {
       </div>
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[1.1fr_1fr]">
-        <div className="rounded-2xl border bg-card p-6 sm:p-8">
+        <div className="rounded-2xl border bg-card p-6 shadow-sm sm:p-8">
           <ContactForm />
         </div>
 
@@ -63,7 +63,7 @@ export default function ContactPage() {
           />
           <div className="grid gap-6 sm:grid-cols-2">
             {contactDetails.map((detail) => (
-              <div key={detail.title} className="rounded-xl border bg-card p-5">
+              <div key={detail.title} className="rounded-xl border bg-card p-5 shadow-sm">
                 <span className="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
                   <detail.icon className="size-4.5" strokeWidth={1.5} />
                 </span>

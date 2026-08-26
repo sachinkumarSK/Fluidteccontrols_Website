@@ -24,8 +24,9 @@ const categoryIcons: Record<string, React.ComponentType<{ className?: string }>>
 export default function ProductsPage() {
   return (
     <>
-      <section className="border-b bg-muted/30">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden border-b bg-muted/40">
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-blueprint-grid-light" />
+        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Product catalog"
             title="Everything we design, build and test in-house"
