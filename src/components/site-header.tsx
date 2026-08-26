@@ -1,0 +1,219 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  ArrowRight,
+  Gauge,
+  Menu,
+  MoveVertical,
+  Phone,
+  RefreshCw,
+  Settings2,
+  SquareStack,
+} from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/ui/navigation-menu";
+import { LogoMark } from "@/components/logo-mark";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { productCategories } from "@/lib/products-data";
+import { cn } from "@/lib/utils";
+
+const categoryIcons: Record<string, React.ComponentType<{ className?: string }>> = {
+  "hydraulic-cylinders": MoveVertical,
+  "hydraulic-power-packs": Gauge,
+  "hydraulic-presses": SquareStack,
+  "special-purpose-machines": Settings2,
+  "quick-die-change-systems": RefreshCw,
+};
+
+const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+
+export function SiteHeader() {
+  const [mobileOpen, setMobileOpen] = React.useState(false);
+  const [scrolled, setScrolled] = React.useState(false);
+  const pathname = usePathname();
+
+  React.useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <header
+      className={cn(
+        "sticky top-0 z-50 border-b bg-background/85 backdrop-blur transition-shadow duration-300 supports-backdrop-filter:bg-background/70",
+        scrolled ? "border-border shadow-sm" : "border-transparent",
+      )}
+    >
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <Link href="/" className="shrink-0">
+          <LogoMark />
+        </Link>
+
+        <div className="hidden lg:flex lg:items-center lg:gap-1">
+          <NavigationMenu>
+            <NavigationMenuList>
+              <NavigationMenuItem>
+                <NavigationMenuLink
+                  render={<Link href="/" />}
+                  data-active={pathname === "/" ? "true" : undefined}
+                  className="text-sm font-medium data-[active=true]:text-primary"
+                >
+                  Home
+                </NavigationMenuLink>
+              </NavigationMenuItem>
+              <NavigationMenuItem>
+                <NavigationMenuTrigger
+                  className={cn(pathname.startsWith("/products") && "text-primary")}
+                >
+                  Products
+                </NavigationMenuTrigger>
+                <NavigationMenuContent>
+                  <ul className="grid w-[600px] grid-cols-2 gap-1 p-2">
+                    {productCategories.map((category) => {
+                      const Icon = categoryIcons[category.slug] ?? Settings2;
+                      return (
+                        <li key={category.slug}>
+                          <NavigationMenuLink
+                            render={<Link href={`/products/${category.slug}`} />}
+                            className="flex-row items-start gap-3 rounded-lg p-3"
+                          >
+                            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                              <Icon className="size-4.5" />
+                            </span>
+                            <span className="flex flex-col gap-0.5">
+                              <span className="text-sm font-semibold text-foreground">
+                                {category.name}
+                              </span>
+                              <span className="text-xs leading-relaxed text-muted-foreground">
+                                {category.tagline}
+                              </span>
+                            </span>
+                          </NavigationMenuLink>
+                        </li>
+                      );
+                    })}
+                    <li className="col-span-2">
+                      <NavigationMenuLink
+                        render={<Link href="/products" />}
+                        className="justify-center gap-1.5 rounded-lg bg-muted/60 py-2.5 text-sm font-medium text-primary"
+                      >
+                        View all products
+                        <ArrowRight className="size-3.5" />
+                      </NavigationMenuLink>
+                    </li>
+                  </ul>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
+              <NavigationMenuItem>
+                <NavigationMenuLink
+                  render={<Link href="/about" />}
+                  data-active={pathname === "/about" ? "true" : undefined}
+                  className="text-sm font-medium data-[active=true]:text-primary"
+                >
+                  About
+                </NavigationMenuLink>
+              </NavigationMenuItem>
+              <NavigationMenuItem>
+                <NavigationMenuLink
+                  render={<Link href="/contact" />}
+                  data-active={pathname === "/contact" ? "true" : undefined}
+                  className="text-sm font-medium data-[active=true]:text-primary"
+                >
+                  Contact
+                </NavigationMenuLink>
+              </NavigationMenuItem>
+            </NavigationMenuList>
+          </NavigationMenu>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <a
+            href="tel:+911234567890"
+            className="hidden items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground xl:flex"
+          >
+            <Phone className="size-3.5" />
+            +91 12345 67890
+          </a>
+          <ThemeToggle />
+          <Button nativeButton={false} render={<Link href="/contact" />} className="hidden sm:inline-flex">
+            Request a Quote
+          </Button>
+
+          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+            <SheetTrigger render={<Button variant="outline" size="icon" className="lg:hidden" />}>
+              <Menu className="size-4" />
+              <span className="sr-only">Open menu</span>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-[85%] p-0 sm:max-w-sm">
+              <SheetHeader className="border-b">
+                <SheetTitle>
+                  <LogoMark />
+                </SheetTitle>
+              </SheetHeader>
+              <nav className="flex flex-1 flex-col gap-1 overflow-y-auto p-4">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileOpen(false)}
+                    className="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-muted"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+                <div className="mt-2 border-t pt-2">
+                  <p className="px-3 pb-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                    Products
+                  </p>
+                  {productCategories.map((category) => (
+                    <Link
+                      key={category.slug}
+                      href={`/products/${category.slug}`}
+                      onClick={() => setMobileOpen(false)}
+                      className="block rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-muted"
+                    >
+                      {category.name}
+                    </Link>
+                  ))}
+                </div>
+              </nav>
+              <div className="border-t p-4">
+                <Button
+                  nativeButton={false}
+                  render={<Link href="/contact" onClick={() => setMobileOpen(false)} />}
+                  className="w-full"
+                >
+                  Request a Quote
+                </Button>
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </div>
+    </header>
+  );
+}

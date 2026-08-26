@@ -1,0 +1,124 @@
+"use client";
+
+import * as React from "react";
+import { toast } from "sonner";
+import { Loader2, Send } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { productCategories } from "@/lib/products-data";
+import { sendContactEnquiry } from "@/app/actions";
+
+export function ContactForm() {
+  const [submitting, setSubmitting] = React.useState(false);
+  const [productInterest, setProductInterest] = React.useState("");
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    setSubmitting(true);
+
+    const productLabel =
+      productCategories.find((c) => c.slug === productInterest)?.name ??
+      (productInterest === "other" ? "Other / Not sure" : "");
+
+    const result = await sendContactEnquiry({
+      name: String(data.get("name") || ""),
+      company: String(data.get("company") || ""),
+      email: String(data.get("email") || ""),
+      phone: String(data.get("phone") || ""),
+      product: productLabel,
+      message: String(data.get("message") || ""),
+    });
+
+    setSubmitting(false);
+
+    if (result.ok) {
+      toast.success("Enquiry sent", {
+        description: "Our engineering team will get back to you within 48 hours.",
+      });
+      form.reset();
+      setProductInterest("");
+    } else {
+      toast.error("Couldn't send your enquiry", {
+        description: result.error,
+      });
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-5">
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div className="space-y-1.5">
+          <Label htmlFor="name">Full name</Label>
+          <Input id="name" name="name" placeholder="Your name" required />
+        </div>
+        <div className="space-y-1.5">
+          <Label htmlFor="company">Company</Label>
+          <Input id="company" name="company" placeholder="Company name" />
+        </div>
+      </div>
+
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div className="space-y-1.5">
+          <Label htmlFor="email">Email</Label>
+          <Input id="email" name="email" type="email" placeholder="you@company.com" required />
+        </div>
+        <div className="space-y-1.5">
+          <Label htmlFor="phone">Phone</Label>
+          <Input id="phone" name="phone" type="tel" placeholder="+91 12345 67890" />
+        </div>
+      </div>
+
+      <div className="space-y-1.5">
+        <Label htmlFor="product">Product of interest</Label>
+        <Select
+          value={productInterest}
+          onValueChange={(value) => setProductInterest(value ?? "")}
+        >
+          <SelectTrigger id="product" className="w-full">
+            <SelectValue placeholder="Select a product line" />
+          </SelectTrigger>
+          <SelectContent>
+            {productCategories.map((category) => (
+              <SelectItem key={category.slug} value={category.slug}>
+                {category.name}
+              </SelectItem>
+            ))}
+            <SelectItem value="other">Other / Not sure</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+
+      <div className="space-y-1.5">
+        <Label htmlFor="message">Requirement details</Label>
+        <Textarea
+          id="message"
+          name="message"
+          rows={5}
+          placeholder="Tell us about the load, pressure, cycle time, or attach a drawing reference — the more detail, the faster we can quote."
+          required
+        />
+      </div>
+
+      <Button type="submit" size="lg" disabled={submitting} className="w-full gap-2 sm:w-auto">
+        {submitting ? (
+          <Loader2 className="size-4 animate-spin" />
+        ) : (
+          <Send className="size-4" />
+        )}
+        {submitting ? "Sending..." : "Send Enquiry"}
+      </Button>
+    </form>
+  );
+}

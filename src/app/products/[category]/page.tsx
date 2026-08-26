@@ -1,0 +1,139 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Gauge } from "lucide-react";
+
+import { Badge } from "@/components/ui/badge";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+import { SectionHeading } from "@/components/section-heading";
+import { SmartImage } from "@/components/smart-image";
+import { VariantCard } from "@/components/variant-card";
+import { CtaBand } from "@/components/cta-band";
+import { Reveal } from "@/components/reveal";
+import { getCategory, productCategories } from "@/lib/products-data";
+
+type Params = { category: string };
+
+export function generateStaticParams() {
+  return productCategories.map((category) => ({ category: category.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<Params>;
+}): Promise<Metadata> {
+  const { category: slug } = await params;
+  const category = getCategory(slug);
+  if (!category) return {};
+  return {
+    title: category.name,
+    description: category.description,
+  };
+}
+
+export default async function CategoryPage({
+  params,
+}: {
+  params: Promise<Params>;
+}) {
+  const { category: slug } = await params;
+  const category = getCategory(slug);
+  if (!category) notFound();
+
+  return (
+    <>
+      <section className="border-b bg-muted/30">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+          <Breadcrumb>
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink render={<Link href="/products" />}>Products</BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbPage>{category.name}</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+          <div className="mt-6 grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+            <div>
+              <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                {category.name}
+              </h1>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
+                {category.description}
+              </p>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {category.industries.slice(0, 4).map((industry) => (
+                  <Badge key={industry} variant="secondary" className="font-normal">
+                    {industry}
+                  </Badge>
+                ))}
+              </div>
+            </div>
+            <SmartImage
+              src={`images/categories/${category.slug}`}
+              alt={category.name}
+              ratio="video"
+              icon={Gauge}
+              label={category.name}
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1fr]">
+          <div>
+            <h2 className="text-xl font-semibold text-foreground">Overview</h2>
+            <div className="mt-4 space-y-4">
+              {category.overview.map((paragraph, i) => (
+                <p key={i} className="text-sm leading-relaxed text-muted-foreground">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          </div>
+          <div>
+            <h2 className="text-xl font-semibold text-foreground">Capabilities</h2>
+            <ul className="mt-4 space-y-2.5">
+              {category.capabilities.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-sm text-muted-foreground">
+                  <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t bg-muted/30 py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="Variants"
+            title={`${category.name} we manufacture`}
+            description="Each variant is available across the bore, tonnage or capacity range shown — open a variant for the full specification sheet."
+          />
+          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+            {category.variants.map((variant, i) => (
+              <Reveal key={variant.slug} delay={i * 60}>
+                <VariantCard categorySlug={category.slug} variant={variant} />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CtaBand />
+    </>
+  );
+}

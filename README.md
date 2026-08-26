@@ -1,0 +1,109 @@
+# Fluidteccontrols
+
+Marketing & product catalog website for Fluidteccontrols — hydraulic
+cylinders, power packs, presses, special purpose machines (SPM) and quick
+die change systems.
+
+## Stack
+
+- **Next.js 16** (App Router, Turbopack, React 19)
+- **TypeScript**
+- **Tailwind CSS v4**
+- **shadcn/ui** (Base UI primitives under the hood)
+- **next-themes** for the light/dark toggle
+- **sonner** for toast notifications
+
+## Getting started
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build + type check
+npm start        # serve the production build
+```
+
+## Contact form email delivery
+
+The contact form actually sends via [Resend](https://resend.com) (a Server
+Action in [src/app/actions.ts](src/app/actions.ts)) — it isn't just a UI
+mock.
+
+1. Sign up at resend.com and create an API key: https://resend.com/api-keys
+2. Copy `.env.example` to `.env.local` and paste the key into `RESEND_API_KEY`.
+3. Restart `npm run dev`.
+
+That's it — with just the API key, enquiries go out from Resend's shared
+`onboarding@resend.dev` address to `CONTACT_TO_EMAIL`
+(`fluidteccontrols@gmail.com` by default) and are reply-to'd to whoever
+submitted the form, so replying goes straight to the customer. No domain
+verification is required to start.
+
+Once you verify your own domain in Resend
+(https://resend.com/domains), set `CONTACT_FROM_EMAIL` in `.env.local` to
+send from your own address instead, e.g.
+`Fluidteccontrols <enquiries@fluidteccontrols.com>`.
+
+Without `RESEND_API_KEY` set, submissions fail gracefully with a toast
+asking the visitor to call or email directly — the site still builds and
+runs fine, the form just won't deliver until the key is added.
+
+## Where things live
+
+| What | Where |
+|---|---|
+| Product catalog data (categories, variants, specs) | [src/lib/products-data.ts](src/lib/products-data.ts) |
+| Site-wide colors / brand tokens | [src/app/globals.css](src/app/globals.css) — see the `--brand-*` and `--primary` custom properties |
+| Header / nav (incl. the Products mega-menu) | [src/components/site-header.tsx](src/components/site-header.tsx) |
+| Footer | [src/components/site-footer.tsx](src/components/site-footer.tsx) |
+| Homepage | [src/app/page.tsx](src/app/page.tsx) |
+| Product category pages (e.g. `/products/hydraulic-cylinders`) | [src/app/products/[category]/page.tsx](src/app/products/%5Bcategory%5D/page.tsx) — driven entirely by `products-data.ts`, no per-category files needed |
+| Product detail pages (e.g. `/products/hydraulic-cylinders/tie-rod-cylinders`) | [src/app/products/[category]/[slug]/page.tsx](src/app/products/%5Bcategory%5D/%5Bslug%5D/page.tsx) |
+| Contact form UI (sends via the Server Action above) | [src/components/contact-form.tsx](src/components/contact-form.tsx) |
+| Where to drop real photos + exact filenames/sizes needed | [public/images/README.txt](public/images/README.txt) |
+
+## Adding or editing products
+
+Everything under **Products** is generated from the single array in
+`src/lib/products-data.ts`. To add a new variant to an existing category
+(e.g. a new cylinder type), add an entry to that category's `variants`
+array — the listing page and a new detail page at
+`/products/<category>/<new-slug>` appear automatically, including its spec
+table. To add a whole new category, add a new object to
+`productCategories` and give it an icon in the `categoryIcons` maps in
+`site-header.tsx`, `page.tsx` and `products/page.tsx`.
+
+All specs, highlights and applications in there are **placeholder content**
+written to be industry-plausible — replace them with real datasheet values
+before launch.
+
+## Adding real photos
+
+Every image slot on the site renders `<SmartImage />`
+([src/components/smart-image.tsx](src/components/smart-image.tsx)), which
+checks `public/images/...` for a real file at request time and falls back to
+a labeled `<ImagePlaceholder />` if nothing's there yet.
+
+**You don't need to touch any code** — just drop a photo into
+[public/images/](public/images/README.txt) with the exact name that folder's
+`README.txt` lists (e.g. `public/images/hero.jpg`), restart/rebuild, and it
+replaces that placeholder automatically. That file also has the full list of
+every image the site needs, the folder each goes in, and the recommended
+pixel size, plus a checklist to track progress. 28 images cover every slot
+on the site; add them whenever you have the photo, in any order.
+
+## Brand colors
+
+The accent/primary color, dark "brand-navy" sections (hero, CTA bands,
+footer) and their tokens are defined once in `globals.css` under `:root`
+(`--primary`, `--brand-accent`, `--brand-navy`, etc.) and mirrored for dark
+mode under `.dark`. Change the color there and it propagates everywhere.
+
+## Known placeholders to fill in before launch
+
+- Real phone number, address and email (currently placeholder values in
+  `site-header.tsx`, `site-footer.tsx`, `contact/page.tsx`)
+- Product photography in place of every `ImagePlaceholder`
+- Real specifications per product variant in `products-data.ts`
+- `RESEND_API_KEY` env var (see "Contact form email delivery" above) — required for the contact form to actually send
+- Favicon (`src/app/favicon.ico`) is still the default Next.js icon
+- Product photography — see `public/images/README.txt` for the full list and how to add it
