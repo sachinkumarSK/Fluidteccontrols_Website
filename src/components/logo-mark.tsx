@@ -1,4 +1,6 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
+import logo from "../../public/images/fluidteccontrols_logo.png";
 
 export function LogoMark({
   className,
@@ -9,13 +11,8 @@ export function LogoMark({
 }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <span className="relative flex size-8 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
-        <svg viewBox="0 0 24 24" className="size-4.5" fill="none" aria-hidden>
-          <path
-            d="M12 3c1.8 2.6 5 6.7 5 10a5 5 0 1 1-10 0c0-3.3 3.2-7.4 5-10Z"
-            fill="currentColor"
-          />
-        </svg>
+      <span className="relative flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white">
+        <Image src={logo} alt="" className="size-full object-contain p-0.5" />
       </span>
       <span
         className={cn(
