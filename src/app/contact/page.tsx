@@ -15,17 +15,19 @@ const contactDetails = [
   {
     icon: MapPin,
     title: "Factory & Head Office",
-    lines: ["Plot 14, Industrial Estate", "Pune, Maharashtra 411019, India"],
+    lines: ["No SP 49 A, 8th Street,", "3rd Main Road, Ambattur Industrial Estate,","Chennai – 600058."],
+
   },
   {
     icon: Phone,
     title: "Phone",
-    lines: ["+91 12345 67890", "+91 98765 43210"],
+    lines: ["+91 9841727799", "+044 – 26250854 / 48553352"],
+
   },
   {
     icon: Mail,
     title: "Email",
-    lines: ["sales@fluidteccontrols.com", "support@fluidteccontrols.com"],
+    lines: ["fluidteccontrols@gmail.com"],
   },
   {
     icon: Clock,
