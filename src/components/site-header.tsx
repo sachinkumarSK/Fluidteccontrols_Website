@@ -156,7 +156,7 @@ export function SiteHeader() {
             className="hidden items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground xl:flex"
           >
             <Phone className="size-3.5" />
-            +91 12345 67890
+            +91 9841727799
           </a>
           <ThemeToggle />
           <Button nativeButton={false} render={<Link href="/contact" />} className="hidden sm:inline-flex">

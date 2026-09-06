@@ -57,15 +57,17 @@ export function SiteFooter() {
           <ul className="mt-4 space-y-3">
             <li className="flex items-start gap-2.5 text-sm text-brand-navy-muted">
               <MapPin className="mt-0.5 size-4 shrink-0 text-brand-accent" />
-              Plot 14, Industrial Estate, Pune, Maharashtra 411019, India
+              No SP 49 A, 8th Street, <br />
+              3rd Main Road, Ambattur Industrial Estate, <br />
+              Chennai – 600058.
             </li>
             <li className="flex items-center gap-2.5 text-sm text-brand-navy-muted">
               <Phone className="size-4 shrink-0 text-brand-accent" />
-              +91 12345 67890
+              +91 9841727799
             </li>
             <li className="flex items-center gap-2.5 text-sm text-brand-navy-muted">
               <Mail className="size-4 shrink-0 text-brand-accent" />
-              sales@fluidteccontrols.com
+              fluidteccontrols@gmail.com
             </li>
           </ul>
         </div>
