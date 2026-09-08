@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
-import { SmartImage } from "@/components/smart-image";
 import { ContactForm } from "@/components/contact-form";
+import { ContactMap } from "@/components/contact-map";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -57,12 +57,7 @@ export default function ContactPage() {
         </div>
 
         <div className="space-y-8">
-          <SmartImage
-            src="images/contact-map"
-            alt="Map to the Fluidteccontrols factory"
-            ratio="wide"
-            label="Factory location map"
-          />
+          <ContactMap />
           <div className="grid gap-6 sm:grid-cols-2">
             {contactDetails.map((detail) => (
               <div key={detail.title} className="rounded-xl border bg-card p-5 shadow-sm">
