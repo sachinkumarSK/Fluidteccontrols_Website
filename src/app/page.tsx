@@ -116,24 +116,6 @@ export default function Home() {
 
   return (
     <>
-      {/* Full-screen scroll showcases — one per machine type, alternating sides */}
-      {showcases.map((showcase, i) => (
-        <ProductScrollShowcase
-          key={showcase.key}
-          imageSrc={showcase.imageSrc}
-          imageAlt={showcase.imageAlt}
-          eyebrow={showcase.eyebrow}
-          title={showcase.title}
-          description={showcase.description}
-          specs={showcase.specs}
-          href={showcase.href}
-          direction={showcase.direction}
-          priority={showcase.priority}
-          ctaLabel="View full specifications"
-          className={i > 0 ? "border-t" : undefined}
-        />
-      ))}
-
       {/* Hero */}
       <section className="relative overflow-hidden bg-brand-navy">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-blueprint-grid" />
@@ -202,6 +184,24 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
+
+      {/* Full-screen scroll showcases — one per machine type, alternating sides */}
+      {showcases.map((showcase, i) => (
+        <ProductScrollShowcase
+          key={showcase.key}
+          imageSrc={showcase.imageSrc}
+          imageAlt={showcase.imageAlt}
+          eyebrow={showcase.eyebrow}
+          title={showcase.title}
+          description={showcase.description}
+          specs={showcase.specs}
+          href={showcase.href}
+          direction={showcase.direction}
+          priority={showcase.priority}
+          ctaLabel="View full specifications"
+          className={i > 0 ? "border-t" : undefined}
+        />
+      ))}
 
       <StatsStrip />
 
