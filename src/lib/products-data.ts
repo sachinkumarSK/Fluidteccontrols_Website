@@ -706,8 +706,8 @@ export const productCategories: ProductCategory[] = [
     ],
     variants: [
       {
-        slug: "hydraulic-clamping-qdc",
-        name: "Hydraulic Clamping QDC",
+        slug: "hydraulic-die-clamp",
+        name: "Hydraulic DIE Clamp",
         tagline: "Replace T-slot bolting with one-touch hydraulic clamps.",
         description:
           "Hydraulic clamps bolted to the existing bolster replace manual T-slot bolting entirely — the operator triggers all clamps simultaneously from a single control station instead of walking the press bed with a wrench.",
