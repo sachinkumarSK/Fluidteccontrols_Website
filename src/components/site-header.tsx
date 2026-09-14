@@ -152,7 +152,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <a
-            href="tel:+911234567890"
+            href="tel:+91 9841727799"
             className="hidden items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground xl:flex"
           >
             <Phone className="size-3.5" />
