@@ -41,11 +41,11 @@ export function CtaBand({
             size="lg"
             variant="outline"
             nativeButton={false}
-            render={<a href="tel:+911234567890" />}
+            render={<a href="tel:+91 9841727799" />}
             className="gap-2 border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white"
           >
             <Phone className="size-4" />
-            +91 12345 67890
+            +91 9841727799
           </Button>
         </div>
       </div>
