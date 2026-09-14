@@ -200,6 +200,35 @@ export const productCategories: ProductCategory[] = [
           { label: "Seal material", value: "PTFE composite, dual wiper" },
         ],
       },
+      {
+        slug: "billet shearing-cylinders",
+        name: "Billet Shearing Cylinders",
+        tagline: "Designed for Heavy Duty Steel Industries ",
+        description:
+          "Designed for Heavy Duty Steel Industries, these cylinders are built to withstand high temperatures and the rigorous demands of billet shearing operations, ensuring consistent performance and longevity.",
+        highlights: [
+          "Extended rod bearing length for side-load resistance",
+          "Reinforced gland with dual wiper seals",
+          "Matched to press ram speed and dwell requirements",
+          "Available with integrated position transducers",
+        ],
+        applications: [
+          "Stamping & blanking presses",
+          "Deep drawing presses",
+          "Forging presses",
+          "Powder compaction presses",
+        ],
+        specs: [
+          { label: "Bore diameter", value: "63 mm – 750 mm" },
+          { label: "Rod diameter", value: "40 mm – 700 mm" },
+          { label: "Stroke length", value: "Up to 3,000 mm" },
+          { label: "Rated working pressure", value: "320 bar (4,600 psi)" },
+          { label: "Duty cycle", value: "Continuous, 24/7 rated" },
+          { label: "Position feedback", value: "Optional magnetostrictive transducer" },
+          { label: "Mounting styles", value: "Top flange, integrated ram" },
+          { label: "Seal material", value: "PTFE composite, dual wiper" },
+        ],
+      },
     ],
   },
   {
