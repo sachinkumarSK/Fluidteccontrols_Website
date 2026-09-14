@@ -54,7 +54,7 @@ export const productCategories: ProductCategory[] = [
       {
         slug: "solid-barrel-cylinders",
         name: "Solid-Barrel Cylinders",
-        tagline: "The workhorse cylinder for general industrial hydraulics.",
+        tagline: "The Absoulute cylinder for general industrial hydraulics.",
         description:
           "NFPA-interchangeable solid-barrel construction that is fully serviceable in the field — end caps unbolt for seal changes without cutting or re-welding, which keeps machine downtime to a repair, not a replacement.",
         highlights: [
@@ -79,11 +79,11 @@ export const productCategories: ProductCategory[] = [
           { label: "Mounting styles", value: "Top flange, integrated ram" },
           { label: "Seal material", value: "PTFE composite, dual wiper" },
         ],
-      }
+      },
       {
         slug: "tie-rod-cylinders",
         name: "Tie-Rod Cylinders",
-        tagline: "The workhorse cylinder for general industrial hydraulics.",
+        tagline: "The absolute cylinder for general industrial hydraulics.",
         description:
           "NFPA-interchangeable tie-rod construction that is fully serviceable in the field — end caps unbolt for seal changes without cutting or re-welding, which keeps machine downtime to a repair, not a replacement.",
         highlights: [
