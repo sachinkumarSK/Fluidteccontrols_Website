@@ -24,11 +24,12 @@ export const metadata: Metadata = {
 };
 
 const milestones = [
-  { year: "Founded", title: "Started as a hydraulic cylinder job shop", description: "Began building tie-rod and welded-body cylinders for local machine builders." },
-  { year: "Growth", title: "Added power packs & press manufacturing", description: "Expanded into complete hydraulic power packs and H-frame / C-frame press construction." },
-  { year: "Certification", title: "ISO 9001:2015 certified", description: "Formalised our quality management system across design, manufacturing and testing." },
-  { year: "Automation", title: "Special purpose machines & QDC systems", description: "Extended into engineered SPMs and quick die change systems for automotive and press-shop customers." },
-  { year: "Today", title: "Full in-house hydraulic manufacturing", description: "Machining, honing, chrome plating, assembly and testing under a single roof." },
+  { year: "2002 Founded", title: "Started as a hydraulic cylinder job shop", description: "Began building tie-rod and welded-body cylinders for local machine builders." },
+  { year: "2005 Growth", title: "Added power packs & press manufacturing", description: "Expanded into complete hydraulic power packs and H-frame / C-frame press construction." },
+
+  { year: "2010 Automation", title: "Special purpose machines & QDC systems", description: "Extended into engineered SPMs and quick die change systems for automotive and press-shop customers." },
+  { year: "2017 Expansion Era", title: "Improved Infrastructure", description: "Enhanced the company's customer from tamilnadu to pan india region with on time delivery and Onsite installation" },
+  { year: "2026 Today", title: "Full in-house hydraulic manufacturing", description: "Machining, honing, chrome plating, assembly and testing under a single roof." },
 ];
 
 const infrastructure = [
@@ -40,7 +41,7 @@ const infrastructure = [
   { icon: Building2, title: "Assembly Floor", description: "Dedicated bays for press erection, SPM build-up and pre-dispatch trial runs." },
 ];
 
-const certifications = ["ISO 9001:2015", "CE Marking (on request)", "Third-Party Load Test Certification", "Material Test Certificates (MTC)"];
+const certifications = ["CE Marking (on request)", "Third-Party Load Test Certification", "Material Test Certificates (MTC)"];
 
 export default function AboutPage() {
   return (
