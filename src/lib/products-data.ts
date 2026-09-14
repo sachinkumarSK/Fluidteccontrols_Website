@@ -50,7 +50,36 @@ export const productCategories: ProductCategory[] = [
       "Plastics & rubber processing",
       "Marine & offshore",
     ],
-    variants: [
+    variants: [ 
+      {
+        slug: "solid-barrel-cylinders",
+        name: "Solid-Barrel Cylinders",
+        tagline: "The workhorse cylinder for general industrial hydraulics.",
+        description:
+          "NFPA-interchangeable solid-barrel construction that is fully serviceable in the field — end caps unbolt for seal changes without cutting or re-welding, which keeps machine downtime to a repair, not a replacement.",
+        highlights: [
+          "Field-serviceable end caps, no welding required for rebuilds",
+          "NFPA-interchangeable envelope dimensions",
+          "Polyurethane or PTFE seal sets rated for 350 bar",
+          "Stainless tie-rods available for washdown environments",
+        ],
+        applications: [
+          "General industrial machinery",
+          "Material handling equipment",
+          "Agricultural implements",
+          "Test rigs and fixtures",
+        ],
+        specs: [
+          { label: "Bore diameter", value: "63 mm – 750 mm" },
+          { label: "Rod diameter", value: "40 mm – 700 mm" },
+          { label: "Stroke length", value: "Up to 3,000 mm" },
+          { label: "Rated working pressure", value: "320 bar (4,600 psi)" },
+          { label: "Duty cycle", value: "Continuous, 24/7 rated" },
+          { label: "Position feedback", value: "Optional magnetostrictive transducer" },
+          { label: "Mounting styles", value: "Top flange, integrated ram" },
+          { label: "Seal material", value: "PTFE composite, dual wiper" },
+        ],
+      }
       {
         slug: "tie-rod-cylinders",
         name: "Tie-Rod Cylinders",
