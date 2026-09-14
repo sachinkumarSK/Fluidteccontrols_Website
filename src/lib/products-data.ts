@@ -143,8 +143,8 @@ export const productCategories: ProductCategory[] = [
         ],
       },
       {
-        slug: "press-duty-cylinders",
-        name: "Press-Duty Cylinders",
+        slug: "heavy-duty-cylinders",
+        name: "Heavy-Duty Mill Wright Cylinders",
         tagline: "Purpose-built for continuous forming and stamping cycles.",
         description:
           "Reinforced gland design and upgraded rod bearings absorb the side-loading that forming and stamping presses generate cycle after cycle, holding tolerance well past the duty most catalog cylinders are rated for.",
@@ -161,9 +161,9 @@ export const productCategories: ProductCategory[] = [
           "Powder compaction presses",
         ],
         specs: [
-          { label: "Bore diameter", value: "63 mm – 400 mm" },
-          { label: "Rod diameter", value: "40 mm – 250 mm" },
-          { label: "Stroke length", value: "Up to 2,000 mm" },
+          { label: "Bore diameter", value: "63 mm – 750 mm" },
+          { label: "Rod diameter", value: "40 mm – 700 mm" },
+          { label: "Stroke length", value: "Up to 3,000 mm" },
           { label: "Rated working pressure", value: "320 bar (4,600 psi)" },
           { label: "Duty cycle", value: "Continuous, 24/7 rated" },
           { label: "Position feedback", value: "Optional magnetostrictive transducer" },
