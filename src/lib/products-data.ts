@@ -228,6 +228,7 @@ export const productCategories: ProductCategory[] = [
           { label: "Position feedback", value: "Optional magnetostrictive transducer" },
           { label: "Mounting styles", value: "Top flange, integrated ram" },
           { label: "Seal material", value: "PTFE composite, dual wiper" },
+          { label: "", value: "" },
           
           { label: "Type", value: "" },
           { label: "Bore diameter", value: "63 mm – 250 mm" },
