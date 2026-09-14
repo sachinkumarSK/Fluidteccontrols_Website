@@ -19,7 +19,7 @@ export function CtaBand({
       <div className="relative mx-auto flex max-w-4xl flex-col items-center gap-6 px-4 text-center sm:px-6 lg:px-8">
         <span className="flex items-center gap-2 rounded-full border border-brand-navy-border bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-brand-accent">
           <ShieldCheck className="size-3.5" />
-          ISO 9001:2015 certified
+          Trusted by leading manufacturers
         </span>
         <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl text-balance">
           {title}
