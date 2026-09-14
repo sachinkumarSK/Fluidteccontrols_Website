@@ -201,7 +201,7 @@ export const productCategories: ProductCategory[] = [
         ],
       },
       {
-        slug: "billet shearing-cylinders",
+        slug: "billet-shearing-cylinders",
         name: "Billet Shearing Cylinders",
         tagline: "Designed for Heavy Duty Steel Industries ",
         description:
