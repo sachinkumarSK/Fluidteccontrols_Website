@@ -41,8 +41,8 @@ export function ImagePlaceholder({
         className={cn(
           "pointer-events-none absolute inset-0 opacity-[0.35]",
           tone === "light"
-            ? "bg-[linear-gradient(135deg,transparent_46%,var(--border)_46%,var(--border)_54%,transparent_54%)] bg-[length:14px_14px]"
-            : "bg-[linear-gradient(135deg,transparent_46%,rgba(255,255,255,0.12)_46%,rgba(255,255,255,0.12)_54%,transparent_54%)] bg-[length:14px_14px]",
+            ? "bg-[linear-gradient(135deg,transparent_46%,var(--border)_46%,var(--border)_54%,transparent_54%)] bg-size-[14px_14px]"
+            : "bg-[linear-gradient(135deg,transparent_46%,rgba(255,255,255,0.12)_46%,rgba(255,255,255,0.12)_54%,transparent_54%)] bg-size-[14px_14px]",
         )}
       />
       <Icon
