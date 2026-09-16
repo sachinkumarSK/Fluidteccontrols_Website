@@ -163,7 +163,8 @@ export default function Home() {
               </span>
             </div>
           </Reveal>
-          <Reveal delay={120} className="relative lg:justify-self-end">{/*
+          {/*
+          <Reveal delay={120} className="relative lg:justify-self-end">
             <SmartImage
               src="images/hero"
               alt="Fluidteccontrols hydraulic equipment"
@@ -183,8 +184,8 @@ export default function Home() {
                 <p className="text-sm font-semibold text-white">350 bar</p>
                 <p className="text-xs text-brand-navy-muted">Max system pressure built</p>
               </div>
-            </div>*/}
-          </Reveal>
+            </div>
+          </Reveal>*/}
         </div>
       </section>
 
