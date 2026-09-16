@@ -155,7 +155,7 @@ export default function Home() {
             <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-brand-navy-muted">
               <span className="flex items-center gap-2">
                 <ShieldCheck className="size-4 text-brand-accent" />
-                ISO 9001:2015 certified
+                Quality &amp; safety assured
               </span>
               <span className="flex items-center gap-2">
                 <Factory className="size-4 text-brand-accent" />
@@ -163,7 +163,7 @@ export default function Home() {
               </span>
             </div>
           </Reveal>
-          <Reveal delay={120} className="relative lg:justify-self-end">
+          <Reveal delay={120} className="relative lg:justify-self-end">{/*
             <SmartImage
               src="images/hero"
               alt="Fluidteccontrols hydraulic equipment"
@@ -172,6 +172,9 @@ export default function Home() {
               icon={Gauge}
               label="Hero product photograph"
             />
+            */}
+
+            {/*
             <div className="absolute -bottom-5 -left-5 hidden items-center gap-3 rounded-xl border border-brand-navy-border bg-brand-navy-soft/95 p-3.5 shadow-xl backdrop-blur sm:flex">
               <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-accent/15 text-brand-accent">
                 <Gauge className="size-4.5" />
@@ -180,7 +183,7 @@ export default function Home() {
                 <p className="text-sm font-semibold text-white">350 bar</p>
                 <p className="text-xs text-brand-navy-muted">Max system pressure built</p>
               </div>
-            </div>
+            </div>*/}
           </Reveal>
         </div>
       </section>
