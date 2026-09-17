@@ -619,11 +619,11 @@ export const productCategories: ProductCategory[] = [
         ],
       },
       {
-        slug: "riveting-spm",
-        name: "Riveting SPM",
-        tagline: "Consistent rivet head formation without hand-tool variability.",
+        slug: "cutting-and-folding-spm",
+        name: "Cutting and Folding SPM",
+        tagline: "Precision cutting and folding in a single station.",
         description:
-          "Controlled force and dwell replace the variability of hand or pneumatic riveting tools, holding head height and clamp force within tolerance across every cycle on the line.",
+          "A hydraulic ram drives the cutting and folding tools through the workpiece at a controlled, constant feed rate, achieving precise cuts and folds in a single pass.",
         highlights: [
           "Force and dwell time held to set tolerance every cycle",
           "Single and multi-point riveting heads",
