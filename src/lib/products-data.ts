@@ -297,7 +297,7 @@ export const productCategories: ProductCategory[] = [
       },
       {
         slug: "billet-shearing-cylinders",
-        name: "Billet Shearing Cylinders",
+        name: "Billet/Hot Shearing Cylinders",
         tagline: "Designed for Steel Plant ",
         description:
           "Designed for Heavy Duty Steel Industries, these cylinders are built to withstand high temperatures and the rigorous demands of billet shearing operations, ensuring consistent performance and longevity.",
