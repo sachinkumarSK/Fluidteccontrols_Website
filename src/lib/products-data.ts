@@ -112,11 +112,42 @@ export const productCategories: ProductCategory[] = [
         ],
       },
       {
+        slug: "solid-type-cylinders",
+        name: "Solid-Type Cylinders",
+        tagline: "The absolute cylinder for general industrial hydraulics.",
+        description:
+          "NFPA-interchangeable solid-type construction that is fully serviceable in the field — end caps unbolt for seal changes without cutting or re-welding, which keeps machine downtime to a repair, not a replacement.",
+        highlights: [
+          "Field-serviceable end caps, no welding required for rebuilds",
+          "NFPA-interchangeable envelope dimensions",
+          "Polyurethane or PTFE seal sets rated for 350 bar",
+          "Stainless tie-rods available for washdown environments",
+        ],
+        applications: [
+          "General industrial machinery",
+          "Material handling equipment",
+          "Agricultural implements",
+          "Test rigs and fixtures",
+        ],
+        specs: [
+          { label: "Bore diameter", value: "40 mm – 500 mm" },
+          { label: "Rod diameter", value: "22 mm – 450 mm" },
+          { label: "Stroke length", value: "Up to 3,000 mm" },
+          { label: "Rated working pressure", value: "280 bar (4,000 psi)" },
+          { label: "Proof pressure", value: "1.2× rated (test certified)" },
+          { label: "Cylinder action", value: "Single or double acting" },
+          { label: "Mounting styles", value: "Flange, clevis, trunnion, foot" },
+          { label: "Seal material", value: "Polyurethane / PTFE / Viton" },
+          { label: "Cushioning", value: "Adjustable, either end or both" },
+          { label: "Port type", value: "SAE straight thread / BSP" },
+        ],
+      },
+      {
         slug: "heavy-duty-cylinder",
         name: "Heavy-Duty 630Ton Cylinder",
         tagline: "The absolute cylinder for heavy-duty industrial hydraulics.",
         description:
-          "NFPA-interchangeable tie-rod construction that is fully serviceable in the field — end caps unbolt for seal changes without cutting or re-welding, which keeps machine downtime to a repair, not a replacement.",
+          "NFPA-interchangeable solid-type construction that is fully serviceable in the field — end caps unbolt for seal changes without cutting or re-welding, which keeps machine downtime to a repair, not a replacement.",
         highlights: [
           "Field-serviceable end caps, no welding required for rebuilds",
           "NFPA-interchangeable envelope dimensions",
@@ -543,6 +574,35 @@ export const productCategories: ProductCategory[] = [
         tagline: "The versatile frame for pressing, straightening and assembly.",
         description:
           "An open H-shaped frame gives clear access from three sides for tooling and part handling, making it the standard choice for general pressing, straightening, bearing fitting and assembly work.",
+        highlights: [
+          "Open three-side access for tooling and fixtures",
+          "Fixed or moving bolster table options",
+          "Manual, semi-automatic or PLC-controlled cycles",
+          "Overload protection via relief valve and pressure switch",
+        ],
+        applications: [
+          "Bearing & bushing press-fitting",
+          "Straightening operations",
+          "Sub-assembly work",
+          "General workshop pressing",
+        ],
+        specs: [
+          { label: "Tonnage capacity", value: "10 TON – 630 TON" },
+          { label: "Stroke length", value: "150 mm – 1000 mm" },
+          { label: "Daylight opening", value: "300 mm – 1,500 mm" },
+          { label: "Table size (L × W)", value: "300 × 300 mm – 1,600 × 1600 mm" },
+          { label: "Ram speed (approach)", value: "80 – 300 mm/s" },
+          { label: "Ram speed (working)", value: "5 – 20 mm/s" },
+          { label: "Motor power", value: "2 HP – 150 HP" },
+          { label: "Control system", value: "Push-button / PLC-HMI (optional)" },
+        ],
+      },
+      {
+        slug: "two-pillar-presses",
+        name: "Two-Pillar Presses",
+        tagline: "Compact design for efficient pressing operations.",
+        description:
+          "Designed for space-efficient operation, these presses offer excellent performance in a smaller footprint, making them ideal for applications where floor space is limited.",
         highlights: [
           "Open three-side access for tooling and fixtures",
           "Fixed or moving bolster table options",
