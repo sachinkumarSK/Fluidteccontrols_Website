@@ -113,7 +113,7 @@ export function ProductScrollShowcase({
       >
         {/* Image panel — full width to start, docks left/right on desktop scroll */}
         <div
-          className="relative aspect-[4/3] w-full shrink-0 overflow-hidden lg:aspect-auto lg:h-full"
+          className="relative aspect-4/3 w-full shrink-0 overflow-hidden lg:aspect-auto lg:h-full"
           style={widthPct !== null ? { width: `${widthPct}%` } : undefined}
         >
           {imageSrc ? (
