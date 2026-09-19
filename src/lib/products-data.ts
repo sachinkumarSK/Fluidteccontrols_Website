@@ -174,6 +174,37 @@ export const productCategories: ProductCategory[] = [
         ],
       },
       {
+        slug: "special-type-cylinders",
+        name: "Special Type Cylinders",
+        tagline: "purposefully built cylinders for variable-duty cycles and for special purposes.",
+        description:
+          "A one-piece welded barrel removes the tie-rod envelope entirely, giving a smaller outside diameter for the same bore and a stiffer structure for side-loaded, high-shock applications like presses and mobile equipment.",
+        highlights: [
+          "Smaller OD-to-bore ratio than tie-rod equivalents",
+          "One-piece welded barrel rated to 350 bar",
+          "Integral mounting flanges machined from the barrel",
+          "Rephasing and multi-stage configurations available",
+        ],
+        applications: [
+          "Hydraulic presses",
+          "Mobile & off-highway equipment",
+          "Injection & blow moulding machinery",
+          "Heavy fabrication tooling",
+        ],
+        specs: [
+          { label: "Bore diameter", value: "300 mm" },
+          { label: "Rod diameter", value: "220 mm" },
+          { label: "Stroke length", value: "1,000 mm" },
+          { label: "Rated working pressure", value: "350 bar (5,000 psi)" },
+          { label: "Proof pressure", value: "1.2× rated (test certified)" },
+          { label: "Cylinder action", value: "Single acting, Double acting" },
+          { label: "Mounting styles", value: "Front/rear flange, clevis, Trunnion" },
+          { label: "Seal material", value: "PTFE / Viton, high-temp option" },
+          { label: "Cushioning", value: "No Cushioned" },
+          { label: "Rod finish", value: "Hard chrome, 0.4–0.8 µm Ra" },
+        ],
+      },
+      {
         slug: "heavy-duty-mill-wright-cylinders",
         name: "Heavy-Duty Mill Wright Cylinders",
         tagline: "Purpose-built for continuous forming and stamping cycles.",
