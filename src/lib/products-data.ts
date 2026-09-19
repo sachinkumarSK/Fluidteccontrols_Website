@@ -511,6 +511,35 @@ export const productCategories: ProductCategory[] = [
         ],
       },
       {
+        slug: "Butt-welding-power-packs",
+        name: "Butt-Welding Power Packs",
+        tagline: "The right-sized default for general machine hydraulics.",
+        description:
+          "A proven pump-motor-reservoir arrangement configured against your flow and pressure requirement, with the valve bank and gauges you need for the circuit — nothing forced in, nothing left out.",
+        highlights: [
+          "Sized to duty point, not a nearest-fit catalog SKU",
+          "Vane or gear pump options for cost-sensitive circuits",
+          "Return-line and suction filtration as standard",
+          "Local start/stop panel with pressure gauge and thermometer",
+        ],
+        applications: [
+          "General machine tools",
+          "Conveyor & material handling drives",
+          "Clamping & fixturing circuits",
+          "Workshop test benches",
+        ],
+        specs: [
+          { label: "Motor power", value: "1 HP – 25 HP" },
+          { label: "Pump type", value: "Gear or vane, fixed displacement" },
+          { label: "Flow rate", value: "8 – 120 LPM" },
+          { label: "Max operating pressure", value: "160 bar" },
+          { label: "Reservoir capacity", value: "50 – 500 litres" },
+          { label: "Voltage / phase", value: "415V, 3-phase (custom on request)" },
+          { label: "Control", value: "Local push-button, pressure switch" },
+          { label: "Filtration", value: "Suction strainer + return-line filter" },
+        ],
+      },
+      {
         slug: "billet-shearing-power-packs",
         name: "Billet Shearing Power Packs",
         tagline: "Built around your circuit diagram, not a template.",
