@@ -997,8 +997,8 @@ export const productCategories: ProductCategory[] = [
         ],
       },
       {
-        slug: "t-slot-manual-clamping-qdc",
-        name: "T-Slot Manual Clamping QDC",
+        slug: "die-clamp-for-heavy-forging-presses",
+        name: "Die clamp for Heavy Forging Presses",
         tagline: "A low-cost first step up from raw T-slot bolting.",
         description:
           "Pre-engineered, quick-swing manual clamps and locating stops standardise a changeover procedure that used to depend on the fitter's experience, without the capital cost of a hydraulic system.",
@@ -1014,9 +1014,9 @@ export const productCategories: ProductCategory[] = [
           "Budget-constrained changeover improvement projects",
         ],
         specs: [
-          { label: "Clamping force", value: "5T – 20T per clamp" },
-          { label: "Actuation", value: "Manual swing clamp, hand-torqued" },
-          { label: "Changeover time", value: "Reduced to 20 – 30 minutes" },
+          { label: "Clamping force", value: "25T – 100T per clamp" },
+          { label: "Actuation", value: "Single Acting/Double Acting" },
+          { label: "Changeover time", value: "Reduced to 2 – 3 seconds" },
           { label: "Locating method", value: "Fixed locating stops / keys" },
           { label: "Retrofit compatibility", value: "Standard T-slot bolster patterns" },
         ],
