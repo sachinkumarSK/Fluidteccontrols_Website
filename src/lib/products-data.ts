@@ -619,7 +619,7 @@ export const productCategories: ProductCategory[] = [
         ],
       },
       {
-        slug: "cutting-and-folding-spm",gi
+        slug: "cutting-and-folding-spm",
         name: "Cutting and Folding SPM",
         tagline: "Precision cutting and folding in a single station.",
         description:
