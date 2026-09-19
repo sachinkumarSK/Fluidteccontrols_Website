@@ -298,7 +298,7 @@ export const productCategories: ProductCategory[] = [
       {
         slug: "billet-shearing-cylinders",
         name: "Billet Shearing Cylinders",
-        tagline: "Designed for Heavy Duty Steel Industries ",
+        tagline: "Designed for Steel Plant ",
         description:
           "Designed for Heavy Duty Steel Industries, these cylinders are built to withstand high temperatures and the rigorous demands of billet shearing operations, ensuring consistent performance and longevity.",
         highlights: [
@@ -318,10 +318,9 @@ export const productCategories: ProductCategory[] = [
           { label: "Bore diameter", value: "350 mm" },
           { label: "Rod diameter", value: "200 mm" },
           { label: "Stroke length", value: "200 mm" },
-          { label: "Rated working pressure", value: "320 bar (4,600 psi)" },
+          { label: "Rated working pressure", value: "210 bar (3000 psi)" },
           { label: "Duty cycle", value: "Continuous, 24/7 rated" },
-          { label: "Position feedback", value: "Optional magnetostrictive transducer" },
-          { label: "Mounting styles", value: "Top flange, integrated ram" },
+          { label: "Mounting styles", value: "Front Circular flange" },
           { label: "Seal material", value: "PTFE composite, Viton" },
           { label: "", value: "" },
           
@@ -329,10 +328,9 @@ export const productCategories: ProductCategory[] = [
           { label: "Bore diameter", value: " 250 mm" },
           { label: "Rod diameter", value: "200 mm" },
           { label: "Stroke length", value: "280 mm" },
-          { label: "Rated working pressure", value: "320 bar (4,600 psi)" },
+          { label: "Rated working pressure", value: "210 bar (3000 psi)" },
           { label: "Duty cycle", value: "Continuous, 24/7 rated" },
-          { label: "Position feedback", value: "Optional magnetostrictive transducer" },
-          { label: "Mounting styles", value: "Top flange, integrated ram" },
+          { label: "Mounting styles", value: "Front Circular flange" },
           { label: "Seal material", value: "PTFE composite, Viton" },
           
         ],
