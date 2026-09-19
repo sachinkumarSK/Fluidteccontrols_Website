@@ -72,7 +72,7 @@ export const productCategories: ProductCategory[] = [
         specs: [
           { label: "Bore diameter", value: "63 mm – 750 mm" },
           { label: "Rod diameter", value: "40 mm – 700 mm" },
-          { label: "Stroke length", value: "Up to 3,000 mm" },
+          { label: "Stroke length", value: "Up to 3000 mm" },
           { label: "Rated working pressure", value: "320 bar (4,600 psi)" },
           { label: "Duty cycle", value: "Continuous, 24/7 rated" },
           { label: "Position feedback", value: "Optional magnetostrictive transducer" },
@@ -570,7 +570,7 @@ export const productCategories: ProductCategory[] = [
     variants: [
       {
         slug: "h-frame-presses",
-        name: "H-Frame Presses",
+        name: "Closed / H-Frame Presses",
         tagline: "The versatile frame for pressing, straightening and assembly.",
         description:
           "An open H-shaped frame gives clear access from three sides for tooling and part handling, making it the standard choice for general pressing, straightening, bearing fitting and assembly work.",
