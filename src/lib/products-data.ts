@@ -112,6 +112,37 @@ export const productCategories: ProductCategory[] = [
         ],
       },
       {
+        slug: "heavy-duty-cylinder",
+        name: "Heavy-Duty 630Ton Cylinder",
+        tagline: "The absolute cylinder for heavy-duty industrial hydraulics.",
+        description:
+          "NFPA-interchangeable tie-rod construction that is fully serviceable in the field — end caps unbolt for seal changes without cutting or re-welding, which keeps machine downtime to a repair, not a replacement.",
+        highlights: [
+          "Field-serviceable end caps, no welding required for rebuilds",
+          "NFPA-interchangeable envelope dimensions",
+          "Polyurethane or PTFE seal sets rated for 350 bar",
+          "Stainless tie-rods available for washdown environments",
+        ],
+        applications: [
+          "General industrial machinery",
+          "Material handling equipment",
+          "Agricultural implements",
+          "Test rigs and fixtures",
+        ],
+        specs: [
+          { label: "Bore diameter", value: "40 mm – 500 mm" },
+          { label: "Rod diameter", value: "22 mm – 450 mm" },
+          { label: "Stroke length", value: "Up to 3,000 mm" },
+          { label: "Rated working pressure", value: "280 bar (4,000 psi)" },
+          { label: "Proof pressure", value: "1.2× rated (test certified)" },
+          { label: "Cylinder action", value: "Single or double acting" },
+          { label: "Mounting styles", value: "Flange, clevis, trunnion, foot" },
+          { label: "Seal material", value: "Polyurethane / PTFE / Viton" },
+          { label: "Cushioning", value: "Adjustable, either end or both" },
+          { label: "Port type", value: "SAE straight thread / BSP" },
+        ],
+      },
+      {
         slug: "heavy-duty-filter-press-cylinders",
         name: "Heavy-Duty for Filter Press Applications Cylinder",
         tagline: "Compact, high-pressure cylinders for heavy-duty cycles.",
