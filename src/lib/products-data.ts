@@ -915,6 +915,33 @@ export const productCategories: ProductCategory[] = [
         ],
       },
       {
+        slug: "10-Ton-die-clamp",
+        name: "10 Ton Hydraulic DIE Clamp",
+        tagline: "Replace T-slot bolting with one-touch hydraulic clamps.",
+        description:
+          "Hydraulic clamps bolted to the existing bolster replace manual T-slot bolting entirely — the operator triggers all clamps simultaneously from a single control station instead of walking the press bed with a wrench.",
+        highlights: [
+          "Simultaneous multi-clamp actuation from one station",
+          "Retrofits onto existing press bolster T-slots",
+          "Clamp-position sensors with HMI confirmation",
+          "Interlocked with press control to prevent unclamped runs",
+        ],
+        applications: [
+          "Stamping press die changeover",
+          "Multi-die production presses",
+          "High-mix, low-volume press shops",
+        ],
+        specs: [
+          { label: "Clamping force", value: "1 TON – 25 TON per clamp" },
+          { label: "Clamps per system", value: "4 – 12 (per bolster size)" },
+          { label: "Changeover time", value: "Reduced to 2 – 3 minutes" },
+          { label: "Working Pressure", value: "250 BAR (3600 PSI)" },
+          { label: "Actuation", value: "Hydraulic, single control station" },
+          { label: "Position sensing", value: "Pressure sensors + HMI status" },
+          { label: "Safety", value: "Press-PLC interlock, clamp-confirm logic" },
+        ],
+      },
+      {
         slug: "roller-ball-transfer-table",
         name: "Roller Ball Die Transfer Table",
         tagline: "Move heavy dies by hand, not by crane.",
