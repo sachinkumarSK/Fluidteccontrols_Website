@@ -112,7 +112,7 @@ export default function AboutPage() {
           <div className="mt-10 space-y-8 border-l pl-8">
             {milestones.map((milestone, i) => (
               <Reveal key={milestone.title} delay={i * 80} className="relative">
-                <span className="absolute -left-[calc(2rem+5px)] top-1 size-2.5 rounded-full bg-primary ring-4 ring-muted/30" />
+                <span className="absolute -left-9.25 top-1 size-2.5 rounded-full bg-primary ring-4 ring-muted/30" />
                 <span className="text-xs font-semibold uppercase tracking-wide text-primary">
                   {milestone.year}
                 </span>

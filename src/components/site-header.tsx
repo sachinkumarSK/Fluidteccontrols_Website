@@ -92,7 +92,7 @@ export function SiteHeader() {
                   Products
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <ul className="grid w-[600px] grid-cols-2 gap-1 p-2">
+                  <ul className="grid w-150 grid-cols-2 gap-1 p-2">
                     {productCategories.map((category) => {
                       const Icon = categoryIcons[category.slug] ?? Settings2;
                       return (
