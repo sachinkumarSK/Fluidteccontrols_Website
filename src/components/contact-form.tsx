@@ -21,6 +21,11 @@ import { sendContactEnquiry } from "@/app/actions";
 export function ContactForm() {
   const [submitting, setSubmitting] = React.useState(false);
   const [productInterest, setProductInterest] = React.useState("");
+  const startedAtRef = React.useRef<number | null>(null);
+
+  React.useEffect(() => {
+    startedAtRef.current = Date.now();
+  }, []);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -39,6 +44,8 @@ export function ContactForm() {
       phone: String(data.get("phone") || ""),
       product: productLabel,
       message: String(data.get("message") || ""),
+      honeypot: String(data.get("hp-field-do-not-fill") || ""),
+      startedAt: startedAtRef.current ?? Date.now(),
     });
 
     setSubmitting(false);
@@ -58,6 +65,23 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
+      {/* Honeypot: hidden from sighted and keyboard/screen-reader users alike,
+          so only a bot that blindly fills every field will ever set this.
+          Deliberately NOT named "website"/"url"/"company" etc. — real-world
+          field names/labels are exactly what browser and password-manager
+          autofill look for, autocomplete="off" or not, and an autofilled
+          honeypot falsely flags a real visitor as a bot. */}
+      <div className="absolute left-[-9999px] top-auto size-px overflow-hidden" aria-hidden="true">
+        <label htmlFor="hp-field-do-not-fill">Leave this field blank</label>
+        <input
+          id="hp-field-do-not-fill"
+          name="hp-field-do-not-fill"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-1.5">
           <Label htmlFor="name">Full name</Label>

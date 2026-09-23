@@ -1,6 +1,8 @@
 "use server";
 
+import { headers } from "next/headers";
 import { Resend } from "resend";
+import { isRateLimited } from "@/lib/rate-limit";
 
 export type ContactPayload = {
   name: string;
@@ -9,11 +11,18 @@ export type ContactPayload = {
   phone: string;
   product: string;
   message: string;
+  /** Honeypot — a real visitor never sees or fills this field. */
+  honeypot: string;
+  /** Date.now() from when the form first rendered, for a bot-speed check. */
+  startedAt: number;
 };
 
 export type ContactResult = { ok: true } | { ok: false; error: string };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MIN_FILL_TIME_MS = 1500;
+const MAX_FIELD_LENGTH = 200;
+const MAX_MESSAGE_LENGTH = 4000;
 
 const TO_EMAIL = process.env.CONTACT_TO_EMAIL || "fluidteccontrols@gmail.com";
 // Resend's shared sending address — works without verifying a domain first.
@@ -22,16 +31,52 @@ const TO_EMAIL = process.env.CONTACT_TO_EMAIL || "fluidteccontrols@gmail.com";
 const FROM_EMAIL =
   process.env.CONTACT_FROM_EMAIL || "Fluidteccontrols Website <onboarding@resend.dev>";
 
+// Strips newlines/control characters from fields that land in a single
+// line (email subject, headers) so a crafted value can't inject extra
+// lines into the outgoing email.
+function singleLine(value: string): string {
+  return value.replace(/[\r\n\t]+/g, " ").trim();
+}
+
 export async function sendContactEnquiry(data: ContactPayload): Promise<ContactResult> {
-  const name = data.name?.trim();
-  const email = data.email?.trim();
-  const message = data.message?.trim();
+  // Honeypot: real visitors never see or fill this field, so anything in
+  // it means a bot filled every input it could find. Report success
+  // without sending mail so the bot doesn't learn to look elsewhere.
+  if (data.honeypot) {
+    console.warn("Contact form: honeypot field was filled, enquiry was not sent.");
+    return { ok: true };
+  }
+
+  // Bot-speed check: a human needs at least a second or two to read the
+  // form and type into it.
+  if (typeof data.startedAt !== "number" || Date.now() - data.startedAt < MIN_FILL_TIME_MS) {
+    return { ok: false, error: "Please try again." };
+  }
+
+  const name = singleLine(data.name || "").slice(0, MAX_FIELD_LENGTH);
+  const email = singleLine(data.email || "").slice(0, MAX_FIELD_LENGTH);
+  const message = (data.message || "").trim().slice(0, MAX_MESSAGE_LENGTH);
+  const company = singleLine(data.company || "").slice(0, MAX_FIELD_LENGTH);
+  const phone = singleLine(data.phone || "").slice(0, MAX_FIELD_LENGTH);
+  const product = singleLine(data.product || "").slice(0, MAX_FIELD_LENGTH);
 
   if (!name || !email || !message) {
     return { ok: false, error: "Please fill in your name, email and requirement details." };
   }
   if (!EMAIL_PATTERN.test(email)) {
     return { ok: false, error: "Please enter a valid email address." };
+  }
+
+  const headersList = await headers();
+  const clientIp =
+    headersList.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    headersList.get("x-real-ip") ||
+    "unknown";
+  if (isRateLimited(clientIp)) {
+    return {
+      ok: false,
+      error: "Too many enquiries sent recently. Please try again in a few minutes, or call us directly.",
+    };
   }
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -49,13 +94,13 @@ export async function sendContactEnquiry(data: ContactPayload): Promise<ContactR
       from: FROM_EMAIL,
       to: TO_EMAIL,
       replyTo: email,
-      subject: `New enquiry from ${name}${data.company ? ` (${data.company})` : ""}`,
+      subject: `New enquiry from ${name}${company ? ` (${company})` : ""}`,
       text: [
         `Name: ${name}`,
-        `Company: ${data.company?.trim() || "-"}`,
+        `Company: ${company || "-"}`,
         `Email: ${email}`,
-        `Phone: ${data.phone?.trim() || "-"}`,
-        `Product of interest: ${data.product || "-"}`,
+        `Phone: ${phone || "-"}`,
+        `Product of interest: ${product || "-"}`,
         "",
         "Requirement details:",
         message,
