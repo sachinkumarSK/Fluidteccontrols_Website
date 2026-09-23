@@ -43,8 +43,8 @@ const categoryIcons: Record<string, React.ComponentType<{ className?: string }>>
   "quick-die-change-systems": RefreshCw,
 };
 
-const navLinks = [
-  { href: "/", label: "Home" },
+const secondaryLinks = [
+  { href: "/gallery", label: "Gallery" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -130,6 +130,15 @@ export function SiteHeader() {
               </NavigationMenuItem>
               <NavigationMenuItem>
                 <NavigationMenuLink
+                  render={<Link href="/gallery" />}
+                  data-active={pathname === "/gallery" ? "true" : undefined}
+                  className="text-sm font-medium data-[active=true]:text-primary"
+                >
+                  Gallery
+                </NavigationMenuLink>
+              </NavigationMenuItem>
+              <NavigationMenuItem>
+                <NavigationMenuLink
                   render={<Link href="/about" />}
                   data-active={pathname === "/about" ? "true" : undefined}
                   className="text-sm font-medium data-[active=true]:text-primary"
@@ -175,16 +184,13 @@ export function SiteHeader() {
                 </SheetTitle>
               </SheetHeader>
               <nav className="flex flex-1 flex-col gap-1 overflow-y-auto p-4">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-muted"
-                  >
-                    {link.label}
-                  </Link>
-                ))}
+                <Link
+                  href="/"
+                  onClick={() => setMobileOpen(false)}
+                  className="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-muted"
+                >
+                  Home
+                </Link>
                 <div className="mt-2 border-t pt-2">
                   <p className="px-3 pb-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                     Products
@@ -197,6 +203,18 @@ export function SiteHeader() {
                       className="block rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-muted"
                     >
                       {category.name}
+                    </Link>
+                  ))}
+                </div>
+                <div className="mt-2 border-t pt-2">
+                  {secondaryLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="block rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-muted"
+                    >
+                      {link.label}
                     </Link>
                   ))}
                 </div>
