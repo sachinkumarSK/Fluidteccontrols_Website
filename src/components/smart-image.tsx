@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { resolveImage } from "@/lib/image-source";
+import { resolveImageGallery } from "@/lib/image-source";
 import { ImagePlaceholder, ratioClass, type ImageRatio } from "@/components/image-placeholder";
+import { ImageSlideshow } from "@/components/image-slideshow";
 
 type SmartImageProps = {
   /** Path under public/, no leading slash and no extension, e.g. "images/hero". */
@@ -31,9 +32,9 @@ export function SmartImage({
   priority,
   sizes = "(min-width: 1024px) 50vw, 100vw",
 }: SmartImageProps) {
-  const resolved = resolveImage(src);
+  const images = resolveImageGallery(src);
 
-  if (!resolved) {
+  if (images.length === 0) {
     return (
       <ImagePlaceholder ratio={ratio} icon={icon} label={label} className={className} tone={tone} />
     );
@@ -47,14 +48,18 @@ export function SmartImage({
         className,
       )}
     >
-      <Image
-        src={resolved}
-        alt={alt}
-        fill
-        priority={priority}
-        sizes={sizes}
-        className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-      />
+      {images.length > 1 ? (
+        <ImageSlideshow images={images} alt={alt} priority={priority} sizes={sizes} />
+      ) : (
+        <Image
+          src={images[0]}
+          alt={alt}
+          fill
+          priority={priority}
+          sizes={sizes}
+          className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+        />
+      )}
     </div>
   );
 }

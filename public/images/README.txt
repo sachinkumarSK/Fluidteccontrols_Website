@@ -23,6 +23,23 @@ FILE NAME RULES
 - Don't add extra words to the name (no "hero-final-v2.jpg" — just
   "hero.jpg").
 
+WANT MORE THAN ONE PHOTO IN THE SAME SPOT? (slideshow)
+---------------------------------------------------------
+Any slot can hold extra photos that automatically play as a slideshow
+in that exact same spot, crossfading to the next one every 10 seconds.
+No new folders, no code changes — just drop extra files right next to
+the original one, adding "-2", "-3", "-4"... before the extension:
+
+  images/products/hydraulic-cylinders/tie-rod-cylinders.jpg    (photo 1)
+  images/products/hydraulic-cylinders/tie-rod-cylinders-2.jpg  (photo 2)
+  images/products/hydraulic-cylinders/tie-rod-cylinders-3.jpg  (photo 3)
+
+Number them with no gaps starting at 2 (the site stops looking the
+moment a number is missing, so -2 and -4 with no -3 means only the
+first two show up). This works for every slot on this list, not just
+product photos — the homepage hero, category photos, etc. all support
+it the same way.
+
 IMAGE QUALITY GUIDELINES (applies to every image below)
 ---------------------------------------------------------
 - Format: JPG for photos (smaller file size), PNG only if you need
