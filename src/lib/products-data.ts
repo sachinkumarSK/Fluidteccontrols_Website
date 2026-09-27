@@ -944,6 +944,35 @@ export const productCategories: ProductCategory[] = [
         ],
       },
       {
+        slug: "fly-cutter-station",
+        name: "Fly Cutter Station",
+        tagline: "Precision cutting in a single station.",
+        description:
+          "A hydraulic ram drives the cutting tools through the workpiece at a controlled, constant feed rate, achieving precise cuts in a single pass.",
+        highlights: [
+          "Force and dwell time held to set tolerance every cycle",
+          "Single and multi-point riveting heads",
+          "Rivet feed integration (bowl feeder / manual load)",
+          "Head-height verification with reject sorting",
+        ],
+        applications: [
+          "Brake shoe & clutch plate riveting",
+          "Electrical contact riveting",
+          "Sheet metal panel riveting",
+          "Two-wheeler component assembly",
+        ],
+        specs: [
+          { label: "Application", value: "Riveting / clinching" },
+          { label: "Force capacity", value: "5TON – 15TON" },
+          { label: "Riveting points", value: "Single or multi-point head" },
+          { label: "Cycle time", value: "5 – 15 seconds" },
+          { label: "Automation level", value: "Semi-auto to fully automatic" },
+          { label: "Feed system", value: "Bowl feeder or manual load" },
+          { label: "Control system", value: "PLC + HMI, head-height verification" },
+          { label: "Power supply", value: "415V, 3-phase" },
+        ],
+      },
+      {
         slug: "broaching-spm",
         name: "Broaching SPM",
         tagline: "Precision internal and external form generation in one pass.",
