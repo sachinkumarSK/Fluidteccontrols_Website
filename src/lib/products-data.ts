@@ -993,6 +993,31 @@ export const productCategories: ProductCategory[] = [
         ],
       },
       {
+        slug: "hydraulic-mainifold-block",
+        name: "Hydraulic Manifold Block",
+        tagline: "Centralised hydraulic power for efficient operation.",
+        description:
+          "A hydraulic manifold block that integrates all necessary components for controlling hydraulic systems, ensuring reliable and efficient operation.",
+        highlights: [
+          "Centralised hydraulic power for efficient operation",
+          "Compact design for easy integration",
+          "Reliable and durable construction",
+          "Easy maintenance and serviceability",
+        ],
+        applications: [
+          "Heavy die transfer in/out of press",
+          "Press lines with frequent die rotation",
+          "Retrofit onto existing bolster plates",
+        ],
+        specs: [
+          { label: "Table load capacity", value: "Up to 20T uniformly distributed" },
+          { label: "Ball unit spacing", value: "Engineered to die footprint" },
+          { label: "Table type", value: "Fixed or extendable/retractable" },
+          { label: "Changeover time", value: "Reduced to 10 – 15 minutes" },
+          { label: "Surface finish", value: "Hardened, wear-resistant ball units" },
+        ],
+      },
+      {
         slug: "die-clamp-for-heavy-forging-presses",
         name: "Die clamp for Heavy Forging Presses",
         tagline: "A low-cost first step up from raw T-slot bolting.",

@@ -12,6 +12,8 @@ die change systems.
 - **shadcn/ui** (Base UI primitives under the hood)
 - **next-themes** for the light/dark toggle
 - **sonner** for toast notifications
+- **Cloudflare R2** + `@aws-sdk/client-s3` for gallery videos
+- Hosted on **Hostinger** (Node.js web app, deployed from GitHub); DNS and CDN on **Cloudflare**
 
 ## Getting started
 
@@ -20,7 +22,82 @@ npm install
 npm run dev      # http://localhost:3000
 npm run build    # production build + type check
 npm start        # serve the production build
+npm run gallery:push   # upload gallery videos to Cloudflare R2
 ```
+
+Copy `.env.example` to `.env.local` and fill it in first. Without it the
+site still runs, but the contact form can't send and the Gallery is empty.
+
+## Hosting and deployment
+
+The live site is **https://fluidteccontrols.in**.
+
+| Piece | Where |
+|---|---|
+| Website | Hostinger, as a Node.js web app built from this GitHub repo |
+| Domain registration | Hostinger. Its nameservers point to Cloudflare. |
+| DNS, HTTPS and CDN for the site | Cloudflare, Free plan. Manage every DNS record there, not in hPanel. |
+| Gallery videos | Cloudflare R2 bucket `fluidteccontrols`, served at https://media.fluidteccontrols.in |
+
+### Deploying
+
+Push to GitHub. Hostinger installs dependencies, runs `npm run build` and
+restarts the app. Adding gallery videos does **not** need a deploy, see
+[Gallery videos](#gallery-videos-cloudflare-r2).
+
+Hostinger builds Next.js in standalone mode by wrapping `next.config.js`, so
+that file must keep exporting a plain object, not a function.
+
+### Environment variables on Hostinger
+
+In hPanel, open the website's dashboard and click **Environment variables**
+in the sidebar. Saving there redeploys the site. The names match
+`.env.example`:
+
+- `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` for the contact form.
+- `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`,
+  `R2_PUBLIC_URL` for the gallery, using the **read-only** R2 token.
+
+Add them one at a time. Don't use "Import .env" with your `.env.local`: it
+holds the read & write R2 keys, and its empty lines would overwrite real values.
+
+### Cloudflare DNS records
+
+| Type | Name | Content | Proxy status |
+|---|---|---|---|
+| A | fluidteccontrols.in | 217.21.90.64, the Hostinger server | Proxied |
+| AAAA | fluidteccontrols.in | 2a02:4780:11:934:0:219b:2672:4, the Hostinger server | Proxied |
+| CNAME | www | fluidteccontrols.in | Proxied |
+| A | ftp | 217.21.90.64 | DNS only, because FTP can't pass through the proxy |
+| R2 | media | Bucket `fluidteccontrols` | Managed by R2, don't edit |
+| TXT | fluidteccontrols.in, `_dmarc`, `*._domainkey` | "This domain sends no email" records | DNS only |
+
+If Hostinger ever moves the site to another server, update the A and AAAA
+records with the new addresses shown in hPanel.
+
+### Rules that keep the site up
+
+- **Cloudflare SSL/TLS mode is Full (strict).** Cloudflare connects to
+  Hostinger over HTTPS and checks its certificate, so the Let's Encrypt
+  certificate in hPanel must stay installed. Uninstalling it takes the site
+  down with Cloudflare error 525.
+- **Check the certificate renewal.** Hostinger renews it automatically about
+  every 90 days, and the current one expires on 7 December 2026. Renewal can
+  fail behind Cloudflare's proxy, so check hPanel's SSL page a few weeks
+  before each expiry. If it hasn't renewed, set the `fluidteccontrols.in` and
+  `www` records to DNS only, renew in hPanel, then set them back to Proxied.
+- **Keep Hostinger CDN turned off.** Running it together with Cloudflare
+  causes redirect loops and rate limiting.
+- **Email:** the domain has no mailbox, and its TXT records tell mail servers
+  it never sends email. Before sending from an `@fluidteccontrols.in` address,
+  replace those records with the ones your email provider gives you.
+
+## What's not in Git
+
+- **Videos:** every `.mp4`, `.mov`, `.webm` and `.m4v` file is ignored. They live in R2.
+- **`media/gallery/`:** everything except `gallery.json` and its README.
+- **`.env.local`:** your secrets. `.env.example` is the tracked template.
+- **`.claude/`:** local Claude Code tooling, not part of the website.
 
 ## How the app is put together
 
@@ -77,7 +154,8 @@ default). No domain verification is required to start.
 Once you verify your own domain in Resend
 (https://resend.com/domains), set `CONTACT_FROM_EMAIL` in `.env.local` to
 send from your own address instead, e.g.
-`Fluidteccontrols <enquiries@fluidteccontrols.com>`.
+`Fluidteccontrols <enquiries@fluidteccontrols.in>`. Update the domain's
+email records in Cloudflare first, see "Rules that keep the site up" above.
 
 Without `RESEND_API_KEY` set, submissions fail gracefully with a toast
 asking the visitor to call or email directly — the site still builds and
@@ -100,6 +178,9 @@ runs fine, the form just won't deliver until the key is added.
 | Where to drop real photos + exact filenames/sizes needed | [public/images/README.txt](public/images/README.txt) |
 | Gallery videos: setup, adding, replacing, removing | [media/gallery/README.md](media/gallery/README.md) |
 | Gallery data loader (reads the R2 bucket) | [src/lib/gallery-data.ts](src/lib/gallery-data.ts) |
+| R2 connection and public video URLs | [src/lib/r2.ts](src/lib/r2.ts) |
+| Gallery upload script (`npm run gallery:push`) | [scripts/upload-gallery.mjs](scripts/upload-gallery.mjs) |
+| Environment variable template | [.env.example](.env.example) |
 
 ## Adding or editing products
 
@@ -133,27 +214,28 @@ on the site; add them whenever you have the photo, in any order.
 
 ## Gallery videos (Cloudflare R2)
 
-Videos are **not** stored in this repo. They live in a Cloudflare R2 bucket
-and are served from Cloudflare's CDN. Storage is free up to 10 GB and about
-$1.35 a month at 100 GB, and bandwidth is always free.
+Videos are **not** stored in this repo. They live in the Cloudflare R2 bucket
+`fluidteccontrols` and are served from https://media.fluidteccontrols.in
+through Cloudflare's CDN. Storage is free up to 10 GB and about $1.35 a
+month at 100 GB. Bandwidth is always free.
 
 ```
-media/gallery/  (local, git-ignored except gallery.json)
-        │  npm run gallery:push
+media/gallery/              your computer; only gallery.json is in Git
+        │  npm run gallery:push   (read & write R2 token in .env.local)
         ▼
-R2 bucket  gallery/<slug>.mp4, gallery/<slug>.jpg, gallery/gallery.json
-        │  src/lib/gallery-data.ts lists the bucket (server-side, S3 API)
+R2 bucket fluidteccontrols  gallery/<slug>.mp4, gallery/<slug>.jpg, gallery/gallery.json
+        │  src/lib/gallery-data.ts lists it server-side (read-only token on Hostinger)
         ▼
-/gallery page  (re-checks the bucket at most every 5 minutes, no redeploy)
-        │  <video src="R2_PUBLIC_URL/gallery/<slug>.mp4?v=<etag>">
+/gallery page               re-checks the bucket at most every 5 minutes, no redeploy
+        │  <video src="https://media.fluidteccontrols.in/gallery/<slug>.mp4?v=<etag>">
         ▼
-visitor's browser streams straight from Cloudflare's CDN
+visitor's browser           streams the video from Cloudflare's CDN
 ```
 
-One-time setup and the day-to-day steps are in
-[media/gallery/README.md](media/gallery/README.md). Without the `R2_*`
-variables from `.env.example`, the site still builds and the Gallery page
-just shows its empty state.
+To add a video, put it in `media/gallery/`, add an entry to `gallery.json`
+and run `npm run gallery:push`. The full guide, including setting up a new
+computer and troubleshooting, is in
+[media/gallery/README.md](media/gallery/README.md).
 
 ## Brand colors
 
@@ -166,9 +248,7 @@ mode under `.dark`. Change the color there and it propagates everywhere.
 
 - Real phone number, address and email (currently placeholder values in
   `site-header.tsx`, `site-footer.tsx`, `contact/page.tsx`)
-- Product photography in place of every `ImagePlaceholder`
+- Product photography in place of every `ImagePlaceholder`, see `public/images/README.txt` for the full list
 - Real specifications per product variant in `products-data.ts`
 - `RESEND_API_KEY` env var (see "Linking your Gmail to the enquiry form" above) — required for the contact form to actually send
 - Favicon (`src/app/favicon.ico`) is still the default Next.js icon
-- Product photography — see `public/images/README.txt` for the full list and how to add it
-- `R2_*` env vars and the R2 bucket for gallery videos (see [media/gallery/README.md](media/gallery/README.md))

@@ -1,56 +1,29 @@
 # Gallery videos (Cloudflare R2)
 
-The Gallery page (`/gallery`) plays videos straight from a **Cloudflare R2**
-bucket, not from this Git repo. Videos, thumbnails and the list of titles
-(`gallery.json`) sit in the bucket's `gallery/` folder, and Cloudflare's CDN
-delivers them to visitors.
+The Gallery page, https://fluidteccontrols.in/gallery, plays videos straight
+from the Cloudflare R2 bucket **fluidteccontrols**, served at
+**https://media.fluidteccontrols.in**. The videos, their thumbnails and
+`gallery.json` live in the bucket's `gallery/` folder. No video is stored in Git.
 
 - **Cost:** the first 10 GB of storage are free, and bandwidth is always free.
   Above 10 GB you pay $0.015 per GB per month, so 100 GB costs about $1.35 a month.
-- **No redeploy:** the site re-reads the bucket at most every 5 minutes, so a
-  new video shows up on its own.
-- **This folder** is your local staging area. Everything in it except
-  `gallery.json` and this README is ignored by Git.
-
-## One-time setup
-
-1. **Turn on R2.** In the [Cloudflare dashboard](https://dash.cloudflare.com),
-   open **R2 Object Storage**. Cloudflare asks for a payment method even on the
-   free tier; nothing is charged while you stay under 10 GB.
-2. **Create a bucket**, for example `fluidteccontrols`.
-3. **Make it public.** Open the bucket, then **Settings → Public access**:
-   - For the live site, use **Custom Domains → Connect Domain** with something
-     like `media.fluidteccontrols.in`. The domain's DNS must be on Cloudflare
-     (in the same account). This is what puts the videos on Cloudflare's CDN.
-   - For testing only, you can enable the `r2.dev` URL instead. Cloudflare
-     rate-limits it and does not cache it, so don't use it in production.
-4. **Create two API tokens** under **R2 → Manage API tokens**, both scoped to
-   this bucket:
-   - **Object Read & Write** for your own computer, used by `npm run gallery:push`.
-   - **Object Read only** for the website's hosting provider.
-
-   Each token shows an **Access Key ID** and a **Secret Access Key** once, so copy
-   them right away. Your **Account ID** is on the R2 overview page.
-5. **Fill in `.env.local`** in the project root, using `.env.example` as the
-   template, with the read & write keys.
-6. **Set the same five `R2_*` variables on your hosting provider**, for example
-   in the Vercel project settings, using the read-only keys. Redeploy once
-   afterwards, because `R2_PUBLIC_URL` is read at build time.
-7. **Upload what's already here:**
-
-   ```bash
-   npm run gallery:push
-   ```
+- **No redeploy:** the site re-reads the bucket at most every 5 minutes, so
+  changes show up on their own. You never need to push to GitHub for a video.
+- **This folder** is your local staging area. Git ignores everything in it
+  except `gallery.json` and this README.
 
 ## Adding a video
 
-1. Copy the video into this folder, named after a short slug: lowercase, with
-   hyphens and no spaces. Example: `h-frame-press-walkthrough.mp4`.
-2. Optionally add a thumbnail with the same slug:
-   `h-frame-press-walkthrough.jpg` (`.jpg`, `.png`, `.webp` or `.avif`).
-   Without one, the card shows a video icon. Older thumbnails in
+1. **Copy the video into this folder.** Its file name without the extension
+   is its **slug**. Lowercase with hyphens is easiest, like
+   `h-frame-press-walkthrough.mp4`. Capitals and underscores work too, as in
+   `100_ton_High_speed_Press.mp4`, but the slug in `gallery.json` must match
+   the file name exactly, capital letters included.
+2. **Optionally add a thumbnail** with the same slug, like
+   `h-frame-press-walkthrough.jpg`. `.jpg`, `.png`, `.webp` and `.avif` all
+   work. Without one, the card shows a video icon. Older thumbnails in
    `public/images/gallery/` still work too.
-3. Add an entry to `gallery.json`. The order of entries is the order on the page.
+3. **Add an entry to `gallery.json`.** The order of entries is the order on the page.
 
    ```json
    {
@@ -60,23 +33,25 @@ delivers them to visitors.
    }
    ```
 
-4. Push it:
+4. **Upload:**
 
    ```bash
-   npm run gallery:push             # uploads new and changed files only
-   npm run gallery:push -- --dry-run # preview what would be uploaded
+   npm run gallery:push              # uploads new and changed files only
+   npm run gallery:push -- --dry-run # preview, and show any warnings
    ```
 
-5. Commit `gallery.json` so the titles are kept in Git history. The video
-   itself is never committed.
+5. **Commit and push `gallery.json`.** The site doesn't read it from Git, but
+   the upload from any other computer sends that computer's copy and replaces
+   the list in the bucket. Keeping Git up to date keeps the list safe.
 
-The script warns you about any entry that has no video, and any video that
-has no entry. Neither of those shows up on the site.
+The video appears on the site within about 5 minutes. The script warns you
+about any entry that has no video and any video that has no entry. Neither
+of those shows up on the site.
 
-**Uploading through the Cloudflare dashboard instead** works too: open the
-bucket's `gallery/` folder, upload the video, and upload the updated
-`gallery.json`. For large files, the script is more reliable because it
-uploads in parallel chunks.
+**Uploading through the Cloudflare dashboard** works too. Open the bucket's
+`gallery/` folder, upload the video, and upload the updated `gallery.json`.
+For large files the script is more reliable, because it uploads in parallel
+chunks and skips files that are already there.
 
 ## Replacing or removing a video
 
@@ -86,6 +61,52 @@ uploads in parallel chunks.
 - **Remove:** delete the entry from `gallery.json` and run
   `npm run gallery:push`. The script never deletes anything from the bucket,
   so delete the video file in the Cloudflare dashboard to free up storage.
+
+## Setting up on a new computer
+
+A fresh clone only has `gallery.json` in this folder, because the videos
+aren't in Git. That's fine: the bucket already holds them, and the upload
+script only sends what's in this folder and never deletes anything.
+
+1. Run `npm install`.
+2. Copy `.env.example` to `.env.local`. `R2_BUCKET` and `R2_PUBLIC_URL`
+   are already filled in.
+3. Fill in `R2_ACCOUNT_ID`. It's the long code at the start of the bucket's
+   S3 API address, just before `.r2.cloudflarestorage.com`.
+4. Fill in `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` from a **read & write**
+   token. Cloudflare shows a token's secret only once, so if you don't have it,
+   create a new token as described below.
+5. Run `git pull` before editing `gallery.json`, so you start from the latest list.
+
+## How it's set up
+
+| Piece | Setting |
+|---|---|
+| Bucket | `fluidteccontrols`, in Cloudflare R2 |
+| Public address | https://media.fluidteccontrols.in, connected under the bucket's **Settings → Custom Domains** |
+| r2.dev address | Not used by the site. Cloudflare rate-limits it, so you can disable it. |
+| Upload token | Account API token, **Object Read & Write**, limited to the bucket. Its keys go in your `.env.local`. |
+| Website token | Account API token `fluidteccontrols-website`, **Object Read only**, limited to the bucket. Its keys are in Hostinger's **Environment variables**. |
+
+**To create or replace a token:** in Cloudflare, open **R2 Object Storage →
+Manage API tokens → Create Account API token**. Choose the permission above,
+pick **Apply to specific buckets only → fluidteccontrols**, and create it.
+Copy the **Access Key ID** and **Secret Access Key**, since the secret is
+shown only once. You don't need the "Token value". Put the keys where the
+table says, then delete the old token.
+
+Changing the variables on Hostinger redeploys the site automatically.
+
+## Troubleshooting
+
+- **A video doesn't appear:** wait 5 minutes and reload. Then run
+  `npm run gallery:push -- --dry-run` and read its warnings. The usual cause
+  is a slug that doesn't match the file name exactly, including capital letters.
+- **"Missing R2_… in .env.local":** fill in the empty values in `.env.local`.
+- **"Could not read bucket":** the keys are wrong, or the token isn't allowed
+  to use the `fluidteccontrols` bucket.
+- **The video shows but won't play:** it's usually a `.mov` file or an unusual
+  format. Convert it to MP4 as described below and upload it again.
 
 ## Video tips
 
