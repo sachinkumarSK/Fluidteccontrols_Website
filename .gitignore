@@ -32,6 +32,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -39,3 +40,18 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Claude Code local tooling (skills, settings); not part of the website
+/.claude/
+
+# gallery media: videos and thumbnails live in the Cloudflare R2 bucket and
+# are pushed with `npm run gallery:push`; only the manifest and README are tracked
+/media/gallery/*
+!/media/gallery/gallery.json
+!/media/gallery/README.md
+
+# never commit video files anywhere else in the repo either
+*.mp4
+*.mov
+*.webm
+*.m4v

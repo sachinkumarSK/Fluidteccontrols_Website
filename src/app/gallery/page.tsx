@@ -6,14 +6,18 @@ import { CtaBand } from "@/components/cta-band";
 import { VideoGallery } from "@/components/video-gallery";
 import { getGalleryVideos } from "@/lib/gallery-data";
 
+// Videos live in the Cloudflare R2 bucket, not in the repo, so re-check the
+// bucket at most every 5 minutes: new uploads appear without a redeploy.
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: "Gallery",
   description:
     "Watch our hydraulic cylinders, power packs, presses, SPMs and quick die change systems in action.",
 };
 
-export default function GalleryPage() {
-  const videos = getGalleryVideos();
+export default async function GalleryPage() {
+  const videos = await getGalleryVideos();
 
   return (
     <>
@@ -40,7 +44,7 @@ export default function GalleryPage() {
             <Clapperboard className="size-9 text-muted-foreground/50" strokeWidth={1.25} />
             <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
               Videos will show up here as soon as they&apos;re added — see
-              public/videos/README.txt for how to drop one in.
+              media/gallery/README.md for how to publish one.
             </p>
           </div>
         )}

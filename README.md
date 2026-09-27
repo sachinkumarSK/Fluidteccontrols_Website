@@ -98,6 +98,8 @@ runs fine, the form just won't deliver until the key is added.
 | Contact form UI + fields | [src/components/contact-form.tsx](src/components/contact-form.tsx) |
 | Contact form email sending logic (Server Action) | [src/app/actions.ts](src/app/actions.ts) |
 | Where to drop real photos + exact filenames/sizes needed | [public/images/README.txt](public/images/README.txt) |
+| Gallery videos: setup, adding, replacing, removing | [media/gallery/README.md](media/gallery/README.md) |
+| Gallery data loader (reads the R2 bucket) | [src/lib/gallery-data.ts](src/lib/gallery-data.ts) |
 
 ## Adding or editing products
 
@@ -129,6 +131,30 @@ every image the site needs, the folder each goes in, and the recommended
 pixel size, plus a checklist to track progress. 28 images cover every slot
 on the site; add them whenever you have the photo, in any order.
 
+## Gallery videos (Cloudflare R2)
+
+Videos are **not** stored in this repo. They live in a Cloudflare R2 bucket
+and are served from Cloudflare's CDN. Storage is free up to 10 GB and about
+$1.35 a month at 100 GB, and bandwidth is always free.
+
+```
+media/gallery/  (local, git-ignored except gallery.json)
+        │  npm run gallery:push
+        ▼
+R2 bucket  gallery/<slug>.mp4, gallery/<slug>.jpg, gallery/gallery.json
+        │  src/lib/gallery-data.ts lists the bucket (server-side, S3 API)
+        ▼
+/gallery page  (re-checks the bucket at most every 5 minutes, no redeploy)
+        │  <video src="R2_PUBLIC_URL/gallery/<slug>.mp4?v=<etag>">
+        ▼
+visitor's browser streams straight from Cloudflare's CDN
+```
+
+One-time setup and the day-to-day steps are in
+[media/gallery/README.md](media/gallery/README.md). Without the `R2_*`
+variables from `.env.example`, the site still builds and the Gallery page
+just shows its empty state.
+
 ## Brand colors
 
 The accent/primary color, dark "brand-navy" sections (hero, CTA bands,
@@ -145,3 +171,4 @@ mode under `.dark`. Change the color there and it propagates everywhere.
 - `RESEND_API_KEY` env var (see "Linking your Gmail to the enquiry form" above) — required for the contact form to actually send
 - Favicon (`src/app/favicon.ico`) is still the default Next.js icon
 - Product photography — see `public/images/README.txt` for the full list and how to add it
+- `R2_*` env vars and the R2 bucket for gallery videos (see [media/gallery/README.md](media/gallery/README.md))
