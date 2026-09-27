@@ -2,6 +2,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   Award,
+  Cuboid,
   Factory,
   Gauge,
   MoveVertical,
@@ -36,6 +37,7 @@ const categoryIcons: Record<string, React.ComponentType<{ className?: string }>>
   "hydraulic-presses": SquareStack,
   "special-purpose-machines": Settings2,
   "quick-die-change-systems": RefreshCw,
+  "manifold-blocks": Cuboid,
 };
 
 const capabilities = [
@@ -213,7 +215,7 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="What we build"
-          title="Five product lines, one engineering team"
+          title="Six product lines, one engineering team"
           description="From a single cylinder to a fully automated press line, every product is engineered against your drawing and duty cycle."
         />
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

@@ -742,6 +742,36 @@ export const productCategories: ProductCategory[] = [
         ],
       },
       {
+        slug: "upstroking-four-pillar-presses",
+        name: "Upstroking Four-Pillar Presses",
+        tagline: "Compact design for efficient pressing operations.",
+        description:
+          "Designed for space-efficient operation, these presses offer excellent performance in a smaller footprint, making them ideal for applications where floor space is limited.",
+        highlights: [
+          "Open three-side access for tooling and fixtures",
+          "Fixed or moving bolster table options",
+          "Manual, semi-automatic or PLC-controlled cycles",
+          "Overload protection via relief valve and pressure switch",
+        ],
+        applications: [
+          "Bearing & bushing press-fitting",
+          "Straightening operations",
+          "Sub-assembly work",
+          "General workshop pressing",
+        ],
+        specs: [
+          { label: "Tonnage capacity", value: "3 TON – 50 TON" },
+          { label: "Stroke length", value: "150 mm – 600 mm" },
+          { label: "Daylight opening", value: "300 mm – 1000 mm" },
+          { label: "Table size (L × W)", value: "300 × 300 mm – 800 × 800 mm" },
+          { label: "Ram speed (approach)", value: "20 – 80 mm/sec" },
+          { label: "Ram speed (working)", value: "5 – 20 mm/sec" },
+          { label: "Rapid Return Speed", value: "30 – 200 mm/sec" },
+          { label: "Motor power", value: "2 HP – 150 HP" },
+          { label: "Control system", value: "Push-button / PLC-HMI (optional)" },
+        ],
+      },
+      {
         slug: "c-frame-presses",
         name: "C-Frame Presses",
         tagline: "Open-front access for fast, repetitive part loading.",
@@ -1183,31 +1213,7 @@ export const productCategories: ProductCategory[] = [
           { label: "Surface finish", value: "Hardened, wear-resistant ball units" },
         ],
       },
-      {
-        slug: "hydraulic-mainifold-block",
-        name: "Hydraulic Manifold Block",
-        tagline: "Centralised hydraulic power for efficient operation.",
-        description:
-          "A hydraulic manifold block that integrates all necessary components for controlling hydraulic systems, ensuring reliable and efficient operation.",
-        highlights: [
-          "Centralised hydraulic power for efficient operation",
-          "Compact design for easy integration",
-          "Reliable and durable construction",
-          "Easy maintenance and serviceability",
-        ],
-        applications: [
-          "Heavy die transfer in/out of press",
-          "Press lines with frequent die rotation",
-          "Retrofit onto existing bolster plates",
-        ],
-        specs: [
-          { label: "Table load capacity", value: "Up to 20T uniformly distributed" },
-          { label: "Ball unit spacing", value: "Engineered to die footprint" },
-          { label: "Table type", value: "Fixed or extendable/retractable" },
-          { label: "Changeover time", value: "Reduced to 10 – 15 minutes" },
-          { label: "Surface finish", value: "Hardened, wear-resistant ball units" },
-        ],
-      },
+      
       {
         slug: "die-clamp-for-heavy-forging-presses",
         name: "Die clamp for Heavy Forging Presses",
@@ -1257,6 +1263,113 @@ export const productCategories: ProductCategory[] = [
           { label: "Control system", value: "PLC with die-recipe recall" },
           { label: "Identification", value: "Barcode / RFID die tagging" },
           { label: "Safety", value: "Full press-PLC interlock, light curtains" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "manifold-blocks",
+    name: "Manifold Blocks",
+    shortName: "Manifolds",
+    tagline: "Compact hydraulic control in a single machined block.",
+    description:
+      "Custom, cartridge-valve and CETOP sub-plate manifold blocks that replace the pipework between valves with drilled galleries, for smaller, cleaner and leak-free hydraulic circuits.",
+    overview: [
+      "A manifold block routes oil between valves through galleries drilled inside one solid block, instead of through pipes and fittings run between separate components. The result is a hydraulic circuit that is smaller, easier to service and has far fewer joints that can leak.",
+      "We design each block from your circuit diagram and valve list, machine it, deburr and clean every gallery, and pressure-test the finished block before it ships, either bare or fully assembled with valves.",
+    ],
+    capabilities: [
+      "Custom blocks designed from your circuit diagram",
+      "Aluminium, steel and ductile iron blocks",
+      "Working pressures up to 350 bar",
+      "Cartridge cavities and CETOP / ISO 4401 mounting faces",
+      "BSP, metric and SAE port threads",
+      "Supplied bare or assembled with valves, pressure tested",
+    ],
+    industries: [
+      "Machine tools",
+      "Steel & metal forming",
+      "Material handling",
+      "Construction & mobile equipment",
+      "Plastics & rubber processing",
+      "Special purpose machinery",
+    ],
+    variants: [
+      {
+        slug: "hydraulic-mainifold-block",
+        name: "Hydraulic Manifold Block",
+        tagline: "Centralised hydraulic power for efficient operation.",
+        description:
+          "A hydraulic manifold block that integrates all necessary components for controlling hydraulic systems, ensuring reliable and efficient operation.",
+        highlights: [
+          "Centralised hydraulic power for efficient operation",
+          "Compact design for easy integration",
+          "Reliable and durable construction",
+          "Easy maintenance and serviceability",
+        ],
+        applications: [
+          "Heavy die transfer in/out of press",
+          "Press lines with frequent die rotation",
+          "Retrofit onto existing bolster plates",
+        ],
+        specs: [
+          { label: "Table load capacity", value: "Up to 20T uniformly distributed" },
+          { label: "Ball unit spacing", value: "Engineered to die footprint" },
+          { label: "Table type", value: "Fixed or extendable/retractable" },
+          { label: "Changeover time", value: "Reduced to 10 – 15 minutes" },
+          { label: "Surface finish", value: "Hardened, wear-resistant ball units" },
+        ],
+      },
+      {
+        slug: "cartridge-valve-manifolds",
+        name: "Cartridge Valve Manifolds",
+        tagline: "Compact control blocks built around screw-in cartridge valves.",
+        description:
+          "Blocks machined with standard cartridge cavities, so relief, check, flow control and directional valves screw straight in and a complete control circuit fits in a fraction of the space.",
+        highlights: [
+          "Standard 2-, 3- and 4-way cartridge cavities",
+          "Very compact for the number of functions",
+          "Each valve replaceable without removing the block",
+          "Solenoid, manual and pilot-operated cartridges",
+        ],
+        applications: [
+          "Compact and mini power packs",
+          "Clamping and fixture circuits",
+          "Mobile hydraulics",
+        ],
+        specs: [
+          { label: "Cavity types", value: "Standard 2-, 3- and 4-way screw-in cavities" },
+          { label: "Valve functions", value: "Relief, check, flow control, directional, pressure reducing" },
+          { label: "Working pressure", value: "Up to 350 bar" },
+          { label: "Block material", value: "Aluminium or steel" },
+          { label: "Port threads", value: "BSP, metric or SAE / UNF" },
+          { label: "Testing", value: "Pressure and leak tested before dispatch" },
+        ],
+      },
+      {
+        slug: "cetop-subplate-bar-manifolds",
+        name: "CETOP Sub-plate & Bar Manifolds",
+        tagline: "Standard valve mounting faces for quick servicing.",
+        description:
+          "Single-station sub-plates and multi-station bar manifolds with ISO 4401 / CETOP mounting faces, so directional and modular stack valves bolt on and can be swapped without disturbing the pipework.",
+        highlights: [
+          "ISO 4401 / CETOP 03, 05 and 07 mounting faces",
+          "Single-station sub-plates to multi-station bars",
+          "Common pressure and tank galleries across stations",
+          "Valves replaced without breaking pipe connections",
+        ],
+        applications: [
+          "Power pack control stacks",
+          "Machine tools and presses",
+          "Multi-actuator industrial circuits",
+        ],
+        specs: [
+          { label: "Mounting pattern", value: "CETOP 03 (NG6), 05 (NG10), 07 (NG16)" },
+          { label: "Stations", value: "Single sub-plate or multi-station bar" },
+          { label: "Working pressure", value: "Up to 315 bar" },
+          { label: "Block material", value: "Steel or aluminium" },
+          { label: "Port threads", value: "BSP or SAE / UNF" },
+          { label: "Testing", value: "Pressure and leak tested before dispatch" },
         ],
       },
     ],

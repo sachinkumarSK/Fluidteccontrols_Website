@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Gauge, MoveVertical, RefreshCw, Settings2, SquareStack } from "lucide-react";
+import { Cuboid, Gauge, MoveVertical, RefreshCw, Settings2, SquareStack } from "lucide-react";
 
 import { SectionHeading } from "@/components/section-heading";
 import { CategoryCard } from "@/components/category-card";
@@ -19,6 +19,7 @@ const categoryIcons: Record<string, React.ComponentType<{ className?: string }>>
   "hydraulic-presses": SquareStack,
   "special-purpose-machines": Settings2,
   "quick-die-change-systems": RefreshCw,
+  "manifold-blocks": Cuboid,
 };
 
 export default function ProductsPage() {
@@ -30,7 +31,7 @@ export default function ProductsPage() {
           <SectionHeading
             eyebrow="Product catalog"
             title="Everything we design, build and test in-house"
-            description="Five product lines covering the hydraulic circuit end to end — from the cylinder and the power pack that drives it, to the press frame, the special purpose station, and the die-change system around it."
+            description="Six product lines covering the hydraulic circuit end to end — from the cylinder, the power pack that drives it and the manifold block that controls it, to the press frame, the special purpose station, and the die-change system around it."
           />
         </div>
       </section>

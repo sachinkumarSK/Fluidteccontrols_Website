@@ -93,13 +93,13 @@ Subject:  Your best single "hero" shot — a finished machine, a
           cylinder on a test bench, or your factory floor.
 
 
-3) PRODUCT CATEGORY PHOTOS  (5 images)
+3) PRODUCT CATEGORY PHOTOS  (6 images)
 -----------------------------------------
 One photo per product line. Each is reused twice automatically (as a
 small thumbnail on the homepage/product grid, and as a wide banner on
 that category's page) so pick a shot where the subject is centered.
 
-Size for all 5: 1600 x 900 px (16:9) or larger, same aspect ratio.
+Size for all 6: 1600 x 900 px (16:9) or larger, same aspect ratio.
 
 File:     images/categories/hydraulic-cylinders.jpg
 Subject:  A representative hydraulic cylinder (or a few lined up).
@@ -116,6 +116,9 @@ Subject:  One of your SPM stations/assembly lines.
 
 File:     images/categories/quick-die-change-systems.jpg
 Subject:  A quick die change clamp, table, or cart system.
+
+File:     images/categories/manifold-blocks.jpg
+Subject:  A machined hydraulic manifold block, bare or with valves fitted.
 
 
 4) INDIVIDUAL PRODUCT PHOTOS  (20 images)
@@ -152,6 +155,10 @@ best since it's cropped both ways.
   images/products/quick-die-change-systems/t-slot-manual-clamping-qdc.jpg
   images/products/quick-die-change-systems/automated-cart-type-qdc.jpg
 
+  images/products/manifold-blocks/custom-hydraulic-manifold-blocks.jpg
+  images/products/manifold-blocks/cartridge-valve-manifolds.jpg
+  images/products/manifold-blocks/cetop-subplate-bar-manifolds.jpg
+
 The matching folders already exist under images/products/ — just drop
 each file into the correct one. Don't have a photo for a specific
 variant yet? Leave it out — that one page will keep showing the
@@ -186,6 +193,7 @@ QUICK CHECKLIST
 [ ] images/categories/hydraulic-presses.jpg                         1600x900
 [ ] images/categories/special-purpose-machines.jpg                  1600x900
 [ ] images/categories/quick-die-change-systems.jpg                  1600x900
+[ ] images/categories/manifold-blocks.jpg                           1600x900
 [ ] images/products/hydraulic-cylinders/tie-rod-cylinders.jpg       1600x1600
 [ ] images/products/hydraulic-cylinders/welded-body-cylinders.jpg   1600x1600
 [ ] images/products/hydraulic-cylinders/telescopic-cylinders.jpg    1600x1600
@@ -206,6 +214,9 @@ QUICK CHECKLIST
 [ ] images/products/quick-die-change-systems/roller-ball-transfer-table.jpg 1600x1600
 [ ] images/products/quick-die-change-systems/t-slot-manual-clamping-qdc.jpg 1600x1600
 [ ] images/products/quick-die-change-systems/automated-cart-type-qdc.jpg    1600x1600
+[ ] images/products/manifold-blocks/custom-hydraulic-manifold-blocks.jpg   1600x1600
+[ ] images/products/manifold-blocks/cartridge-valve-manifolds.jpg          1600x1600
+[ ] images/products/manifold-blocks/cetop-subplate-bar-manifolds.jpg       1600x1600
 [ ] images/about-facility.jpg                                       1600x900
 [ ] images/contact-map.jpg                                          1600x900
 

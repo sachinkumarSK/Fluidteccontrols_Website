@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ArrowRight,
+  Cuboid,
   Gauge,
   Menu,
   MoveVertical,
@@ -41,6 +42,7 @@ const categoryIcons: Record<string, React.ComponentType<{ className?: string }>>
   "hydraulic-presses": SquareStack,
   "special-purpose-machines": Settings2,
   "quick-die-change-systems": RefreshCw,
+  "manifold-blocks": Cuboid,
 };
 
 const secondaryLinks = [
