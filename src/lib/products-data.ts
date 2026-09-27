@@ -631,34 +631,6 @@ export const productCategories: ProductCategory[] = [
         ],
       },
       {
-        slug: "die-clamp-power-packs",
-        name: "Power Packs For Die Clamp",
-        tagline: "Axial-piston systems for presses and heavy forming lines.",
-        description:
-          "Variable-displacement piston pumps with pressure and flow compensation for circuits that need to hold high pressure efficiently through long dwell periods, such as press and clamping cycles.",
-        highlights: [
-          "Axial-piston pumps with pressure compensation",
-          "Load-sensing options for multi-actuator circuits",
-          "Water-glycol and fire-resistant fluid compatibility",
-          "Heavy-duty air-blast or water-cooled oil coolers",
-        ],
-        applications: [
-          "Hydraulic presses",
-          "Die-casting machines",
-          "Forging equipment",
-          "Heavy clamping circuits",
-        ],
-        specs: [
-          { label: "Motor power", value: "1 HP – 2 HP" },
-          { label: "Pump type", value: "Gear pump, Piston Pump" },
-          { label: "Flow rate", value: "1 – 2 LPM" },
-          { label: "Max operating pressure", value: "250 bar" },
-          { label: "Reservoir capacity", value: "20 – 40 litres" },
-          { label: "Control", value: "PLC/HMI with proportional valves" },
-          { label: "Monitoring", value: "Pressure transducers & oil level" },
-        ],
-      },
-      {
         slug: "filteration-press-power-packs",
         name: "Power Packs for Filteration Presses",
         tagline: "Built around your circuit diagram, not a template.",
@@ -1176,7 +1148,8 @@ export const productCategories: ProductCategory[] = [
           { label: "Position sensing", value: "Pressure sensors + HMI status" },
           { label: "Safety", value: "Press-PLC interlock, clamp-confirm logic" },
         ],
-      },     {
+      },
+      {
         slug: "toggle-type-mould-clamp",
         name: "Toggle Type Mould Clamp",
         tagline: "Reliable clamping for demanding applications.",
@@ -1202,7 +1175,36 @@ export const productCategories: ProductCategory[] = [
           { label: "Position sensing", value: "Pressure sensors + HMI status" },
           { label: "Safety", value: "Press-PLC interlock, clamp-confirm logic" },
         ],
-      }, {
+      },
+      {
+        slug: "die-clamp-power-packs",
+        name: "Power Packs For Die Clamp",
+        tagline: "Axial-piston systems for presses and heavy forming lines.",
+        description:
+          "Variable-displacement piston pumps with pressure and flow compensation for circuits that need to hold high pressure efficiently through long dwell periods, such as press and clamping cycles.",
+        highlights: [
+          "Axial-piston pumps with pressure compensation",
+          "Load-sensing options for multi-actuator circuits",
+          "Water-glycol and fire-resistant fluid compatibility",
+          "Heavy-duty air-blast or water-cooled oil coolers",
+        ],
+        applications: [
+          "Hydraulic presses",
+          "Die-casting machines",
+          "Forging equipment",
+          "Heavy clamping circuits",
+        ],
+        specs: [
+          { label: "Motor power", value: "1 HP – 2 HP" },
+          { label: "Pump type", value: "Gear pump, Piston Pump" },
+          { label: "Flow rate", value: "1 – 2 LPM" },
+          { label: "Max operating pressure", value: "250 bar" },
+          { label: "Reservoir capacity", value: "20 – 40 litres" },
+          { label: "Control", value: "PLC/HMI with proportional valves" },
+          { label: "Monitoring", value: "Pressure transducers & oil level" },
+        ],
+      },
+      {
         slug: "die-clamp-for-heavy-forging-presses",
         name: "Die clamp for Heavy Forging Presses",
         tagline: "A low-cost first step up from raw T-slot bolting.",
