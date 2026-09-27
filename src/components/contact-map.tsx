@@ -15,7 +15,7 @@ const directionsHref = `https://www.google.com/maps/dir/?api=1&destination=${FAC
 export function ContactMap() {
   return (
     <div className="overflow-hidden rounded-2xl border bg-card shadow-sm">
-      <div className="aspect-[21/9] w-full">
+      <div className="aspect-21/9 w-full">
         <iframe
           src={embedSrc}
           title={`Map to the ${FACTORY_NAME} factory`}
