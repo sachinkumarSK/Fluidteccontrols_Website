@@ -397,6 +397,35 @@ export const productCategories: ProductCategory[] = [
         name: "Compact & Mini Power Packs",
         tagline: "Full hydraulic power in a footprint that fits inside the machine.",
         description:
+          "A proven pump-motor-reservoir arrangement configured against your flow and pressure requirement, with the valve bank and gauges you need for the circuit — nothing forced in, nothing left out.",
+        highlights: [
+          "Sized to duty point, not a nearest-fit catalog SKU",
+          "Vane or gear pump options for cost-sensitive circuits",
+          "Return-line and suction filtration as standard",
+          "Local start/stop panel with pressure gauge and thermometer",
+        ],
+        applications: [
+          "General machine tools",
+          "Conveyor & material handling drives",
+          "Clamping & fixturing circuits",
+          "Workshop test benches",
+        ],
+        specs: [
+          { label: "Motor power", value: "1 HP – 25 HP" },
+          { label: "Pump type", value: "Gear or vane, fixed displacement" },
+          { label: "Flow rate", value: "8 – 120 LPM" },
+          { label: "Max operating pressure", value: "160 bar" },
+          { label: "Reservoir capacity", value: "50 – 500 litres" },
+          { label: "Voltage / phase", value: "415V, 3-phase (custom on request)" },
+          { label: "Control", value: "Local push-button, pressure switch" },
+          { label: "Filtration", value: "Suction strainer + return-line filter" },
+        ],
+      },
+      {
+        slug: "compact-mini-power-packs",
+        name: "Compact & Mini Power Packs",
+        tagline: "Full hydraulic power in a footprint that fits inside the machine.",
+        description:
           "Skid-free, panel-mount units for machines where floor space is the constraint — the reservoir doubles as the base frame and the motor sits vertically to keep the footprint small.",
         highlights: [
           "Vertical motor-pump mounting to minimise footprint",
@@ -424,6 +453,35 @@ export const productCategories: ProductCategory[] = [
       {
         slug: "four-station-power-packs",
         name: "Four Station Power Packs",
+        tagline: "Full hydraulic power in a footprint that fits inside the machine.",
+        description:
+          "Skid-free, panel-mount units for machines where floor space is the constraint — the reservoir doubles as the base frame and the motor sits vertically to keep the footprint small.",
+        highlights: [
+          "Vertical motor-pump mounting to minimise footprint",
+          "Reservoir integrated into the base frame",
+          "Suitable for panel or in-machine mounting",
+          "Low-noise options for near-operator installations",
+        ],
+        applications: [
+          "Packaging machinery",
+          "Small presses & clamping stations",
+          "Lab and test equipment",
+          "Mobile service units",
+        ],
+        specs: [
+          { label: "Motor power", value: "0.5 HP – 5 HP" },
+          { label: "Pump type", value: "Gear pump, fixed displacement" },
+          { label: "Flow rate", value: "1 – 15 LPM" },
+          { label: "Max operating pressure", value: "180 bar" },
+          { label: "Reservoir capacity", value: "5 – 40 litres" },
+          { label: "Voltage / phase", value: "230V single-phase or 415V 3-phase" },
+          { label: "Control", value: "Solenoid valve, local or remote" },
+          { label: "Noise level", value: "< 68 dB(A) at 1 m" },
+        ],
+      },
+      {
+        slug: "expander-and-flattening-power-pack",
+        name: "Expander & Flattening Power Pack",
         tagline: "Full hydraulic power in a footprint that fits inside the machine.",
         description:
           "Skid-free, panel-mount units for machines where floor space is the constraint — the reservoir doubles as the base frame and the motor sits vertically to keep the footprint small.",
@@ -974,6 +1032,56 @@ export const productCategories: ProductCategory[] = [
         description:
           "A field of load-rated roller balls set into the bolster surface lets one operator slide a multi-tonne die in and out of the press by hand — no crane, no forklift, no waiting for material handling.",
         highlights: [
+          "One-person die movement without crane assistance",
+          "Load-rated ball transfer units set into bolster face",
+          "Available as fixed table or extendable/retractable",
+          "Compatible with existing die carts",
+        ],
+        applications: [
+          "Heavy die transfer in/out of press",
+          "Press lines with frequent die rotation",
+          "Retrofit onto existing bolster plates",
+        ],
+        specs: [
+          { label: "Table load capacity", value: "Up to 20T uniformly distributed" },
+          { label: "Ball unit spacing", value: "Engineered to die footprint" },
+          { label: "Table type", value: "Fixed or extendable/retractable" },
+          { label: "Changeover time", value: "Reduced to 10 – 15 minutes" },
+          { label: "Surface finish", value: "Hardened, wear-resistant ball units" },
+        ],
+      },
+      {
+        slug: "toggle-type-mould-clamp",
+        name: "Toggle Type Mould Clamp",
+        tagline: "Reliable clamping for demanding applications.",
+        description:
+          "A toggle-type mould clamp designed for reliable and consistent clamping performance in demanding applications.",
+        highlights: [
+          "One-person die movement without crane assistance",
+          "Load-rated ball transfer units set into bolster face",
+          "Available as fixed table or extendable/retractable",
+          "Compatible with existing die carts",
+        ],
+        applications: [
+          "Heavy die transfer in/out of press",
+          "Press lines with frequent die rotation",
+          "Retrofit onto existing bolster plates",
+        ],
+        specs: [
+          { label: "Table load capacity", value: "Up to 20T uniformly distributed" },
+          { label: "Ball unit spacing", value: "Engineered to die footprint" },
+          { label: "Table type", value: "Fixed or extendable/retractable" },
+          { label: "Changeover time", value: "Reduced to 10 – 15 minutes" },
+          { label: "Surface finish", value: "Hardened, wear-resistant ball units" },
+        ],
+      },
+      {
+        slug: "die-clamp-hot-forming",
+        name: "Die Clamp for Hot Forming",
+        tagline: "Secure clamping for hot forming applications.",
+        description:
+          "A specialised die clamp designed for secure clamping in hot forming applications, ensuring safety and reliability.",
+        highlights: [ 
           "One-person die movement without crane assistance",
           "Load-rated ball transfer units set into bolster face",
           "Available as fixed table or extendable/retractable",
