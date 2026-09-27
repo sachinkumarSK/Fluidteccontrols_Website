@@ -966,7 +966,7 @@ export const productCategories: ProductCategory[] = [
           "Sensor & pin insertion",
         ],
         specs: [
-          { label: "Application", value: "Press-fit / insertion" },
+          { label: "Application", value: "Support Arm for De-Coiler" },
           { label: "Force capacity", value: "5TON – 50TON" },
           { label: "Cycle time", value: "8 – 30 seconds (per station)" },
           { label: "Automation level", value: "Semi-auto to fully automatic" },
