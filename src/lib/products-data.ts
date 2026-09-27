@@ -1202,6 +1202,30 @@ export const productCategories: ProductCategory[] = [
           { label: "Position sensing", value: "Pressure sensors + HMI status" },
           { label: "Safety", value: "Press-PLC interlock, clamp-confirm logic" },
         ],
+      }, {
+        slug: "die-clamp-for-heavy-forging-presses",
+        name: "Die clamp for Heavy Forging Presses",
+        tagline: "A low-cost first step up from raw T-slot bolting.",
+        description:
+          "Pre-engineered, quick-swing manual clamps and locating stops standardise a changeover procedure that used to depend on the fitter's experience, without the capital cost of a hydraulic system.",
+        highlights: [
+          "Swing clamps replace loose T-bolts and washers",
+          "Standardised locating stops for repeatable die position",
+          "Low capital cost entry point into QDC discipline",
+          "Straightforward retrofit on any existing bolster",
+        ],
+        applications: [
+          "Small and mid-size press shops",
+          "Low-to-medium die-change frequency operations",
+          "Budget-constrained changeover improvement projects",
+        ],
+        specs: [
+          { label: "Clamping force", value: "25T – 100T per clamp" },
+          { label: "Actuation", value: "Single Acting/Double Acting" },
+          { label: "Changeover time", value: "Reduced to 2 – 3 seconds" },
+          { label: "Locating method", value: "Fixed locating stops / keys" },
+          { label: "Retrofit compatibility", value: "Standard T-slot bolster patterns" },
+        ],
       },
       {
         slug: "die-lifter",
@@ -1256,31 +1280,7 @@ export const productCategories: ProductCategory[] = [
         ],
       },
  
-      {
-        slug: "die-clamp-for-heavy-forging-presses",
-        name: "Die clamp for Heavy Forging Presses",
-        tagline: "A low-cost first step up from raw T-slot bolting.",
-        description:
-          "Pre-engineered, quick-swing manual clamps and locating stops standardise a changeover procedure that used to depend on the fitter's experience, without the capital cost of a hydraulic system.",
-        highlights: [
-          "Swing clamps replace loose T-bolts and washers",
-          "Standardised locating stops for repeatable die position",
-          "Low capital cost entry point into QDC discipline",
-          "Straightforward retrofit on any existing bolster",
-        ],
-        applications: [
-          "Small and mid-size press shops",
-          "Low-to-medium die-change frequency operations",
-          "Budget-constrained changeover improvement projects",
-        ],
-        specs: [
-          { label: "Clamping force", value: "25T – 100T per clamp" },
-          { label: "Actuation", value: "Single Acting/Double Acting" },
-          { label: "Changeover time", value: "Reduced to 2 – 3 seconds" },
-          { label: "Locating method", value: "Fixed locating stops / keys" },
-          { label: "Retrofit compatibility", value: "Standard T-slot bolster patterns" },
-        ],
-      },
+     
       {
         slug: "automated-cart-type-qdc",
         name: "Automated Cart-Type QDC",
