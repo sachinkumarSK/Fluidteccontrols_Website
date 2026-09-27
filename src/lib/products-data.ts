@@ -1150,10 +1150,10 @@ export const productCategories: ProductCategory[] = [
     variants: [
       {
         slug: "hydraulic-die-clamp",
-        name: "Hydraulic DIE Clamp",
+        name: "Hydraulic Die Clamp",
         tagline: "Replace T-slot bolting with one-touch hydraulic clamps.",
         description:
-          "Hydraulic clamps bolted to the existing bolster replace manual T-slot bolting entirely — the operator triggers all clamps simultaneously from a single control station instead of walking the press bed with a wrench.",
+          "The clamp requires dedicated U-shaped slots integrated directly into the die shoe, while the bottom leg is specifically machined to slide securely into the bolster’s standard T-slots",
         highlights: [
           "Simultaneous multi-clamp actuation from one station",
           "Retrofits onto existing press bolster T-slots",
@@ -1166,7 +1166,9 @@ export const productCategories: ProductCategory[] = [
           "High-mix, low-volume press shops",
         ],
         specs: [
-          { label: "Clamping force", value: "1 TON – 25 TON per clamp" },
+          
+          { label: "Clamping force", value: "2 TON – 30 TON per clamp" },
+          { label: "Stroke Range", value: "4 - 8 mm" },
           { label: "Clamps per system", value: "4 – 12 (per bolster size)" },
           { label: "Changeover time", value: "Reduced to 2 – 3 minutes" },
           { label: "Working Pressure", value: "250 BAR (3600 PSI)" },
@@ -1177,7 +1179,7 @@ export const productCategories: ProductCategory[] = [
       },
       {
         slug: "10-Ton-die-clamp",
-        name: "10 Ton Hydraulic DIE Clamp",
+        name: "10 Ton Hydraulic Die Clamp",
         tagline: "Replace T-slot bolting with one-touch hydraulic clamps.",
         description:
           "Hydraulic clamps bolted to the existing bolster replace manual T-slot bolting entirely — the operator triggers all clamps simultaneously from a single control station instead of walking the press bed with a wrench.",
@@ -1284,7 +1286,7 @@ export const productCategories: ProductCategory[] = [
         name: "Die Clamp for Hot Forming",
         tagline: "Secure clamping for hot forming applications.",
         description:
-          "A specialised die clamp designed for secure clamping in hot forming applications, ensuring safety and reliability.",
+          "A specialised Die clamp designed for secure clamping in hot forming applications, ensuring safety and reliability.",
         highlights: [ 
           "One-person die movement without crane assistance",
           "Load-rated ball transfer units set into bolster face",
