@@ -846,7 +846,7 @@ export const productCategories: ProductCategory[] = [
         ],
         specs: [
           { label: "Application", value: "Press-fit / insertion" },
-          { label: "Force capacity", value: "0.5T – 20T" },
+          { label: "Force capacity", value: "5TON – 20TON" },
           { label: "Cycle time", value: "8 – 20 seconds (per station)" },
           { label: "Automation level", value: "Semi-auto to fully automatic" },
           { label: "Positioning accuracy", value: "± 0.02 mm" },
