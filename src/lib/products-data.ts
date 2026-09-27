@@ -174,9 +174,71 @@ export const productCategories: ProductCategory[] = [
         ],
       },
       {
+        slug: "upsetting-butt-welding-cylinder",
+        name: "Upsetting Butt Welding Cylinder",
+        tagline: "The absolute cylinder for general Upsetting Butt Welding.",
+        description:
+          "NFPA-interchangeable solid-type construction that is fully serviceable in the field — end caps unbolt for seal changes without cutting or re-welding, which keeps machine downtime to a repair, not a replacement.",
+        highlights: [
+          "Field-serviceable end caps, no welding required for rebuilds",
+          "NFPA-interchangeable envelope dimensions",
+          "Polyurethane or PTFE seal sets rated for 350 bar",
+          "Stainless tie-rods available for washdown environments",
+        ],
+        applications: [
+          "General industrial machinery",
+          "Material handling equipment",
+          "Agricultural implements",
+          "Test rigs and fixtures",
+        ],
+        specs: [
+          { label: "Bore diameter", value: "40 mm – 500 mm" },
+          { label: "Rod diameter", value: "22 mm – 450 mm" },
+          { label: "Stroke length", value: "Up to 3,000 mm" },
+          { label: "Rated working pressure", value: "280 bar (4,000 psi)" },
+          { label: "Proof pressure", value: "1.2× rated (test certified)" },
+          { label: "Cylinder action", value: "Single or double acting" },
+          { label: "Mounting styles", value: "Flange, clevis, trunnion, foot" },
+          { label: "Seal material", value: "Polyurethane / PTFE / Viton" },
+          { label: "Cushioning", value: "Adjustable, either end or both" },
+          { label: "Port type", value: "SAE straight thread / BSP" },
+        ],
+      },
+      {
         slug: "heavy-duty-cylinder",
         name: "Heavy-Duty 630Ton Cylinder",
         tagline: "The absolute cylinder for heavy-duty industrial hydraulics.",
+        description:
+          "NFPA-interchangeable solid-type construction that is fully serviceable in the field — end caps unbolt for seal changes without cutting or re-welding, which keeps machine downtime to a repair, not a replacement.",
+        highlights: [
+          "Field-serviceable end caps, no welding required for rebuilds",
+          "NFPA-interchangeable envelope dimensions",
+          "Polyurethane or PTFE seal sets rated for 350 bar",
+          "Stainless tie-rods available for washdown environments",
+        ],
+        applications: [
+          "General industrial machinery",
+          "Material handling equipment",
+          "Agricultural implements",
+          "Test rigs and fixtures",
+        ],
+        specs: [
+          { label: "Bore diameter", value: "40 mm – 500 mm" },
+          { label: "Rod diameter", value: "22 mm – 450 mm" },
+          { label: "Stroke length", value: "Up to 3,000 mm" },
+          { label: "Rated working pressure", value: "280 bar (4,000 psi)" },
+          { label: "Proof pressure", value: "1.2× rated (test certified)" },
+          { label: "Cylinder action", value: "Single or double acting" },
+          { label: "Mounting styles", value: "Flange, clevis, trunnion, foot" },
+          { label: "Seal material", value: "Polyurethane / PTFE / Viton" },
+          { label: "Cushioning", value: "Adjustable, either end or both" },
+          { label: "Port type", value: "SAE straight thread / BSP" },
+        ],
+      },
+      {
+        slug: "clamping-cylinder",
+        name: "Clamping Cylinder",
+        tagline: "clamping-cylinder-for-Butt-welding Application",
         description:
           "NFPA-interchangeable solid-type construction that is fully serviceable in the field — end caps unbolt for seal changes without cutting or re-welding, which keeps machine downtime to a repair, not a replacement.",
         highlights: [
@@ -484,6 +546,35 @@ export const productCategories: ProductCategory[] = [
       {
         slug: "four-station-power-packs",
         name: "Four Station Power Packs",
+        tagline: "Full hydraulic power in a footprint that fits inside the machine.",
+        description:
+          "Skid-free, panel-mount units for machines where floor space is the constraint — the reservoir doubles as the base frame and the motor sits vertically to keep the footprint small.",
+        highlights: [
+          "Vertical motor-pump mounting to minimise footprint",
+          "Reservoir integrated into the base frame",
+          "Suitable for panel or in-machine mounting",
+          "Low-noise options for near-operator installations",
+        ],
+        applications: [
+          "Packaging machinery",
+          "Small presses & clamping stations",
+          "Lab and test equipment",
+          "Mobile service units",
+        ],
+        specs: [
+          { label: "Motor power", value: "0.5 HP – 5 HP" },
+          { label: "Pump type", value: "Gear pump, fixed displacement" },
+          { label: "Flow rate", value: "1 – 15 LPM" },
+          { label: "Max operating pressure", value: "180 bar" },
+          { label: "Reservoir capacity", value: "5 – 40 litres" },
+          { label: "Voltage / phase", value: "230V single-phase or 415V 3-phase" },
+          { label: "Control", value: "Solenoid valve, local or remote" },
+          { label: "Noise level", value: "< 68 dB(A) at 1 m" },
+        ],
+      },
+      {
+        slug: "vmc-machine-hydraulic-power-pack",
+        name: "VMC Machine Hydraulic Power Pack", 
         tagline: "Full hydraulic power in a footprint that fits inside the machine.",
         description:
           "Skid-free, panel-mount units for machines where floor space is the constraint — the reservoir doubles as the base frame and the motor sits vertically to keep the footprint small.",
