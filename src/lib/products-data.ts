@@ -887,8 +887,8 @@ export const productCategories: ProductCategory[] = [
         ],
       },
       {
-        slug: "assembly-testing-spm",
-        name: "Assembly & Testing SPM",
+        slug: "transfering-and-cutting-spm",
+        name: "Transfering And Cutting SPM",
         tagline: "Combine assembly and functional test in a single station.",
         description:
           "Assembly and leak, load or functional testing happen in the same station and the same cycle, so a defective assembly is caught before it ever leaves the fixture rather than at a downstream test bench.",
