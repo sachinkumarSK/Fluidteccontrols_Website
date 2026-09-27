@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const SLIDE_INTERVAL_MS = 10_000;
@@ -17,17 +18,28 @@ type ImageSlideshowProps = {
  * Crossfades through `images` in place, one at a time, every 10s. Used
  * whenever a slot has more than one photo (see resolveImageGallery) —
  * with a single image it just renders that image, no timer involved.
+ * A ">" button jumps to the next photo, wrapping back to the first, and
+ * the 10s timer starts over after each click.
  */
 export function ImageSlideshow({ images, alt, priority, sizes }: ImageSlideshowProps) {
   const [index, setIndex] = useState(0);
 
+  // Re-armed every time the photo changes, so a click on ">" is followed
+  // by a full 10s before the next automatic switch.
   useEffect(() => {
     if (images.length <= 1) return;
-    const timer = setInterval(() => {
+    const timer = setTimeout(() => {
       setIndex((current) => (current + 1) % images.length);
     }, SLIDE_INTERVAL_MS);
-    return () => clearInterval(timer);
-  }, [images.length]);
+    return () => clearTimeout(timer);
+  }, [index, images.length]);
+
+  function showNext(event: React.MouseEvent<HTMLButtonElement>) {
+    // Product cards wrap the photo in a link; switching photos must not open the product.
+    event.preventDefault();
+    event.stopPropagation();
+    setIndex((current) => (current + 1) % images.length);
+  }
 
   return (
     <>
@@ -45,6 +57,16 @@ export function ImageSlideshow({ images, alt, priority, sizes }: ImageSlideshowP
           )}
         />
       ))}
+      {images.length > 1 && (
+        <button
+          type="button"
+          onClick={showNext}
+          aria-label={`Next image (${index + 1} of ${images.length})`}
+          className="absolute top-1/2 right-3 z-10 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white shadow-md backdrop-blur-sm transition-colors hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          <ChevronRight className="size-5" strokeWidth={2.25} />
+        </button>
+      )}
     </>
   );
 }
