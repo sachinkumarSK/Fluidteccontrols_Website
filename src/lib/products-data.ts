@@ -906,12 +906,11 @@ export const productCategories: ProductCategory[] = [
         ],
         specs: [
           { label: "Application", value: "Assembly + functional test" },
-          { label: "Force capacity", value: "0.5T – 10T" },
+          { label: "Force capacity", value: "5TON – 100TON" },
           { label: "Test modules", value: "Leak, load, torque (as required)" },
-          { label: "Cycle time", value: "15 – 45 seconds" },
-          { label: "Automation level", value: "Semi-auto to fully automatic" },
+          { label: "Cycle time", value: "2 – 5 seconds" },
+          { label: "Automation level", value: "fully automatic" },
           { label: "Control system", value: "PLC + HMI, SCADA/MES ready" },
-          { label: "Data output", value: "Pass/fail log, test-value export" },
           { label: "Power supply", value: "415V, 3-phase" },
         ],
       },
@@ -935,7 +934,7 @@ export const productCategories: ProductCategory[] = [
         ],
         specs: [
           { label: "Application", value: "Riveting / clinching" },
-          { label: "Force capacity", value: "1T – 15T" },
+          { label: "Force capacity", value: "5TON – 15TON" },
           { label: "Riveting points", value: "Single or multi-point head" },
           { label: "Cycle time", value: "5 – 15 seconds" },
           { label: "Automation level", value: "Semi-auto to fully automatic" },
@@ -964,7 +963,7 @@ export const productCategories: ProductCategory[] = [
         ],
         specs: [
           { label: "Application", value: "Internal / external broaching" },
-          { label: "Force capacity", value: "5T – 50T" },
+          { label: "Force capacity", value: "5TON – 50TON" },
           { label: "Stroke length", value: "300 mm – 1,500 mm" },
           { label: "Feed rate", value: "Programmable, constant velocity" },
           { label: "Configuration", value: "Vertical or horizontal" },
