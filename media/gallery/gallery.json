@@ -3,5 +3,10 @@
     "slug": "robot_gripper",
     "title": "Robot Gripper in Action",
     "description": "A demonstration of the robot gripper in action."
+  },
+  {
+    "slug": "100_ton_High_speed_Press",
+    "title": "100 Ton High Speed Press in Action",
+    "description": "A demonstration of the 100 ton high speed press."
   }
 ]
