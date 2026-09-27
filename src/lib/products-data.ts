@@ -1279,34 +1279,6 @@ export const productCategories: ProductCategory[] = [
           { label: "Surface finish", value: "Hardened, wear-resistant ball units" },
         ],
       },
- 
-     
-      {
-        slug: "automated-cart-type-qdc",
-        name: "Automated Cart-Type QDC",
-        tagline: "Fully automated die exchange for high-mix production lines.",
-        description:
-          "A motorised die cart docks at the press, hydraulic clamps engage automatically, and the PLC sequences the entire exchange — the highest level of changeover automation for lines that switch dies multiple times per shift.",
-        highlights: [
-          "Motorised cart with automatic press docking",
-          "Fully sequenced PLC-controlled exchange cycle",
-          "Barcode/RFID die identification and recipe recall",
-          "Designed for multiple changeovers per shift",
-        ],
-        applications: [
-          "High-mix automotive stamping lines",
-          "Multi-shift production with frequent die changes",
-          "Lean manufacturing changeover programs (SMED)",
-        ],
-        specs: [
-          { label: "Clamping force", value: "10T – 100T per clamp" },
-          { label: "Cart load capacity", value: "Up to 30T" },
-          { label: "Changeover time", value: "Reduced to under 5 minutes" },
-          { label: "Control system", value: "PLC with die-recipe recall" },
-          { label: "Identification", value: "Barcode / RFID die tagging" },
-          { label: "Safety", value: "Full press-PLC interlock, light curtains" },
-        ],
-      },
     ],
   },
   {
