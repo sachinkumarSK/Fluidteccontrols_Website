@@ -1215,16 +1215,16 @@ export const productCategories: ProductCategory[] = [
           "Straightforward retrofit on any existing bolster",
         ],
         applications: [
-          "Small and mid-size press shops",
+          "Suitable for 500TON - 15000TON forging presses",
           "Low-to-medium die-change frequency operations",
           "Budget-constrained changeover improvement projects",
         ],
         specs: [
           { label: "Clamping force", value: "25T – 100T per clamp" },
-          { label: "Actuation", value: "Single Acting/Double Acting" },
-          { label: "Changeover time", value: "Reduced to 2 – 3 seconds" },
+          { label: "Actuation", value: "Double Acting" },
+          { label: "Changeover time", value: "Reduced to 5 – 10 Minutes" },
           { label: "Locating method", value: "Fixed locating stops / keys" },
-          { label: "Retrofit compatibility", value: "Standard T-slot bolster patterns" },
+          { label: "Retrofit compatibility", value: "Fit with table Permanently" },
         ],
       },
       {
