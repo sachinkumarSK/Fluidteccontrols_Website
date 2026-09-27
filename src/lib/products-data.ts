@@ -1176,6 +1176,32 @@ export const productCategories: ProductCategory[] = [
           { label: "Position sensing", value: "Pressure sensors + HMI status" },
           { label: "Safety", value: "Press-PLC interlock, clamp-confirm logic" },
         ],
+      },     {
+        slug: "toggle-type-mould-clamp",
+        name: "Toggle Type Mould Clamp",
+        tagline: "Reliable clamping for demanding applications.",
+        description:
+          "This Toggle-type clamp does not require a U-slot on the die shoe, it may be used in a wide range of applications. The base of the clamp is machined to fit the T-slot on the bolster. The flange-mount model clamp may be bolted onto the bolster plate or directly to the machine frame.",
+        highlights: [
+          "Versatility: Eliminates the need for specific U-slots on the die shoe, allowing you to clamp completely flat surfaces or varied die heights.",
+          "Compatibility: The machined base slides smoothly into standard machine T-slots for quick positioning.",
+          "Flexible Mounting: Offers a flange-mount alternative so you can bolt it down permanently when a T-slot isn't available.",
+        ],
+        applications: [
+          "To avoid die changeover delays in high-mix production lines",
+          "Press lines with frequent die rotation",
+          "Retrofit onto existing bolster plates",
+        ],
+        specs: [
+          { label: "Clamping Force", value: "1 - 25 TON" },
+         { label: "Stroke Range", value: "4 - 8 mm" },
+          { label: "Clamps per system", value: "4 – 12 (per bolster size)" },
+          { label: "Changeover time", value: "Reduced to 2 – 3 minutes" },
+          { label: "Working Pressure", value: "250 BAR (3600 PSI)" },
+          { label: "Actuation", value: "Hydraulic, single control station" },
+          { label: "Position sensing", value: "Pressure sensors + HMI status" },
+          { label: "Safety", value: "Press-PLC interlock, clamp-confirm logic" },
+        ],
       },
       {
         slug: "die-lifter",
@@ -1229,33 +1255,7 @@ export const productCategories: ProductCategory[] = [
           { label: "Surface finish", value: "Hardened, wear-resistant ball units" },
         ],
       },
-      {
-        slug: "toggle-type-mould-clamp",
-        name: "Toggle Type Mould Clamp",
-        tagline: "Reliable clamping for demanding applications.",
-        description:
-          "This Toggle-type clamp does not require a U-slot on the die shoe, it may be used in a wide range of applications. The base of the clamp is machined to fit the T-slot on the bolster. The flange-mount model clamp may be bolted onto the bolster plate or directly to the machine frame.",
-        highlights: [
-          "Versatility: Eliminates the need for specific U-slots on the die shoe, allowing you to clamp completely flat surfaces or varied die heights.",
-          "Compatibility: The machined base slides smoothly into standard machine T-slots for quick positioning.",
-          "Flexible Mounting: Offers a flange-mount alternative so you can bolt it down permanently when a T-slot isn't available.",
-        ],
-        applications: [
-          "To avoid die changeover delays in high-mix production lines",
-          "Press lines with frequent die rotation",
-          "Retrofit onto existing bolster plates",
-        ],
-        specs: [
-          { label: "Clamping Force", value: "1 - 25 TON" },
-         { label: "Stroke Range", value: "4 - 8 mm" },
-          { label: "Clamps per system", value: "4 – 12 (per bolster size)" },
-          { label: "Changeover time", value: "Reduced to 2 – 3 minutes" },
-          { label: "Working Pressure", value: "250 BAR (3600 PSI)" },
-          { label: "Actuation", value: "Hydraulic, single control station" },
-          { label: "Position sensing", value: "Pressure sensors + HMI status" },
-          { label: "Safety", value: "Press-PLC interlock, clamp-confirm logic" },
-        ],
-      },
+ 
       {
         slug: "die-clamp-for-heavy-forging-presses",
         name: "Die clamp for Heavy Forging Presses",
