@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The product editor is a separate Cloudflare Worker app with its own tooling.
+    "admin/**",
   ]),
 ]);
 

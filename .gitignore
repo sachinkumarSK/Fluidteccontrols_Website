@@ -37,6 +37,11 @@ yarn-error.log*
 # vercel
 .vercel
 
+# product editor app (admin/): its dependencies, local build files and local secrets
+/admin/node_modules/
+/admin/.wrangler/
+/admin/.dev.vars
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
