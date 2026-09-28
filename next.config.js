@@ -1,3 +1,4 @@
+
 // @ts-check
 
 // Public base URL of the Cloudflare R2 bucket that serves gallery videos and
