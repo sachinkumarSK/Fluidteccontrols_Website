@@ -5,7 +5,9 @@ import Image from "next/image";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const SLIDE_INTERVAL_MS = 10_000;
+// How long each photo stays before the slideshow moves on, in milliseconds.
+// 3_000 = 3 seconds. Change this one number to change the speed everywhere.
+const SLIDE_INTERVAL_MS = 3_000;
 
 type ImageSlideshowProps = {
   images: string[];
@@ -15,17 +17,17 @@ type ImageSlideshowProps = {
 };
 
 /**
- * Crossfades through `images` in place, one at a time, every 10s. Used
+ * Crossfades through `images` in place, one at a time, every 3s. Used
  * whenever a slot has more than one photo (see resolveImageGallery) —
  * with a single image it just renders that image, no timer involved.
  * A ">" button jumps to the next photo, wrapping back to the first, and
- * the 10s timer starts over after each click.
+ * the 3s timer starts over after each click.
  */
 export function ImageSlideshow({ images, alt, priority, sizes }: ImageSlideshowProps) {
   const [index, setIndex] = useState(0);
 
   // Re-armed every time the photo changes, so a click on ">" is followed
-  // by a full 10s before the next automatic switch.
+  // by a full 3s before the next automatic switch.
   useEffect(() => {
     if (images.length <= 1) return;
     const timer = setTimeout(() => {
