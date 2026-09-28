@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Product editor · Fluidteccontrols</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#/">Fluidteccontrols <span>Product editor</span></a>
+        <nav class="topnav" aria-label="Main">
+          <a href="#/">Products</a>
+          <a href="#/history">Recent changes</a>
+          <a id="site-link" href="https://fluidteccontrols.in" target="_blank" rel="noopener">Open website ↗</a>
+        </nav>
+        <span id="who" class="who"></span>
+      </div>
+    </header>
+
+    <main id="app" class="page">
+      <p class="loading">Loading…</p>
+    </main>
+
+    <div id="overlay" class="overlay" hidden>
+      <div class="overlay-box" role="status" aria-live="assertive">
+        <div class="spinner" aria-hidden="true"></div>
+        <p id="overlay-text">Publishing…</p>
+        <p class="muted">Please keep this page open.</p>
+      </div>
+    </div>
+  </body>
+</html>

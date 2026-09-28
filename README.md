@@ -38,6 +38,7 @@ The live site is **https://fluidteccontrols.in**.
 | Domain registration | Hostinger. Its nameservers point to Cloudflare. |
 | DNS, HTTPS and CDN for the site | Cloudflare, Free plan. Manage every DNS record there, not in hPanel. |
 | Gallery videos | Cloudflare R2 bucket `fluidteccontrols`, served at https://media.fluidteccontrols.in |
+| Product editor | https://admin.fluidteccontrols.in, a Cloudflare Worker in [admin/](admin/README.md), behind Cloudflare Access |
 
 ### Deploying
 
@@ -103,7 +104,8 @@ records with the new addresses shown in hPanel.
 
 This is a Next.js **App Router** site — almost every page is a plain
 Server Component that renders static content or maps over data from
-`products-data.ts` (no client JS, no API calls). The one exception is the
+`products-data.ts`, which reads `src/content/products.json` (no client JS, no
+API calls). The one exception is the
 contact form, which needs interactivity (typing, submitting, showing a
 toast), so it's split in two:
 
@@ -165,7 +167,8 @@ runs fine, the form just won't deliver until the key is added.
 
 | What | Where |
 |---|---|
-| Product catalog data (categories, variants, specs) | [src/lib/products-data.ts](src/lib/products-data.ts) |
+| Product catalog data (categories, variants, specs) | [src/content/products.json](src/content/products.json), with its types and helpers in [src/lib/products-data.ts](src/lib/products-data.ts) |
+| Product editor app (admin.fluidteccontrols.in) | [admin/](admin/README.md) |
 | Site-wide colors / brand tokens | [src/app/globals.css](src/app/globals.css) — see the `--brand-*` and `--primary` custom properties |
 | Header / nav (incl. the Products mega-menu) | [src/components/site-header.tsx](src/components/site-header.tsx) |
 | Footer | [src/components/site-footer.tsx](src/components/site-footer.tsx) |
@@ -184,14 +187,20 @@ runs fine, the form just won't deliver until the key is added.
 
 ## Adding or editing products
 
-Everything under **Products** is generated from the single array in
-`src/lib/products-data.ts`. To add a new variant to an existing category
+**Without code:** use the product editor at https://admin.fluidteccontrols.in.
+It adds, edits, moves and deletes products and their photos, and publishes
+each change as one commit on `master`, which Hostinger then deploys. Setup
+and the how-to guide are in [admin/README.md](admin/README.md). Because it
+commits to `master`, run `git pull` before you start coding.
+
+**In code:** everything under **Products** is generated from
+`src/content/products.json`. To add a new variant to an existing category
 (e.g. a new cylinder type), add an entry to that category's `variants`
 array — the listing page and a new detail page at
 `/products/<category>/<new-slug>` appear automatically, including its spec
-table. To add a whole new category, add a new object to
-`productCategories` and give it an icon in the `categoryIcons` maps in
-`site-header.tsx`, `page.tsx` and `products/page.tsx`.
+table. To add a whole new category, add a new object to the top-level array
+and give it an icon in the `categoryIcons` maps in `site-header.tsx`,
+`page.tsx` and `products/page.tsx`.
 
 All specs, highlights and applications in there are **placeholder content**
 written to be industry-plausible — replace them with real datasheet values
@@ -249,6 +258,6 @@ mode under `.dark`. Change the color there and it propagates everywhere.
 - Real phone number, address and email (currently placeholder values in
   `site-header.tsx`, `site-footer.tsx`, `contact/page.tsx`)
 - Product photography in place of every `ImagePlaceholder`, see `public/images/README.txt` for the full list
-- Real specifications per product variant in `products-data.ts`
+- Real specifications per product variant in `src/content/products.json`
 - `RESEND_API_KEY` env var (see "Linking your Gmail to the enquiry form" above) — required for the contact form to actually send
 - Favicon (`src/app/favicon.ico`) is still the default Next.js icon

@@ -1,0 +1,47 @@
+// Cloudflare Worker settings for the product editor (admin.fluidteccontrols.in).
+// Setup steps: see README.md in this folder.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fluidteccontrols-admin",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-09-26",
+
+  // Serve the editor page from public/, but run the Worker first on every
+  // request so nothing (not even the page) loads without a valid sign-in.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "single-page-application"
+  },
+
+  // Only reachable at the custom domain below, which Cloudflare Access protects.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "admin.fluidteccontrols.in", "custom_domain": true }],
+
+  "observability": { "enabled": true },
+
+  "vars": {
+    // Where the website's code lives. The editor commits to this branch;
+    // Hostinger redeploys the site whenever it changes.
+    "GITHUB_OWNER": "sachinkumarSK",
+    "GITHUB_REPO": "Fluidteccontrols_webpage",
+    "GITHUB_BRANCH": "master",
+    "PRODUCTS_PATH": "src/content/products.json",
+    "PRODUCT_IMAGES_DIR": "public/images/products",
+    "SITE_URL": "https://fluidteccontrols.in",
+
+    // Fill these in from Cloudflare Zero Trust after creating the Access
+    // application (README.md step 3). The editor refuses every request
+    // until both are set.
+    "ACCESS_TEAM_DOMAIN": "",
+    "ACCESS_AUD": "",
+
+    // Optional second lock: comma-separated emails allowed in, e.g.
+    // "dad@example.com,you@example.com". Leave empty to rely on Access alone.
+    "ALLOWED_EMAILS": ""
+  }
+  // The GitHub key is a secret, never stored here:
+  //   npx wrangler secret put GITHUB_TOKEN
+}
