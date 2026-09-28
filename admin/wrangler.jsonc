@@ -35,12 +35,12 @@
     // Fill these in from Cloudflare Zero Trust after creating the Access
     // application (README.md step 3). The editor refuses every request
     // until both are set.
-    "ACCESS_TEAM_DOMAIN": "",
-    "ACCESS_AUD": "",
+    "ACCESS_TEAM_DOMAIN": "https://ancient-field-039d.cloudflareaccess.com",
+    "ACCESS_AUD": "01ac770d76daa05f5904dce13dee4e7204f3a6608b2dd53046fc3d1c87b8f686",
 
     // Optional second lock: comma-separated emails allowed in, e.g.
     // "dad@example.com,you@example.com". Leave empty to rely on Access alone.
-    "ALLOWED_EMAILS": ""
+    "ALLOWED_EMAILS": "msachinkumar.sk@gmail.com,madhancontacts@gmail.com"
   }
   // The GitHub key is a secret, never stored here:
   //   npx wrangler secret put GITHUB_TOKEN
