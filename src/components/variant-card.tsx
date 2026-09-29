@@ -22,9 +22,9 @@ export function VariantCard({
         ratio="square"
         icon={Gauge}
         label={variant.name}
-        className="w-full rounded-none border-0 sm:w-56 sm:border-r"
+        className="w-full rounded-none border-0 sm:w-56 sm:shrink-0 sm:border-r"
       />
-      <div className="flex flex-1 flex-col gap-3 p-6">
+      <div className="flex min-w-0 flex-1 flex-col gap-3 p-6">
         <div>
           <h3 className="text-lg font-semibold text-foreground">{variant.name}</h3>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
@@ -33,7 +33,12 @@ export function VariantCard({
         </div>
         <div className="flex flex-wrap gap-1.5">
           {variant.specs.slice(0, 3).map((spec) => (
-            <Badge key={spec.label} variant="secondary" className="font-normal">
+            <Badge
+              key={spec.label}
+              variant="secondary"
+              // Long specs wrap onto a second line instead of pushing the photo narrower.
+              className="h-auto min-h-5 py-0 leading-4.5 font-normal whitespace-normal"
+            >
               {spec.label}: {spec.value}
             </Badge>
           ))}
