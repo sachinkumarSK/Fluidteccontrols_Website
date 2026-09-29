@@ -72,7 +72,7 @@ export function SiteHeader() {
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link href="/" className="shrink-0">
-          <LogoMark />
+          <LogoMark serifName />
         </Link>
 
         <div className="hidden lg:flex lg:items-center lg:gap-1">
@@ -182,7 +182,7 @@ export function SiteHeader() {
             <SheetContent side="right" className="w-[85%] p-0 sm:max-w-sm">
               <SheetHeader className="border-b">
                 <SheetTitle>
-                  <LogoMark />
+                  <LogoMark serifName />
                 </SheetTitle>
               </SheetHeader>
               <nav className="flex flex-1 flex-col gap-1 overflow-y-auto p-4">
