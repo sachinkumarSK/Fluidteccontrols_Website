@@ -884,58 +884,6 @@
         ]
       },
       {
-        "slug": "compact-mini-power-packs",
-        "name": "Compact & Mini Power Packs",
-        "tagline": "Full hydraulic power in a footprint that fits inside the machine.",
-        "description": "Skid-free, panel-mount units for machines where floor space is the constraint — the reservoir doubles as the base frame and the motor sits vertically to keep the footprint small.",
-        "highlights": [
-          "Vertical motor-pump mounting to minimise footprint",
-          "Reservoir integrated into the base frame",
-          "Suitable for panel or in-machine mounting",
-          "Low-noise options for near-operator installations"
-        ],
-        "applications": [
-          "Packaging machinery",
-          "Small presses & clamping stations",
-          "Lab and test equipment",
-          "Mobile service units"
-        ],
-        "specs": [
-          {
-            "label": "Motor power",
-            "value": "0.5 HP – 5 HP"
-          },
-          {
-            "label": "Pump type",
-            "value": "Gear pump, fixed displacement"
-          },
-          {
-            "label": "Flow rate",
-            "value": "1 – 15 LPM"
-          },
-          {
-            "label": "Max operating pressure",
-            "value": "180 bar"
-          },
-          {
-            "label": "Reservoir capacity",
-            "value": "5 – 40 litres"
-          },
-          {
-            "label": "Voltage / phase",
-            "value": "230V single-phase or 415V 3-phase"
-          },
-          {
-            "label": "Control",
-            "value": "Solenoid valve, local or remote"
-          },
-          {
-            "label": "Noise level",
-            "value": "< 68 dB(A) at 1 m"
-          }
-        ]
-      },
-      {
         "slug": "four-station-power-packs",
         "name": "Four Station Power Packs",
         "tagline": "Full hydraulic power in a footprint that fits inside the machine.",
