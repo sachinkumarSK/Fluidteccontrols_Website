@@ -19,7 +19,7 @@ export function LogoMark({
       </span>
       <span
         className={cn(
-          serifName ? "text-lg leading-none font-bold" : "font-semibold tracking-tight",
+          serifName ? "text-xl leading-none font-bold" : "font-semibold tracking-tight",
           tone === "dark" ? "text-white" : "text-foreground",
         )}
         style={serifName ? { fontFamily: '"Times New Roman", Times, serif' } : undefined}
