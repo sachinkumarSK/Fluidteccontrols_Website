@@ -11,6 +11,15 @@ const nextConfig = {
   images: {
     remotePatterns: r2PublicUrl ? [new URL("gallery/**", r2PublicUrl)] : [],
   },
+
+  // Production builds always compile from scratch. Hostinger builds in the
+  // same folder every time, and a webpack cache left behind by an interrupted
+  // build can break every later build with errors like "X is not exported
+  // from node_modules/...". The site is small, so the cache saves little.
+  webpack: (config, { dev }) => {
+    if (!dev) config.cache = false;
+    return config;
+  },
 };
 
 module.exports = nextConfig;
