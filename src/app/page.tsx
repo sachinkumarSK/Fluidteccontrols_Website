@@ -22,6 +22,8 @@ import { CategoryCard } from "@/components/category-card";
 import { CtaBand } from "@/components/cta-band";
 import { Reveal } from "@/components/reveal";
 import { ProductScrollShowcase } from "@/components/product-scroll-showcase";
+import { ClientMarquee } from "@/components/client-marquee";
+import { clients, clientsWithLogos } from "@/lib/clients-data";
 import { productCategories } from "@/lib/products-data";
 import { resolveImage } from "@/lib/image-source";
 import { cn } from "@/lib/utils";
@@ -210,6 +212,26 @@ export default function Home() {
       ))}
 
       <StatsStrip />
+
+      {/* Clients */}
+      <section className="border-b py-14">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="Our clients"
+            title="Trusted by leading manufacturers"
+          />
+          <Link
+            href="/clients"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium text-primary"
+          >
+            View all clients
+            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+        </div>
+        <div className="mt-8">
+          <ClientMarquee clients={clientsWithLogos().length >= 8 ? clientsWithLogos() : clients.slice(0, 16)} />
+        </div>
+      </section>
 
       {/* Product categories */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">

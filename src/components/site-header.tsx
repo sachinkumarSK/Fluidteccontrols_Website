@@ -47,6 +47,7 @@ const categoryIcons: Record<string, React.ComponentType<{ className?: string }>>
 
 const secondaryLinks = [
   { href: "/gallery", label: "Gallery" },
+  { href: "/clients", label: "Clients" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -137,6 +138,15 @@ export function SiteHeader() {
                   className="text-sm font-medium data-[active=true]:text-primary"
                 >
                   Gallery
+                </NavigationMenuLink>
+              </NavigationMenuItem>
+              <NavigationMenuItem>
+                <NavigationMenuLink
+                  render={<Link href="/clients" />}
+                  data-active={pathname === "/clients" ? "true" : undefined}
+                  className="text-sm font-medium data-[active=true]:text-primary"
+                >
+                  Clients
                 </NavigationMenuLink>
               </NavigationMenuItem>
               <NavigationMenuItem>

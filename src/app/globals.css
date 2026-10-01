@@ -248,3 +248,28 @@
     -webkit-mask-image: radial-gradient(75% 100% at 50% 0%, black 45%, transparent 100%);
   }
 }
+
+/* Homepage client strip: a slow continuous scroll that pauses on hover
+   and stays still for visitors who prefer reduced motion. */
+@keyframes client-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.client-marquee {
+  animation: client-marquee 70s linear infinite;
+}
+
+.client-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-marquee {
+    animation: none;
+  }
+}

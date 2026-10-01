@@ -50,6 +50,11 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link href="/clients" className="text-sm text-brand-navy-muted transition-colors hover:text-brand-accent">
+                Our Clients
+              </Link>
+            </li>
+            <li>
               <Link href="/contact" className="text-sm text-brand-navy-muted transition-colors hover:text-brand-accent">
                 Contact & Quotes
               </Link>
