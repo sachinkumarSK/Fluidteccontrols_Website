@@ -7,7 +7,8 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
-    "gallery:push": "node scripts/upload-gallery.mjs"
+    "gallery:push": "node scripts/upload-gallery.mjs",
+    "gallery:pull": "node scripts/upload-gallery.mjs --pull"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1141.0",

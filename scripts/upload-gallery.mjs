@@ -1,21 +1,30 @@
 // Pushes media/gallery/ (videos, thumbnails and gallery.json) to the
 // gallery/ folder of the Cloudflare R2 bucket that the website reads from.
 //
+//   npm run gallery:pull              copy the current list from the bucket into gallery.json
 //   npm run gallery:push              upload new or changed files
 //   npm run gallery:push -- --dry-run show what would be uploaded
 //   npm run gallery:push -- --force   re-upload everything
+//
+// The product editor's Gallery tab also changes the list in the bucket, so the
+// bucket's gallery.json is the master copy. Your gallery.json is only uploaded
+// when the bucket's list hasn't changed since you last pulled or pushed;
+// otherwise run gallery:pull first (or pass --overwrite-list to replace it).
 //
 // Reads R2_* credentials from .env.local (see .env.example). Nothing is ever
 // deleted from the bucket. See media/gallery/README.md.
 
 import fs from "node:fs";
 import path from "node:path";
-import { ListObjectsV2Command, S3Client } from "@aws-sdk/client-s3";
+import { GetObjectCommand, ListObjectsV2Command, S3Client } from "@aws-sdk/client-s3";
 import { Upload } from "@aws-sdk/lib-storage";
 
 const SOURCE_DIR = path.join(process.cwd(), "media", "gallery");
 const PREFIX = "gallery/";
 const MANIFEST = "gallery.json";
+const MANIFEST_KEY = PREFIX + MANIFEST;
+// ETag of the bucket's list when we last pulled or pushed it (git-ignored).
+const SYNC_FILE = path.join(SOURCE_DIR, ".remote-etag");
 
 const VIDEO_TYPES = { mp4: "video/mp4", webm: "video/webm", mov: "video/quicktime" };
 const IMAGE_TYPES = {
@@ -29,6 +38,8 @@ const IMAGE_TYPES = {
 const args = new Set(process.argv.slice(2));
 const dryRun = args.has("--dry-run");
 const force = args.has("--force");
+const pull = args.has("--pull");
+const overwriteList = args.has("--overwrite-list");
 
 // Environment variables win over .env.local, which wins over .env.
 for (const file of [".env.local", ".env"]) {
@@ -41,6 +52,40 @@ const missing = Object.entries({ R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCE
   .map(([name]) => name);
 if (missing.length > 0) {
   fail(`Missing ${missing.join(", ")} in .env.local. Copy them from .env.example and fill them in.`);
+}
+
+const client = new S3Client({
+  region: "auto",
+  endpoint: `https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
+  credentials: { accessKeyId: R2_ACCESS_KEY_ID, secretAccessKey: R2_SECRET_ACCESS_KEY },
+});
+
+/** The bucket's gallery.json as { text, etag }, or null if there is none yet. */
+async function readRemoteList() {
+  try {
+    const res = await client.send(new GetObjectCommand({ Bucket: R2_BUCKET, Key: MANIFEST_KEY }));
+    return { text: await res.Body.transformToString("utf-8"), etag: (res.ETag ?? "").replaceAll('"', "") };
+  } catch (error) {
+    if (error.name === "NoSuchKey" || error.$metadata?.httpStatusCode === 404) return null;
+    throw error;
+  }
+}
+
+const sameList = (a, b) => {
+  try {
+    return JSON.stringify(JSON.parse(a)) === JSON.stringify(JSON.parse(b));
+  } catch {
+    return false;
+  }
+};
+
+if (pull) {
+  const remoteList = await readRemoteList().catch((error) => fail(`Could not read the gallery list: ${error.message}`));
+  if (!remoteList) fail("The bucket has no gallery list yet, so there is nothing to pull.");
+  fs.writeFileSync(path.join(SOURCE_DIR, MANIFEST), remoteList.text);
+  fs.writeFileSync(SYNC_FILE, remoteList.etag);
+  console.log(`\nUpdated media/gallery/${MANIFEST} from the bucket (${JSON.parse(remoteList.text).length} videos).\n`);
+  process.exit(0);
 }
 
 function fail(message) {
@@ -101,12 +146,6 @@ try {
 }
 
 // 2. See what is already in the bucket.
-const client = new S3Client({
-  region: "auto",
-  endpoint: `https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
-  credentials: { accessKeyId: R2_ACCESS_KEY_ID, secretAccessKey: R2_SECRET_ACCESS_KEY },
-});
-
 const remote = new Map();
 try {
   let token;
@@ -121,15 +160,33 @@ try {
   fail(`Could not read bucket "${R2_BUCKET}": ${error.message}\n  Check the R2_* values in .env.local.`);
 }
 
-// 3. Decide what to upload. The manifest is tiny and always re-sent; other
-// files are skipped when the bucket already has the same size, uploaded
-// after the local file was last changed.
+// 3. Decide what to upload. Media files are skipped when the bucket already
+// has the same size, uploaded after the local file was last changed. The list
+// is only sent when it differs and the bucket's copy hasn't been changed
+// elsewhere (the product editor) since our last pull or push.
+const localListText = fs.readFileSync(path.join(SOURCE_DIR, MANIFEST), "utf-8");
+const remoteList = await readRemoteList().catch((error) => fail(`Could not read the gallery list: ${error.message}`));
+const lastSynced = fs.existsSync(SYNC_FILE) ? fs.readFileSync(SYNC_FILE, "utf-8").trim() : null;
+let sendList = true;
+if (remoteList && sameList(remoteList.text, localListText)) {
+  sendList = false;
+  if (!dryRun) fs.writeFileSync(SYNC_FILE, remoteList.etag);
+} else if (remoteList && remoteList.etag !== lastSynced && !overwriteList) {
+  sendList = false;
+  console.warn(
+    `\n! The gallery list was changed in the product editor since you last pulled it,\n` +
+      `  so your ${MANIFEST} will NOT be uploaded (video files still will be).\n` +
+      `  Run "npm run gallery:pull", add your entries again, then push again.\n` +
+      `  (Or add --overwrite-list to replace the editor's list with yours.)`,
+  );
+}
+
 const isUpToDate = (file) => {
   const existing = remote.get(file.key);
   return Boolean(existing) && existing.Size === file.size && existing.LastModified >= file.mtime;
 };
 const toUpload = localFiles
-  .filter((file) => force || file.kind === "manifest" || !isUpToDate(file))
+  .filter((file) => (file.kind === "manifest" ? sendList : force || !isUpToDate(file)))
   // Media first, manifest last, so the site never lists a video mid-upload.
   .sort((a, b) => (a.kind === "manifest") - (b.kind === "manifest"));
 
@@ -187,7 +244,8 @@ for (const file of toUpload) {
   });
 
   try {
-    await upload.done();
+    const result = await upload.done();
+    if (file.kind === "manifest" && result.ETag) fs.writeFileSync(SYNC_FILE, result.ETag.replaceAll('"', ""));
     process.stdout.write(`\r  ✔ ${label}                    \n`);
   } catch (error) {
     process.stdout.write("\n");

@@ -22,6 +22,10 @@
 
   "observability": { "enabled": true },
 
+  // The website's media bucket (gallery videos, thumbnails, gallery.json).
+  // The Gallery tab uploads straight into it; no keys needed for this.
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "fluidteccontrols" }],
+
   "vars": {
     // Where the website's code lives. The editor commits to this branch;
     // Hostinger redeploys the site whenever it changes.

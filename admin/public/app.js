@@ -1,6 +1,8 @@
 // Product editor page. Talks only to this Worker's /api/* routes, which do
 // the GitHub work. Plain JavaScript on purpose: no build step to maintain.
 
+import { createGallery } from "./gallery.js";
+
 const MAX_IMAGES = 12; // same as the website (src/lib/image-source.ts)
 const MAX_PHOTO_SIDE = 2000; // photos are shrunk to this many pixels on the long side
 
@@ -134,9 +136,9 @@ function hideOverlay() {
 
 function setActiveNav() {
   const hash = location.hash || "#/";
+  const section = hash.startsWith("#/history") ? "#/history" : hash.startsWith("#/gallery") ? "#/gallery" : "#/";
   for (const a of document.querySelectorAll(".topnav a")) {
-    const target = a.getAttribute("href");
-    a.classList.toggle("active", target === "#/history" ? hash.startsWith("#/history") : target === "#/" && !hash.startsWith("#/history"));
+    a.classList.toggle("active", a.getAttribute("href") === section);
   }
 }
 
@@ -154,8 +156,11 @@ async function loadCatalog(force = false) {
   return state.catalog;
 }
 
+const gallery = createGallery({ h, fill, app, api, errorBox, showOverlay, hideOverlay, state });
+
 // ---------------------------------------------------------------------------
-// Routing (#/, #/new/<category>, #/edit/<category>/<index>/<slug>, #/history, #/done)
+// Routing (#/, #/new/<category>, #/edit/<category>/<index>/<slug>, #/history, #/done,
+// #/gallery, #/gallery/new, #/gallery/edit/<slug>, #/gallery/restore/<slug>)
 
 let currentHash = location.hash || "#/";
 
@@ -184,6 +189,7 @@ async function render() {
     if (parts[0] === "new") await viewEditor({ mode: "add", category: parts[1] });
     else if (parts[0] === "edit") await viewEditor({ mode: "edit", category: parts[1], index: Number(parts[2]), slug: parts[3] });
     else if (parts[0] === "history") await viewHistory();
+    else if (parts[0] === "gallery") await gallery.render(parts.slice(1));
     else if (parts[0] === "done") viewDone();
     else await viewList();
   } catch (error) {

@@ -19,9 +19,13 @@ import {
   type SaveRequest,
 } from "./catalog.ts";
 import { GitHub, GitHubError } from "./github.ts";
+import { GalleryInputError } from "./gallery.ts";
+import { handleGalleryApi } from "./gallery-api.ts";
 
 export interface Env {
   ASSETS: Fetcher;
+  /** The R2 bucket the website's Gallery page reads (videos, thumbnails, gallery.json). */
+  MEDIA: R2Bucket;
   GITHUB_TOKEN: string;
   GITHUB_OWNER: string;
   GITHUB_REPO: string;
@@ -58,6 +62,7 @@ function securityHeaders(env: Env): Record<string, string> {
       "style-src 'self'",
       "script-src 'self'",
       "connect-src 'self'",
+      "media-src 'self' blob:",
       "frame-ancestors 'none'",
       "base-uri 'none'",
       "form-action 'self'",
@@ -82,6 +87,9 @@ function withHeaders(response: Response, headers: Record<string, string>): Respo
 }
 
 function errorResponse(env: Env, error: unknown): Response {
+  if (error instanceof GalleryInputError) {
+    return json(env, { error: error.message, fields: error.fields }, 400);
+  }
   if (error instanceof ValidationError) {
     return json(env, { error: error.message, fields: error.fields }, 400);
   }
@@ -184,12 +192,16 @@ async function handleApi(request: Request, env: Env, email: string): Promise<Res
   const route = `${request.method} ${url.pathname}`;
   const gh = github(env);
 
-  if (request.method === "POST") {
+  if (request.method !== "GET" && request.method !== "HEAD") {
     // Blocks other websites from making the signed-in browser post here.
     const origin = request.headers.get("Origin");
     if (request.headers.get("X-Requested-With") !== "product-editor" || (origin && origin !== url.origin)) {
       return json(env, { error: "Request blocked." }, 403);
     }
+  }
+
+  if (url.pathname === "/api/gallery" || url.pathname.startsWith("/api/gallery/")) {
+    return handleGalleryApi(request, env, email, (data, status) => json(env, data, status), securityHeaders(env));
   }
 
   switch (route) {

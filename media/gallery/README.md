@@ -12,6 +12,17 @@ from the Cloudflare R2 bucket **fluidteccontrols**, served at
 - **This folder** is your local staging area. Git ignores everything in it
   except `gallery.json` and this README.
 
+**Easiest way: the product editor.** The **Gallery** tab at
+https://admin.fluidteccontrols.in adds, edits, reorders and removes videos
+with no files or commands (see admin/README.md). The rest of this guide is
+for doing it from your computer instead.
+
+**The bucket's list is the master copy.** The editor changes
+`gallery/gallery.json` in the bucket directly, so run `npm run gallery:pull`
+before editing your local `gallery.json`. `npm run gallery:push` refuses to
+upload your list if it was changed in the editor since your last pull (it
+still uploads video files).
+
 ## Adding a video
 
 1. **Copy the video into this folder.** Its file name without the extension
@@ -23,7 +34,9 @@ from the Cloudflare R2 bucket **fluidteccontrols**, served at
    `h-frame-press-walkthrough.jpg`. `.jpg`, `.png`, `.webp` and `.avif` all
    work. Without one, the card shows a video icon. Older thumbnails in
    `public/images/gallery/` still work too.
-3. **Add an entry to `gallery.json`.** The order of entries is the order on the page.
+3. **Run `npm run gallery:pull`, then add an entry to `gallery.json`.** The
+   pull makes sure you start from the latest list. The order of entries is
+   the order on the page.
 
    ```json
    {
@@ -40,9 +53,8 @@ from the Cloudflare R2 bucket **fluidteccontrols**, served at
    npm run gallery:push -- --dry-run # preview, and show any warnings
    ```
 
-5. **Commit and push `gallery.json`.** The site doesn't read it from Git, but
-   the upload from any other computer sends that computer's copy and replaces
-   the list in the bucket. Keeping Git up to date keeps the list safe.
+5. **Optionally commit `gallery.json`** to keep a history of the list in Git.
+   The site reads the list from the bucket, not from Git.
 
 The video appears on the site within about 5 minutes. The script warns you
 about any entry that has no video and any video that has no entry. Neither
@@ -58,8 +70,8 @@ chunks and skips files that are already there.
 - **Replace:** overwrite the file with the same name and run
   `npm run gallery:push`. Visitors get the new version right away, because the
   site adds a version tag to each video URL.
-- **Remove:** delete the entry from `gallery.json` and run
-  `npm run gallery:push`. The script never deletes anything from the bucket,
+- **Remove:** run `npm run gallery:pull`, delete the entry from
+  `gallery.json` and run `npm run gallery:push`. The script never deletes anything from the bucket,
   so delete the video file in the Cloudflare dashboard to free up storage.
 
 ## Setting up on a new computer

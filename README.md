@@ -229,8 +229,9 @@ through Cloudflare's CDN. Storage is free up to 10 GB and about $1.35 a
 month at 100 GB. Bandwidth is always free.
 
 ```
-media/gallery/              your computer; only gallery.json is in Git
-        │  npm run gallery:push   (read & write R2 token in .env.local)
+Gallery tab of admin.fluidteccontrols.in  (writes through the editor's R2 binding)
+  or media/gallery/ on your computer      (npm run gallery:push, read & write R2 token in .env.local)
+        │
         ▼
 R2 bucket fluidteccontrols  gallery/<slug>.mp4, gallery/<slug>.jpg, gallery/gallery.json
         │  src/lib/gallery-data.ts lists it server-side (read-only token on Hostinger)
@@ -241,9 +242,12 @@ R2 bucket fluidteccontrols  gallery/<slug>.mp4, gallery/<slug>.jpg, gallery/gall
 visitor's browser           streams the video from Cloudflare's CDN
 ```
 
-To add a video, put it in `media/gallery/`, add an entry to `gallery.json`
-and run `npm run gallery:push`. The full guide, including setting up a new
-computer and troubleshooting, is in
+The easiest way to add, edit, reorder or remove videos is the **Gallery**
+tab of the product editor at https://admin.fluidteccontrols.in, which
+uploads straight to the bucket. From your computer: put the video in
+`media/gallery/`, run `npm run gallery:pull`, add an entry to
+`gallery.json` and run `npm run gallery:push`. The full guide, including
+setting up a new computer and troubleshooting, is in
 [media/gallery/README.md](media/gallery/README.md).
 
 ## Brand colors

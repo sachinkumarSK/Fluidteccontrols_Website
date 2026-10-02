@@ -3,7 +3,8 @@
 A separate, private web app for adding and editing products on
 https://fluidteccontrols.in without touching code. It is meant for someone
 with no coding knowledge: plain forms for the name, category, photos, key
-features, applications and specifications.
+features, applications and specifications. Its **Gallery** tab also uploads
+videos to the website's Gallery page.
 
 The public website does not change and gets no login page. The editor runs
 on its own address, `admin.fluidteccontrols.in`, as a Cloudflare Worker.
@@ -18,6 +19,13 @@ Product editor (Cloudflare Worker, this folder)
         │  src/content/products.json + photos in public/images/products/
         ▼
 GitHub (master)  ──►  Hostinger rebuilds the site  ──►  live in about 3–5 minutes
+```
+
+Gallery videos take a shorter path and never touch GitHub:
+
+```
+Gallery tab  ──►  R2 bucket fluidteccontrols, gallery/ folder  ──►  Gallery page within about 5 minutes
+                  (video, thumbnail and gallery.json, uploaded in 10 MB pieces)
 ```
 
 Cost: free. Cloudflare Workers Free (100,000 requests a day), Cloudflare
@@ -155,6 +163,29 @@ The web address of a product never changes when it is renamed, so links
 people already have keep working. Moving a product to another category does
 change its address, and the editor warns before that.
 
+## Guide for adding gallery videos
+
+- **Open the Gallery tab** at the top of the editor. The list is in the same
+  order as on the website's Gallery page.
+- **Add a video:** press **+ Add a video**, choose the video file (or drag it
+  in), check the title, add a sentence of description if you like, and press
+  **Publish video**. Keep the page open while it uploads; the percentage
+  shows how far it is.
+- **Thumbnail:** the editor takes a picture from about 1 second into the
+  video. To pick a better moment, play or pause the video where you like and
+  press **Use this moment of the video**, or press **Use a photo instead**.
+- **Change a video:** press **Edit** to change the title, description or
+  thumbnail, or to upload a new version of the video.
+- **Order:** the ▲ ▼ buttons move a video up or down on the website.
+- **Remove:** **Remove** takes a video off the website but keeps the file. It
+  then shows under **Not on the website**, where **Put back on website**
+  brings it back and **Delete forever** removes the file for good.
+- **Big videos:** MP4 works best. Videos up to 5 GB upload fine, but very big
+  files make visitors wait, so the editor suggests compressing anything over
+  500 MB with HandBrake first.
+- Changes show on the website within about 5 minutes. No GitHub step is
+  involved, so the **Recent changes** page doesn't list gallery changes.
+
 ## Things to know as the developer
 
 - **Pull before you code.** The editor commits to `master` on GitHub, so run
@@ -186,6 +217,17 @@ change its address, and the editor warns before that.
   `.dev.vars` and run `npm run dev`. Careful: publishing there changes the
   real website unless you set `GITHUB_BRANCH` to a test branch.
 
+- **Gallery storage:** the Worker is connected to the R2 bucket
+  `fluidteccontrols` through the `MEDIA` binding in `wrangler.jsonc` (no keys
+  involved). Uploads can only write video and photo files directly inside
+  `gallery/`; they can't overwrite `gallery.json` or anything else. Each
+  change to the list is written only if nobody else changed it in the
+  meantime, and the previous list is saved in `gallery-history/` in the same
+  bucket, so a mistake can always be recovered from the Cloudflare dashboard.
+- **Gallery and `npm run gallery:push`:** the bucket's `gallery.json` is now
+  the master copy. The script refuses to upload your local list if the
+  editor changed the list since your last `npm run gallery:pull`.
+
 ### Security
 
 - The public website is unchanged: no login page, no admin routes, no write
@@ -215,8 +257,11 @@ then go back to editing `src/content/products.json` by hand.
 | `src/worker.ts` | Sign-in check, API routes, publishing with retry, undo |
 | `src/catalog.ts` | Product rules: validation, web addresses, photo naming, change planning (no network code) |
 | `src/github.ts` | Talks to the GitHub API |
+| `src/gallery.ts` | Gallery rules: file names, the list, matching files like the website (no network code) |
+| `src/gallery-api.ts` | Gallery routes: list, uploads in pieces, save, reorder, remove, delete, video preview |
 | `src/auth.ts` | Verifies the Cloudflare Access sign-in token |
-| `public/` | The editor page (plain HTML, CSS and JavaScript, no build step) |
+| `public/` | The editor page (plain HTML, CSS and JavaScript, no build step); `public/gallery.js` is the Gallery tab |
 | `wrangler.jsonc` | Worker settings |
 | `test/catalog.test.ts` | Unit tests, including a check against the website's own photo lookup for every product |
+| `test/gallery.test.ts` | Unit tests for the gallery rules |
 | `test/mock-github.mjs`, `test/playground.mjs` | Fake GitHub and the practice mode |
