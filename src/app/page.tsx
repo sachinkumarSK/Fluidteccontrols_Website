@@ -121,13 +121,14 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-brand-navy">
+      {/* Fills the screen below the 65px header (h-16 + border) so the next section only shows on scroll. */}
+      <section className="relative flex min-h-[calc(100svh-4rem-1px)] flex-col justify-center overflow-hidden bg-brand-navy">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-blueprint-grid" />
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 opacity-50 [background:radial-gradient(50%_50%_at_80%_0%,var(--brand-accent)_0%,transparent_60%)]"
         />
-        <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:items-center lg:py-28 lg:px-8">
+        <div className="relative mx-auto grid w-full max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:items-center lg:py-28 lg:px-8">
           <Reveal>
             <Badge className="border-brand-navy-border bg-white/5 text-brand-accent" variant="outline">
               Hydraulic Systems Manufacturer
