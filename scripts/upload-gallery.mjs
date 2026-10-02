@@ -7,9 +7,11 @@
 //   npm run gallery:push -- --force   re-upload everything
 //
 // The product editor's Gallery tab also changes the list in the bucket, so the
-// bucket's gallery.json is the master copy. Your gallery.json is only uploaded
-// when the bucket's list hasn't changed since you last pulled or pushed;
-// otherwise run gallery:pull first (or pass --overwrite-list to replace it).
+// bucket's gallery.json is the master copy and isn't kept in Git. If your
+// media/gallery/gallery.json is missing, it's downloaded first. Your
+// gallery.json is only uploaded when the bucket's list hasn't changed since
+// you last pulled or pushed; otherwise run gallery:pull first (or pass
+// --overwrite-list to replace it).
 //
 // Reads R2_* credentials from .env.local (see .env.example). Nothing is ever
 // deleted from the bucket. See media/gallery/README.md.
@@ -79,12 +81,19 @@ const sameList = (a, b) => {
   }
 };
 
-if (pull) {
+/** Copies the bucket's list into media/gallery/gallery.json. */
+async function pullList() {
   const remoteList = await readRemoteList().catch((error) => fail(`Could not read the gallery list: ${error.message}`));
-  if (!remoteList) fail("The bucket has no gallery list yet, so there is nothing to pull.");
+  if (!remoteList) {
+    fail(`The bucket has no gallery list yet. Create media/gallery/${MANIFEST} (a JSON list) and push it.`);
+  }
   fs.writeFileSync(path.join(SOURCE_DIR, MANIFEST), remoteList.text);
   fs.writeFileSync(SYNC_FILE, remoteList.etag);
   console.log(`\nUpdated media/gallery/${MANIFEST} from the bucket (${JSON.parse(remoteList.text).length} videos).\n`);
+}
+
+if (pull) {
+  await pullList();
   process.exit(0);
 }
 
@@ -121,6 +130,8 @@ function formatBytes(bytes) {
 
 // 1. Collect local files and check the manifest before touching the bucket.
 if (!fs.existsSync(SOURCE_DIR)) fail(`Folder not found: ${SOURCE_DIR}`);
+// The list isn't in Git, so a fresh clone starts from the bucket's copy.
+if (!fs.existsSync(path.join(SOURCE_DIR, MANIFEST))) await pullList();
 
 const localFiles = fs
   .readdirSync(SOURCE_DIR, { withFileTypes: true })

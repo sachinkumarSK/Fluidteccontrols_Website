@@ -224,9 +224,11 @@ change its address, and the editor warns before that.
   change to the list is written only if nobody else changed it in the
   meantime, and the previous list is saved in `gallery-history/` in the same
   bucket, so a mistake can always be recovered from the Cloudflare dashboard.
-- **Gallery and `npm run gallery:push`:** the bucket's `gallery.json` is now
-  the master copy. The script refuses to upload your local list if the
-  editor changed the list since your last `npm run gallery:pull`.
+- **Gallery and `npm run gallery:push`:** the bucket's `gallery.json` is the
+  master copy and isn't in Git, so the editor's gallery changes never show
+  up in `git status` or redeploy the site. Get it with
+  `npm run gallery:pull`. The script refuses to upload your local list if
+  the editor changed the list since your last pull.
 
 ### Security
 

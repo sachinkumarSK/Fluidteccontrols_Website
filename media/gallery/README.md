@@ -3,25 +3,27 @@
 The Gallery page, https://fluidteccontrols.in/gallery, plays videos straight
 from the Cloudflare R2 bucket **fluidteccontrols**, served at
 **https://media.fluidteccontrols.in**. The videos, their thumbnails and
-`gallery.json` live in the bucket's `gallery/` folder. No video is stored in Git.
+`gallery.json` live in the bucket's `gallery/` folder. None of them are
+stored in Git, so gallery changes never redeploy the website.
 
 - **Cost:** the first 10 GB of storage are free, and bandwidth is always free.
   Above 10 GB you pay $0.015 per GB per month, so 100 GB costs about $1.35 a month.
 - **No redeploy:** the site re-reads the bucket at most every 5 minutes, so
   changes show up on their own. You never need to push to GitHub for a video.
 - **This folder** is your local staging area. Git ignores everything in it
-  except `gallery.json` and this README.
+  except this README, including your copy of `gallery.json`.
 
 **Easiest way: the product editor.** The **Gallery** tab at
 https://admin.fluidteccontrols.in adds, edits, reorders and removes videos
 with no files or commands (see admin/README.md). The rest of this guide is
 for doing it from your computer instead.
 
-**The bucket's list is the master copy.** The editor changes
-`gallery/gallery.json` in the bucket directly, so run `npm run gallery:pull`
-before editing your local `gallery.json`. `npm run gallery:push` refuses to
-upload your list if it was changed in the editor since your last pull (it
-still uploads video files).
+**The bucket's list is the master copy, and it isn't in Git.** The editor
+changes `gallery/gallery.json` in the bucket directly, so `git pull` doesn't
+bring it. Run `npm run gallery:pull` to copy it into this folder before
+editing it. `npm run gallery:push` downloads it first if you don't have it,
+and refuses to upload your list if it was changed in the editor since your
+last pull (it still uploads video files).
 
 ## Adding a video
 
@@ -53,9 +55,6 @@ still uploads video files).
    npm run gallery:push -- --dry-run # preview, and show any warnings
    ```
 
-5. **Optionally commit `gallery.json`** to keep a history of the list in Git.
-   The site reads the list from the bucket, not from Git.
-
 The video appears on the site within about 5 minutes. The script warns you
 about any entry that has no video and any video that has no entry. Neither
 of those shows up on the site.
@@ -76,9 +75,9 @@ chunks and skips files that are already there.
 
 ## Setting up on a new computer
 
-A fresh clone only has `gallery.json` in this folder, because the videos
-aren't in Git. That's fine: the bucket already holds them, and the upload
-script only sends what's in this folder and never deletes anything.
+A fresh clone only has this README in this folder, because the videos and
+the list aren't in Git. That's fine: the bucket already holds them, and the
+upload script only sends what's in this folder and never deletes anything.
 
 1. Run `npm install`.
 2. Copy `.env.example` to `.env.local`. `R2_BUCKET` and `R2_PUBLIC_URL`
@@ -88,7 +87,7 @@ script only sends what's in this folder and never deletes anything.
 4. Fill in `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` from a **read & write**
    token. Cloudflare shows a token's secret only once, so if you don't have it,
    create a new token as described below.
-5. Run `git pull` before editing `gallery.json`, so you start from the latest list.
+5. Run `npm run gallery:pull` to get the current list into `gallery.json`.
 
 ## How it's set up
 

@@ -1,7 +1,4 @@
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { describe, test } from "node:test";
 
 import {
@@ -119,13 +116,26 @@ describe("the editor's view", () => {
   });
 });
 
-describe("the real gallery list", () => {
+describe("the gallery list format", () => {
+  // Same shape as the bucket's gallery/gallery.json, which isn't kept in Git.
+  const text = `[
+  {
+    "slug": "robot_gripper",
+    "title": "Robot Gripper in Action",
+    "description": "A demonstration of the robot gripper in action."
+  },
+  {
+    "slug": "50-ton-horizontal-press",
+    "title": "50 TON Horizontal Press",
+    "description": ""
+  }
+]
+`;
+
   test("parses and round-trips in the format the website reads", () => {
-    const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-    const text = fs.readFileSync(path.join(root, "media/gallery/gallery.json"), "utf8");
     const manifest = parseManifest(text);
-    assert.ok(manifest.length >= 1);
-    assert.deepEqual(parseManifest(serializeManifest(manifest)), manifest);
+    assert.equal(manifest.length, 2);
+    assert.equal(serializeManifest(manifest), text);
     for (const e of manifest) assert.deepEqual(Object.keys(e), ["slug", "title", "description"]);
   });
 });

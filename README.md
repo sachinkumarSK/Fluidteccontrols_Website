@@ -96,7 +96,8 @@ records with the new addresses shown in hPanel.
 ## What's not in Git
 
 - **Videos:** every `.mp4`, `.mov`, `.webm` and `.m4v` file is ignored. They live in R2.
-- **`media/gallery/`:** everything except `gallery.json` and its README.
+- **`media/gallery/`:** everything except its README. The videos and the
+  list (`gallery.json`) live in R2, so gallery changes never need a push.
 - **`.env.local`:** your secrets. `.env.example` is the tracked template.
 - **`.claude/`:** local Claude Code tooling, not part of the website.
 
