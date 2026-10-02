@@ -20,6 +20,11 @@ const nextConfig = {
     if (!dev) config.cache = false;
     return config;
   },
+
+  // `npm run dev` uses Turbopack, which refuses to start when only a webpack
+  // config exists. The webpack setting above only matters for production
+  // builds (`next build --webpack`), so Turbopack needs no options of its own.
+  turbopack: {},
 };
 
 module.exports = nextConfig;
