@@ -15,7 +15,7 @@ const contactDetails = [
   {
     icon: MapPin,
     title: "Factory & Head Office",
-    lines: ["No SP 49 A, 8th Street,", "3rd Main Road, Ambattur Industrial Estate,","Chennai – 600058."],
+    lines: ["No SP 49 A, 8th Street,", "3rd Main Road,","Ambattur Industrial Estate,", "Chennai – 600058."],
 
   },
   {
