@@ -380,7 +380,7 @@
       },
       {
         "slug": "clamping-cylinder",
-        "name": "Clamping Cylinder",
+        "name": "Clamping Cylinder-Butt Welder",
         "tagline": "clamping-cylinder-for-Butt-welding Application",
         "description": "NFPA-interchangeable solid-type construction that is fully serviceable in the field — end caps unbolt for seal changes without cutting or re-welding, which keeps machine downtime to a repair, not a replacement.",
         "highlights": [
@@ -398,15 +398,15 @@
         "specs": [
           {
             "label": "Bore diameter",
-            "value": "40 mm – 500 mm"
+            "value": "100 mm – 300 mm"
           },
           {
             "label": "Rod diameter",
-            "value": "22 mm – 450 mm"
+            "value": "63 mm – 250 mm"
           },
           {
             "label": "Stroke length",
-            "value": "Up to 3,000 mm"
+            "value": "Up to 300 mm"
           },
           {
             "label": "Rated working pressure",
@@ -418,7 +418,7 @@
           },
           {
             "label": "Cylinder action",
-            "value": "Single or double acting"
+            "value": "Double acting"
           },
           {
             "label": "Mounting styles",
