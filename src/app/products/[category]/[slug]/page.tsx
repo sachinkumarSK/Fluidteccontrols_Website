@@ -37,6 +37,7 @@ export async function generateMetadata({
   return {
     title: result.variant.name,
     description: result.variant.description,
+    alternates: { canonical: `/products/${result.category.slug}/${result.variant.slug}` },
   };
 }
 

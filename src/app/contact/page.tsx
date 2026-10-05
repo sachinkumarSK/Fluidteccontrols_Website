@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
+import { BusinessJsonLd } from "@/components/business-json-ld";
 import { ContactForm } from "@/components/contact-form";
 import { ContactMap } from "@/components/contact-map";
 
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
   title: "Contact",
   description:
     "Get in touch with Fluidteccontrols for hydraulic cylinder, power pack, press, SPM and quick die change system enquiries.",
+  alternates: { canonical: "/contact" },
 };
 
 const contactDetails = [
@@ -39,6 +41,7 @@ const contactDetails = [
 export default function ContactPage() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <BusinessJsonLd />
       <div className="max-w-2xl">
         <Badge variant="outline">Contact</Badge>
         <h1 className="mt-5 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">

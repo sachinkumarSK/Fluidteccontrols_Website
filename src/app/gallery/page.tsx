@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   title: "Gallery",
   description:
     "Watch our hydraulic cylinders, power packs, presses, SPMs and quick die change systems in action.",
+  alternates: { canonical: "/gallery" },
 };
 
 export default async function GalleryPage() {

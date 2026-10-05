@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Products",
   description:
     "Hydraulic cylinders, power packs, presses, special purpose machines and quick die change systems from Fluidteccontrols.",
+  alternates: { canonical: "/products" },
 };
 
 const categoryIcons: Record<string, React.ComponentType<{ className?: string }>> = {

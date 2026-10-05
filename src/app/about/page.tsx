@@ -21,6 +21,7 @@ export const metadata: Metadata = {
   title: "About Us",
   description:
     "Fluidteccontrols is a hydraulic systems manufacturer building cylinders, power packs, presses, SPMs and quick die change systems in-house.",
+  alternates: { canonical: "/about" },
 };
 
 const milestones = [

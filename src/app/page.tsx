@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import {
   ArrowRight,
   Award,
@@ -15,6 +16,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { BusinessJsonLd } from "@/components/business-json-ld";
 import { SectionHeading } from "@/components/section-heading";
 import { SmartImage } from "@/components/smart-image";
 import { StatsStrip } from "@/components/stats-strip";
@@ -27,6 +29,10 @@ import { clients, clientsWithLogos } from "@/lib/clients-data";
 import { productCategories } from "@/lib/products-data";
 import { resolveImage } from "@/lib/image-source";
 import { cn } from "@/lib/utils";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 // The four categories that read as standalone "machines" — Quick Die
 // Change Systems is deliberately left out, it's more of an accessory
@@ -120,6 +126,8 @@ export default function Home() {
 
   return (
     <>
+      <BusinessJsonLd />
+
       {/* Hero */}
       {/* Fills the screen below the 65px header (h-16 + border) so the next section only shows on scroll. */}
       <section className="relative flex min-h-[calc(100svh-4rem-1px)] flex-col justify-center overflow-hidden bg-brand-navy">

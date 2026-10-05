@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Toaster } from "@/components/ui/sonner";
 import { WhatsAppButton } from "@/components/whatsapp-button";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,12 +19,22 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  // Lets pages give canonical links as paths ("/about") instead of full URLs.
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Fluidteccontrols | Hydraulic Cylinders, Power Packs, Presses & SPM",
     template: "%s | Fluidteccontrols",
   },
   description:
     "Fluidteccontrols designs and manufactures hydraulic cylinders, power packs, hydraulic presses, special purpose machines and quick die change systems for industrial applications.",
+  // Shared-link previews. No title or description here on purpose: Next.js
+  // then fills them from each page's own title and description. The image
+  // comes from app/opengraph-image.tsx.
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_IN",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

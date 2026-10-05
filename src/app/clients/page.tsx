@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: "Our Clients",
   description:
     "Manufacturers across India that use Fluidteccontrols hydraulic cylinders, power packs, presses, special purpose machines and quick die change systems.",
+  alternates: { canonical: "/clients" },
 };
 
 export default function ClientsPage() {
