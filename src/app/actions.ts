@@ -23,6 +23,9 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MIN_FILL_TIME_MS = 1500;
 const MAX_FIELD_LENGTH = 200;
 const MAX_MESSAGE_LENGTH = 4000;
+// Enquiries accepted per hour from all visitors together.
+const MAX_SITE_ENQUIRIES_PER_HOUR = 20;
+const HOUR_MS = 60 * 60 * 1000;
 
 const TO_EMAIL = process.env.CONTACT_TO_EMAIL || "fluidteccontrols@gmail.com";
 // Resend's shared sending address — works without verifying a domain first.
@@ -67,12 +70,23 @@ export async function sendContactEnquiry(data: ContactPayload): Promise<ContactR
     return { ok: false, error: "Please enter a valid email address." };
   }
 
+  // Cloudflare sets cf-connecting-ip to the visitor's real address and
+  // replaces any copy the visitor sends. Don't trust the first
+  // x-forwarded-for entry: the visitor writes it, so a bot could send a new
+  // fake address with every request and never hit the per-visitor limit.
   const headersList = await headers();
   const clientIp =
-    headersList.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    headersList.get("cf-connecting-ip") ||
+    headersList.get("x-forwarded-for")?.split(",").pop()?.trim() ||
     headersList.get("x-real-ip") ||
     "unknown";
-  if (isRateLimited(clientIp)) {
+  // A bot that skips Cloudflare and calls the Hostinger server directly can
+  // still forge cf-connecting-ip, so the site-wide cap stops a flood from
+  // filling the inbox or using up the Resend quota.
+  if (
+    isRateLimited(clientIp) ||
+    isRateLimited("all-visitors", MAX_SITE_ENQUIRIES_PER_HOUR, HOUR_MS)
+  ) {
     return {
       ok: false,
       error: "Too many enquiries sent recently. Please try again in a few minutes, or call us directly.",

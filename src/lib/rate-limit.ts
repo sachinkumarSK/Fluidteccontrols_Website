@@ -17,17 +17,21 @@ function evictExpired(now: number) {
  * single-process deployment. Prevents a single visitor from triggering
  * unlimited outbound emails through the contact form.
  */
-export function isRateLimited(key: string): boolean {
+export function isRateLimited(
+  key: string,
+  maxRequests = MAX_REQUESTS,
+  windowMs = WINDOW_MS,
+): boolean {
   const now = Date.now();
 
   if (hits.size > MAX_TRACKED_KEYS) evictExpired(now);
 
   const entry = hits.get(key);
   if (!entry || now > entry.resetAt) {
-    hits.set(key, { count: 1, resetAt: now + WINDOW_MS });
+    hits.set(key, { count: 1, resetAt: now + windowMs });
     return false;
   }
 
   entry.count += 1;
-  return entry.count > MAX_REQUESTS;
+  return entry.count > maxRequests;
 }
