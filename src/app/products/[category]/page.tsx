@@ -17,6 +17,9 @@ import { SmartImage } from "@/components/smart-image";
 import { VariantCard } from "@/components/variant-card";
 import { CtaBand } from "@/components/cta-band";
 import { Reveal } from "@/components/reveal";
+import { ProductModelViewer } from "@/components/product-model-viewer";
+import { resolveImage } from "@/lib/image-source";
+import { CATEGORY_MODELS } from "@/lib/product-models";
 import { getCategory, productCategories } from "@/lib/products-data";
 
 type Params = { category: string };
@@ -48,6 +51,19 @@ export default async function CategoryPage({
   const { category: slug } = await params;
   const category = getCategory(slug);
   if (!category) notFound();
+
+  // The line's 3D model (if it has one) and the catalog product it was modelled on.
+  const model3d = CATEGORY_MODELS[category.slug];
+  const reference = model3d && category.variants.find((v) => v.slug === model3d.variantSlug);
+  const photo = (
+    <SmartImage
+      src={`images/categories/${category.slug}`}
+      alt={category.name}
+      ratio="video"
+      icon={Gauge}
+      label={category.name}
+    />
+  );
 
   return (
     <>
@@ -81,13 +97,20 @@ export default async function CategoryPage({
                 ))}
               </div>
             </div>
-            <SmartImage
-              src={`images/categories/${category.slug}`}
-              alt={category.name}
-              ratio="video"
-              icon={Gauge}
-              label={category.name}
-            />
+            {model3d ? (
+              <ProductModelViewer
+                model={model3d.model}
+                label={`3D model of ${reference?.name ?? category.name}`}
+                photo={resolveImage(`images/categories/${category.slug}`) ? photo : undefined}
+                reference={
+                  reference
+                    ? { name: reference.name, href: `/products/${category.slug}/${reference.slug}` }
+                    : undefined
+                }
+              />
+            ) : (
+              photo
+            )}
           </div>
         </div>
       </section>
