@@ -101,7 +101,17 @@ export default async function CategoryPage({
               <ProductModelViewer
                 model={model3d.model}
                 label={`3D model of ${reference?.name ?? category.name}`}
-                photo={resolveImage(`images/categories/${category.slug}`) ? photo : undefined}
+                photo={
+                  resolveImage(`images/categories/${category.slug}`) ? (
+                    <SmartImage
+                      src={`images/categories/${category.slug}`}
+                      alt={category.name}
+                      ratio="video"
+                      label={category.name}
+                      className="h-full rounded-none border-0"
+                    />
+                  ) : undefined
+                }
                 reference={
                   reference
                     ? { name: reference.name, href: `/products/${category.slug}/${reference.slug}` }
