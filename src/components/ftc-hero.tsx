@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react";
 
 const LINES = [
   { letter: "F", phrase: "Formulating Design into Automation" },
-  { letter: "T", phrase: "Trusted in Quality for 20 Years" },
-  { letter: "C", phrase: "Creativity Means Functionality" },
+  { letter: "T", phrase: "Trusted Quality for 20 Years" },
+  { letter: "C", phrase: "Creativity Meets Functionality" },
 ];
 
 /** "FluidTecControls", split after each capital: F·luid, T·ec, C·ontrols. */
@@ -168,8 +168,8 @@ export function FtcHero({ before, after }: { before?: React.ReactNode; after: Re
 
             <h1 className="relative mt-6">
               <span className="sr-only">
-                FluidTecControls: Formulating Design into Automation. Trusted in Quality for 20 Years. Creativity
-                Means Functionality.
+                FluidTecControls: Formulating Design into Automation. Trusted Quality for 20 Years. Creativity
+                Meets Functionality.
               </span>
 
               {/* Opening state: the whole name, centred on the stack it becomes. */}
