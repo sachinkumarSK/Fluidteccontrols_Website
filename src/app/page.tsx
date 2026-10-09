@@ -150,23 +150,23 @@ export default function Home() {
             </Badge>
             {/* FTC acrostic: each initial of FluidTecControls starts a line. The
                 big letters are decorative; screen readers hear the phrases. */}
-            <h1 className="mt-6 space-y-2 sm:space-y-3">
+            <h1 className="mt-6 space-y-1 sm:space-y-2">
               {ftcLines.map(({ letter, phrase }) => (
-                <span key={letter} className="flex items-center gap-4 sm:gap-5">
+                <span key={letter} className="flex items-center gap-4 sm:gap-6">
                   <span
                     aria-hidden
-                    className="text-gradient-red w-[0.8em] shrink-0 text-5xl leading-none font-extrabold sm:text-6xl lg:text-7xl"
+                    className="text-gradient-red w-[0.78em] shrink-0 text-6xl leading-none font-black sm:text-7xl lg:text-8xl"
                   >
                     {letter}
                   </span>
-                  <span className="text-gradient-red-soft text-xl leading-snug font-semibold tracking-tight sm:text-2xl lg:text-3xl">
+                  <span className="text-gradient-red-soft text-[1.35rem] leading-tight font-extrabold tracking-tight sm:text-3xl lg:text-[2.1rem] lg:whitespace-nowrap">
                     {phrase}
                   </span>
                 </span>
               ))}
             </h1>
-            <p className="mt-5 flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-brand-navy-muted uppercase">
-              <span className="h-px w-8 bg-linear-to-r from-[#f2392c] to-transparent" />
+            <p className="mt-6 flex items-center gap-3 text-sm font-bold tracking-[0.22em] text-brand-navy-foreground/80 uppercase">
+              <span className="h-0.5 w-10 rounded-full bg-linear-to-r from-[#7d070c] via-[#f2281e] to-[#ffd9cf]" />
               <span>
                 <span className="text-gradient-red">FTC</span> — FluidTecControls
               </span>
@@ -175,7 +175,7 @@ export default function Home() {
               Fluidteccontrols designs and builds hydraulic cylinders, power
               packs, presses, special purpose machines and quick die change
               systems — sized to your duty cycle and built for continuous
-              production, not catalog use.
+              production.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button size="lg" nativeButton={false} render={<Link href="/products" />} className="gap-2">

@@ -180,20 +180,33 @@
 }
 
 @layer utilities {
-  /* Homepage FTC headline on the navy hero: deep-to-bright red for the
-     big initials, a lighter red for the phrases so they stay readable. */
+  /* Homepage FTC headline on the navy hero. The big initials run top to
+     bottom from a pale coral highlight through bright red to deep crimson,
+     with a soft red glow behind them; the phrases sweep left to right from
+     light to strong red. The darkest phrase stop (#e01e1e) still clears 3:1
+     against the navy for large bold text. drop-shadow is used rather than
+     text-shadow, which would show through the transparent text. */
   .text-gradient-red {
-    background: linear-gradient(180deg, #ff8a6b 0%, #f2392c 52%, #b9161a 100%);
+    background: linear-gradient(
+      180deg,
+      #ffd9cf 0%,
+      #ff7a5c 22%,
+      #f2281e 50%,
+      #b90e14 78%,
+      #7d070c 100%
+    );
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    filter: drop-shadow(0 0 22px rgb(242 40 30 / 0.35)) drop-shadow(0 4px 2px rgb(0 0 0 / 0.35));
   }
 
   .text-gradient-red-soft {
-    background: linear-gradient(90deg, #ffc4b8 0%, #ff7a6a 55%, #f2392c 100%);
+    background: linear-gradient(90deg, #ffe3dc 0%, #ff9a85 30%, #ff4a3a 62%, #e01e1e 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    filter: drop-shadow(0 2px 1px rgb(0 0 0 / 0.4));
   }
 
   /* Faint engineering-blueprint grid, used behind dark hero/CTA sections. */
