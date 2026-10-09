@@ -182,9 +182,7 @@
 @layer utilities {
   /* Homepage FTC headline on the navy hero. The big initials run top to
      bottom from a pale coral highlight through bright red to deep crimson,
-     with a soft red glow behind them; the phrases sweep left to right from
-     light to strong red. The darkest phrase stop (#e01e1e) still clears 3:1
-     against the navy for large bold text. drop-shadow is used rather than
+     with a soft red glow behind them. drop-shadow is used rather than
      text-shadow, which would show through the transparent text. */
   .text-gradient-red {
     background: linear-gradient(
@@ -201,12 +199,41 @@
     filter: drop-shadow(0 0 22px rgb(242 40 30 / 0.35)) drop-shadow(0 4px 2px rgb(0 0 0 / 0.35));
   }
 
-  .text-gradient-red-soft {
-    background: linear-gradient(90deg, #ffe3dc 0%, #ff9a85 30%, #ff4a3a 62%, #e01e1e 100%);
+  /* FTC hero phrases are split into letters so each can drift in from
+     dust. Every letter carries the same light-to-strong red gradient;
+     FtcHero sizes and offsets it so the slices line up into one sweep
+     across the whole line. The darkest stop (#e01e1e) still clears 3:1
+     against the navy for large bold text. */
+  .ftc-char {
+    display: inline-block;
+    background-image: linear-gradient(90deg, #ffe3dc 0%, #ff9a85 30%, #ff4a3a 62%, #e01e1e 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+  }
+
+  .ftc-line {
     filter: drop-shadow(0 2px 1px rgb(0 0 0 / 0.4));
+  }
+
+  /* Opening state, as the server renders it: only the horizontal name
+     shows. FtcHero takes over once the visitor scrolls. */
+  .ftc-cap,
+  .ftc-char,
+  .ftc-caption {
+    opacity: 0;
+  }
+
+  /* Reduced motion: no animation, just the finished stack. */
+  @media (prefers-reduced-motion: reduce) {
+    .ftc-word {
+      display: none;
+    }
+    .ftc-cap,
+    .ftc-char,
+    .ftc-caption {
+      opacity: 1;
+    }
   }
 
   /* Faint engineering-blueprint grid, used behind dark hero/CTA sections. */

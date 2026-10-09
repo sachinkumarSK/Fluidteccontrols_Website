@@ -25,6 +25,7 @@ import { CtaBand } from "@/components/cta-band";
 import { Reveal } from "@/components/reveal";
 import { ProductScrollShowcase } from "@/components/product-scroll-showcase";
 import { ClientMarquee } from "@/components/client-marquee";
+import { FtcHero } from "@/components/ftc-hero";
 import { clients, clientsWithLogos } from "@/lib/clients-data";
 import { productCategories } from "@/lib/products-data";
 import { resolveImage } from "@/lib/image-source";
@@ -47,13 +48,6 @@ const categoryIcons: Record<string, React.ComponentType<{ className?: string }>>
   "quick-die-change-systems": RefreshCw,
   "manifold-blocks": Cuboid,
 };
-
-// The homepage headline: what each letter of FTC stands for.
-const ftcLines = [
-  { letter: "F", phrase: "Formulating Design into Automation" },
-  { letter: "T", phrase: "Trusted in Quality for 20 Years" },
-  { letter: "C", phrase: "Creativity Means Functionality" },
-];
 
 const capabilities = [
   {
@@ -135,36 +129,15 @@ export default function Home() {
     <>
       <BusinessJsonLd />
 
-      {/* Hero */}
-      {/* Fills the screen below the 65px header (h-16 + border) so the next section only shows on scroll. */}
-      <section className="relative flex min-h-[calc(100svh-4rem-1px)] flex-col justify-center overflow-hidden bg-brand-navy">
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-blueprint-grid" />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-50 [background:radial-gradient(50%_50%_at_80%_0%,var(--brand-accent)_0%,transparent_60%)]"
-        />
-        <div className="relative mx-auto grid w-full max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:items-center lg:py-28 lg:px-8">
-          <Reveal>
-            {/* FTC acrostic: each initial of FluidTecControls starts a line. The
-                big letters are decorative; screen readers hear the phrases. */}
-            <h1 className="mt-6 space-y-1 sm:space-y-2">
-              {ftcLines.map(({ letter, phrase }) => (
-                <span key={letter} className="flex items-center gap-4 sm:gap-6">
-                  <span
-                    aria-hidden
-                    className="text-gradient-red w-[0.78em] shrink-0 text-6xl leading-none font-black sm:text-7xl lg:text-8xl"
-                  >
-                    {letter}
-                  </span>
-                  <span className="text-gradient-red-soft text-[1.35rem] leading-tight font-extrabold tracking-tight sm:text-3xl lg:text-[2.1rem] lg:whitespace-nowrap">
-                    {phrase}
-                  </span>
-                </span>
-              ))}
-            </h1>
-            <p className="mt-6 flex items-center gap-3 text-sm font-bold tracking-[0.22em] text-brand-navy-foreground/80 uppercase">
-            
-            </p>
+      {/* Hero: "FluidTecControls" breaks into the FTC stack as you scroll (see FtcHero). */}
+      <FtcHero
+        before={
+          <Badge className="border-brand-navy-border bg-white/5 text-brand-accent" variant="outline">
+            Hydraulic Systems Manufacturer
+          </Badge>
+        }
+        after={
+          <>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-brand-navy-muted text-pretty">
               Fluidteccontrols designs and builds hydraulic cylinders, power
               packs, presses, special purpose machines and quick die change
@@ -196,32 +169,9 @@ export default function Home() {
                 Built &amp; tested in-house
               </span>
             </div>
-          </Reveal>
-          {/*
-          <Reveal delay={120} className="relative lg:justify-self-end">
-            <SmartImage
-              src="images/hero"
-              alt="Fluidteccontrols hydraulic equipment"
-              tone="dark"
-              ratio="square"
-              icon={Gauge}
-              label="Hero product photograph"
-            />
-            */}
-
-            {/*
-            <div className="absolute -bottom-5 -left-5 hidden items-center gap-3 rounded-xl border border-brand-navy-border bg-brand-navy-soft/95 p-3.5 shadow-xl backdrop-blur sm:flex">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-accent/15 text-brand-accent">
-                <Gauge className="size-4.5" />
-              </span>
-              <div>
-                <p className="text-sm font-semibold text-white">350 bar</p>
-                <p className="text-xs text-brand-navy-muted">Max system pressure built</p>
-              </div>
-            </div>
-          </Reveal>*/}
-        </div>
-      </section>
+          </>
+        }
+      />
 
       {/* Full-screen scroll showcases — one per machine type, alternating sides */}
       {showcases.map((showcase, i) => (
