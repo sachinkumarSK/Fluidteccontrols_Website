@@ -163,10 +163,7 @@ export default function Home() {
               ))}
             </h1>
             <p className="mt-6 flex items-center gap-3 text-sm font-bold tracking-[0.22em] text-brand-navy-foreground/80 uppercase">
-              <span className="h-0.5 w-10 rounded-full bg-linear-to-r from-[#7d070c] via-[#f2281e] to-[#ffd9cf]" />
-              <span>
-                <span className="text-gradient-red">FTC</span> — FluidTecControls
-              </span>
+            
             </p>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-brand-navy-muted text-pretty">
               Fluidteccontrols designs and builds hydraulic cylinders, power
