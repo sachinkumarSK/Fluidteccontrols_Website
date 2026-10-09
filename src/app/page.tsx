@@ -145,9 +145,6 @@ export default function Home() {
         />
         <div className="relative mx-auto grid w-full max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:items-center lg:py-28 lg:px-8">
           <Reveal>
-            <Badge className="border-brand-navy-border bg-white/5 text-brand-accent" variant="outline">
-              Hydraulic Systems Manufacturer
-            </Badge>
             {/* FTC acrostic: each initial of FluidTecControls starts a line. The
                 big letters are decorative; screen readers hear the phrases. */}
             <h1 className="mt-6 space-y-1 sm:space-y-2">
