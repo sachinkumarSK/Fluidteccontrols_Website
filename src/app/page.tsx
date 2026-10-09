@@ -131,11 +131,6 @@ export default function Home() {
 
       {/* Hero: "FluidTecControls" breaks into the FTC stack as you scroll (see FtcHero). */}
       <FtcHero
-        before={
-          <Badge className="border-brand-navy-border bg-white/5 text-brand-accent" variant="outline">
-            Hydraulic Systems Manufacturer
-          </Badge>
-        }
         after={
           <>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-brand-navy-muted text-pretty">

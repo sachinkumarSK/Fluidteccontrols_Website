@@ -31,14 +31,14 @@ const noise = (seed: number) => {
  * 2. Scrolling dissolves the lowercase letters into dust while F, T and C
  *    glide down into a vertical stack.
  * 3. In the same scroll, each letter's phrase materialises from dust, left
- *    to right, and the FTC caption fades in.
+ *    to right.
  *
  * Everything is driven by scroll position (no timers), so scrolling back
  * up plays it in reverse. With reduced motion turned on, the section isn't
  * pinned and shows the finished stack (see .ftc-* in globals.css). The
  * server renders the opening state, so the word shows before JavaScript.
  */
-export function FtcHero({ before, after }: { before: React.ReactNode; after: React.ReactNode }) {
+export function FtcHero({ before, after }: { before?: React.ReactNode; after: React.ReactNode }) {
   const sectionRef = useRef<HTMLElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
 
@@ -53,7 +53,6 @@ export function FtcHero({ before, after }: { before: React.ReactNode; after: Rea
     const wordRest = all("[data-word-rest]");
     const caps = all("[data-cap]");
     const lines = all("[data-line]").map((line) => ({ line, chars: [...line.querySelectorAll<HTMLElement>("[data-char]")] }));
-    const caption = section.querySelector<HTMLElement>("[data-caption]");
 
     // How far each travelling capital has to move (and scale) to sit exactly
     // on its letter in the horizontal word.
@@ -105,8 +104,6 @@ export function FtcHero({ before, after }: { before: React.ReactNode; after: Rea
           el.style.filter = t < 1 ? `blur(${(1 - t) * 8}px)` : "";
         });
       });
-
-      if (caption) caption.style.opacity = String(clamp((p - 0.82) / 0.12));
     };
 
     const measure = () => {
@@ -226,15 +223,6 @@ export function FtcHero({ before, after }: { before: React.ReactNode; after: Rea
               </span>
             </h1>
 
-            <p
-              data-caption
-              className="ftc-caption mt-6 flex items-center gap-3 text-sm font-bold tracking-[0.22em] text-brand-navy-foreground/80 uppercase"
-            >
-              <span className="h-0.5 w-10 rounded-full bg-linear-to-r from-[#7d070c] via-[#f2281e] to-[#ffd9cf]" />
-              <span>
-                <span className="text-gradient-red">FTC</span> — FluidTecControls
-              </span>
-            </p>
 
             {after}
           </div>

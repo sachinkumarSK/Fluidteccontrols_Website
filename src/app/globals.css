@@ -219,8 +219,7 @@
   /* Opening state, as the server renders it: only the horizontal name
      shows. FtcHero takes over once the visitor scrolls. */
   .ftc-cap,
-  .ftc-char,
-  .ftc-caption {
+  .ftc-char {
     opacity: 0;
   }
 
@@ -230,8 +229,7 @@
       display: none;
     }
     .ftc-cap,
-    .ftc-char,
-    .ftc-caption {
+    .ftc-char {
       opacity: 1;
     }
   }
