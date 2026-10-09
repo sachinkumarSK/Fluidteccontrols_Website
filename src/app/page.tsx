@@ -48,6 +48,13 @@ const categoryIcons: Record<string, React.ComponentType<{ className?: string }>>
   "manifold-blocks": Cuboid,
 };
 
+// The homepage headline: what each letter of FTC stands for.
+const ftcLines = [
+  { letter: "F", phrase: "Formulating Design into Automation" },
+  { letter: "T", phrase: "Trusted in Quality for 20 Years" },
+  { letter: "C", phrase: "Creativity Means Functionality" },
+];
+
 const capabilities = [
   {
     icon: Factory,
@@ -141,9 +148,29 @@ export default function Home() {
             <Badge className="border-brand-navy-border bg-white/5 text-brand-accent" variant="outline">
               Hydraulic Systems Manufacturer
             </Badge>
-            <h1 className="mt-5 text-4xl font-semibold tracking-tight text-white text-balance sm:text-5xl lg:text-6xl">
-              Precision hydraulics, engineered to perform.
+            {/* FTC acrostic: each initial of FluidTecControls starts a line. The
+                big letters are decorative; screen readers hear the phrases. */}
+            <h1 className="mt-6 space-y-2 sm:space-y-3">
+              {ftcLines.map(({ letter, phrase }) => (
+                <span key={letter} className="flex items-center gap-4 sm:gap-5">
+                  <span
+                    aria-hidden
+                    className="text-gradient-red w-[0.8em] shrink-0 text-5xl leading-none font-extrabold sm:text-6xl lg:text-7xl"
+                  >
+                    {letter}
+                  </span>
+                  <span className="text-gradient-red-soft text-xl leading-snug font-semibold tracking-tight sm:text-2xl lg:text-3xl">
+                    {phrase}
+                  </span>
+                </span>
+              ))}
             </h1>
+            <p className="mt-5 flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-brand-navy-muted uppercase">
+              <span className="h-px w-8 bg-linear-to-r from-[#f2392c] to-transparent" />
+              <span>
+                <span className="text-gradient-red">FTC</span> — FluidTecControls
+              </span>
+            </p>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-brand-navy-muted text-pretty">
               Fluidteccontrols designs and builds hydraulic cylinders, power
               packs, presses, special purpose machines and quick die change

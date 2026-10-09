@@ -180,6 +180,22 @@
 }
 
 @layer utilities {
+  /* Homepage FTC headline on the navy hero: deep-to-bright red for the
+     big initials, a lighter red for the phrases so they stay readable. */
+  .text-gradient-red {
+    background: linear-gradient(180deg, #ff8a6b 0%, #f2392c 52%, #b9161a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-red-soft {
+    background: linear-gradient(90deg, #ffc4b8 0%, #ff7a6a 55%, #f2392c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
   /* Faint engineering-blueprint grid, used behind dark hero/CTA sections. */
   /*.bg-blueprint-grid {
     background-image:
