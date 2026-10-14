@@ -121,7 +121,6 @@ export default function Home() {
       specs: variant.specs.slice(0, 6),
       href: `/products/${category.slug}/${variant.slug}`,
       direction: (i % 2 === 0 ? "left" : "right") as "left" | "right",
-      priority: i === 0,
     };
   });
 
@@ -168,7 +167,8 @@ export default function Home() {
         }
       />
 
-      {/* Full-screen scroll showcases — one per machine type, alternating sides */}
+      {/* Full-screen scroll showcases — one per machine type, alternating sides.
+          None gets `priority`: the hero sits above them, so all start below the fold. */}
       {showcases.map((showcase, i) => (
         <ProductScrollShowcase
           key={showcase.key}
@@ -180,7 +180,6 @@ export default function Home() {
           specs={showcase.specs}
           href={showcase.href}
           direction={showcase.direction}
-          priority={showcase.priority}
           ctaLabel="View full specifications"
           className={i > 0 ? "border-t" : undefined}
         />
