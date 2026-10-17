@@ -73,6 +73,7 @@ website. You shouldn't need to touch them.
 |---|---|---|
 | ALIAS | @ | fluidteccontrols.com.cdn.hstgr.net, Hostinger's CDN in front of the site |
 | CNAME | www | www.fluidteccontrols.com.cdn.hstgr.net |
+| ALIAS | admin | admin.fluidteccontrols.com.cdn.hstgr.net. Also parked on the site, and `next.config.js` sends it to https://admin.fluidteccontrols.in |
 | MX, TXT (SPF), CNAME (`hostingermail-*._domainkey`, `autodiscover`, `autoconfig`), TXT `_dmarc` | | Hostinger Email. Keep these, or mail to `@fluidteccontrols.com` stops. |
 
 Hostinger's CDN caches the hashed `/_next/static/` files but not pages, so a
