@@ -2,7 +2,7 @@
   "name": "fluidteccontrols-admin",
   "version": "1.0.0",
   "private": true,
-  "description": "Product editor for fluidteccontrols.in, deployed as a Cloudflare Worker at admin.fluidteccontrols.in",
+  "description": "Product editor for fluidteccontrols.com, deployed as a Cloudflare Worker at admin.fluidteccontrols.in",
   "type": "module",
   "scripts": {
     "dev": "wrangler dev --local-upstream localhost",

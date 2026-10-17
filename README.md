@@ -30,13 +30,15 @@ site still runs, but the contact form can't send and the Gallery is empty.
 
 ## Hosting and deployment
 
-The live site is **https://fluidteccontrols.in**.
+The live site is **https://fluidteccontrols.com**. The old address,
+https://fluidteccontrols.in, permanently redirects to it.
 
 | Piece | Where |
 |---|---|
-| Website | Hostinger, as a Node.js web app built from this GitHub repo |
-| Domain registration | Hostinger. Its nameservers point to Cloudflare. |
-| DNS, HTTPS and CDN for the site | Cloudflare, Free plan. Manage every DNS record there, not in hPanel. |
+| Website | Hostinger, as a Node.js web app built from this GitHub repo. In hPanel it's still listed as `fluidteccontrols.in`, with `fluidteccontrols.com` attached as a parked domain. |
+| Domain registration | Hostinger, for both domains |
+| fluidteccontrols.com DNS, HTTPS and CDN | Hostinger. Manage its DNS in hPanel. |
+| fluidteccontrols.in DNS | Cloudflare, Free plan. A Redirect Rule sends the site to .com, and the `media` and `admin` subdomains still live here. |
 | Gallery videos | Cloudflare R2 bucket `fluidteccontrols`, served at https://media.fluidteccontrols.in |
 | Product editor | https://admin.fluidteccontrols.in, a Cloudflare Worker in [admin/](admin/README.md), behind Cloudflare Access |
 
@@ -62,7 +64,21 @@ in the sidebar. Saving there redeploys the site. The names match
 Add them one at a time. Don't use "Import .env" with your `.env.local`: it
 holds the read & write R2 keys, and its empty lines would overwrite real values.
 
-### Cloudflare DNS records
+### fluidteccontrols.com DNS records (hPanel)
+
+Hostinger created the site records when the domain was parked on the
+website. You shouldn't need to touch them.
+
+| Type | Name | Content |
+|---|---|---|
+| ALIAS | @ | fluidteccontrols.com.cdn.hstgr.net, Hostinger's CDN in front of the site |
+| CNAME | www | www.fluidteccontrols.com.cdn.hstgr.net |
+| MX, TXT (SPF), CNAME (`hostingermail-*._domainkey`, `autodiscover`, `autoconfig`), TXT `_dmarc` | | Hostinger Email. Keep these, or mail to `@fluidteccontrols.com` stops. |
+
+Hostinger's CDN caches the hashed `/_next/static/` files but not pages, so a
+deploy shows up right away.
+
+### fluidteccontrols.in on Cloudflare
 
 | Type | Name | Content | Proxy status |
 |---|---|---|---|
@@ -73,25 +89,13 @@ holds the read & write R2 keys, and its empty lines would overwrite real values.
 | R2 | media | Bucket `fluidteccontrols` | Managed by R2, don't edit |
 | TXT | fluidteccontrols.in, `_dmarc`, `*._domainkey` | "This domain sends no email" records | DNS only |
 
-If Hostinger ever moves the site to another server, update the A and AAAA
-records with the new addresses shown in hPanel.
-
-### Rules that keep the site up
-
-- **Cloudflare SSL/TLS mode is Full (strict).** Cloudflare connects to
-  Hostinger over HTTPS and checks its certificate, so the Let's Encrypt
-  certificate in hPanel must stay installed. Uninstalling it takes the site
-  down with Cloudflare error 525.
-- **Check the certificate renewal.** Hostinger renews it automatically about
-  every 90 days, and the current one expires on 7 December 2026. Renewal can
-  fail behind Cloudflare's proxy, so check hPanel's SSL page a few weeks
-  before each expiry. If it hasn't renewed, set the `fluidteccontrols.in` and
-  `www` records to DNS only, renew in hPanel, then set them back to Proxied.
-- **Keep Hostinger CDN turned off.** Running it together with Cloudflare
-  causes redirect loops and rate limiting.
-- **Email:** the domain has no mailbox, and its TXT records tell mail servers
-  it never sends email. Before sending from an `@fluidteccontrols.in` address,
-  replace those records with the ones your email provider gives you.
+**Rules → Redirect Rules → "Redirect .in to .com"** matches the hostnames
+`fluidteccontrols.in` and `www.fluidteccontrols.in` only, so `media` and
+`admin` are left alone. It sends a 301 to
+`concat("https://fluidteccontrols.com", http.request.uri.path)` and keeps the
+query string. Cloudflare answers the redirect itself, so visitors to .in never
+reach Hostinger. The A, AAAA and www records just have to stay **Proxied**
+for the rule to run.
 
 ## What's not in Git
 
@@ -157,8 +161,9 @@ default). No domain verification is required to start.
 Once you verify your own domain in Resend
 (https://resend.com/domains), set `CONTACT_FROM_EMAIL` in `.env.local` to
 send from your own address instead, e.g.
-`Fluidteccontrols <enquiries@fluidteccontrols.in>`. Update the domain's
-email records in Cloudflare first, see "Rules that keep the site up" above.
+`Fluidteccontrols <enquiries@fluidteccontrols.com>`. Resend gives you DNS
+records to add in hPanel. Add them next to the Hostinger Email records and
+don't replace those, see "fluidteccontrols.com DNS records" above.
 
 Without `RESEND_API_KEY` set, submissions fail gracefully with a toast
 asking the visitor to call or email directly — the site still builds and

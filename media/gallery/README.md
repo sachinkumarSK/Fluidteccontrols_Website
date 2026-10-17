@@ -1,6 +1,6 @@
 # Gallery videos (Cloudflare R2)
 
-The Gallery page, https://fluidteccontrols.in/gallery, plays videos straight
+The Gallery page, https://fluidteccontrols.com/gallery, plays videos straight
 from the Cloudflare R2 bucket **fluidteccontrols**, served at
 **https://media.fluidteccontrols.in**. The videos, their thumbnails and
 `gallery.json` live in the bucket's `gallery/` folder. None of them are

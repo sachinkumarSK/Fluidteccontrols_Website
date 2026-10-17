@@ -1,7 +1,7 @@
 # Product editor (admin.fluidteccontrols.in)
 
 A separate, private web app for adding and editing products on
-https://fluidteccontrols.in without touching code. It is meant for someone
+https://fluidteccontrols.com without touching code. It is meant for someone
 with no coding knowledge: plain forms for the name, category, photos, key
 features, applications and specifications. Its **Gallery** tab also uploads
 videos to the website's Gallery page.

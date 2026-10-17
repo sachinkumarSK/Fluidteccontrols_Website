@@ -1,9 +1,9 @@
 /**
  * The site's public address and the business details search engines read.
- * fluidteccontrols.com redirects here, so every canonical link, sitemap
+ * fluidteccontrols.in redirects here, so every canonical link, sitemap
  * entry and share-preview URL points at this one address.
  */
-export const SITE_URL = "https://fluidteccontrols.in";
+export const SITE_URL = "https://fluidteccontrols.com";
 export const SITE_NAME = "Fluidteccontrols";
 
 /**

@@ -58,7 +58,7 @@ function slugify(name) {
 }
 
 function siteUrl() {
-  return (state.session?.siteUrl ?? "https://fluidteccontrols.in").replace(/\/+$/, "");
+  return (state.session?.siteUrl ?? "https://fluidteccontrols.com").replace(/\/+$/, "");
 }
 
 function productAddress(category, slug) {

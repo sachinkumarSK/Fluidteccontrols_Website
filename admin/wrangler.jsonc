@@ -34,7 +34,7 @@
     "GITHUB_BRANCH": "master",
     "PRODUCTS_PATH": "src/content/products.json",
     "PRODUCT_IMAGES_DIR": "public/images/products",
-    "SITE_URL": "https://fluidteccontrols.in",
+    "SITE_URL": "https://fluidteccontrols.com",
 
     // Fill these in from Cloudflare Zero Trust after creating the Access
     // application (README.md step 3). The editor refuses every request

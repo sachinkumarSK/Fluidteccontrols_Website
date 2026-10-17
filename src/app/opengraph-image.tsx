@@ -76,7 +76,7 @@ export default function OpengraphImage() {
           }}
         >
           <span>Ambattur Industrial Estate, Chennai</span>
-          <span style={{ color: ACCENT }}>fluidteccontrols.in</span>
+          <span style={{ color: ACCENT }}>fluidteccontrols.com</span>
         </div>
       </div>
     ),

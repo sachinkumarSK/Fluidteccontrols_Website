@@ -1,4 +1,4 @@
-// Product editor for fluidteccontrols.in, running as a Cloudflare Worker at
+// Product editor for fluidteccontrols.com, running as a Cloudflare Worker at
 // admin.fluidteccontrols.in behind Cloudflare Access. It serves the editor
 // page (public/) and a small JSON API that turns each "Publish" into one
 // commit on the website's GitHub branch; Hostinger then redeploys the site.
