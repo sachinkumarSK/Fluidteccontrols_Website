@@ -1,4 +1,4 @@
-// Cloudflare Worker settings for the product editor (admin.fluidteccontrols.in).
+// Cloudflare Worker settings for the product editor (admin.fluidteccontrols.com).
 // Setup steps: see README.md in this folder.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
@@ -15,10 +15,15 @@
     "not_found_handling": "single-page-application"
   },
 
-  // Only reachable at the custom domain below, which Cloudflare Access protects.
+  // Only reachable at admin.fluidteccontrols.com, which Cloudflare Access
+  // protects. The old admin.fluidteccontrols.in address only forwards there
+  // (see the top of worker.ts), so old bookmarks keep working.
   "workers_dev": false,
   "preview_urls": false,
-  "routes": [{ "pattern": "admin.fluidteccontrols.in", "custom_domain": true }],
+  "routes": [
+    { "pattern": "admin.fluidteccontrols.com", "custom_domain": true },
+    { "pattern": "admin.fluidteccontrols.in", "custom_domain": true }
+  ],
 
   "observability": { "enabled": true },
 

@@ -14,7 +14,7 @@ stored in Git, so gallery changes never redeploy the website.
   except this README, including your copy of `gallery.json`.
 
 **Easiest way: the product editor.** The **Gallery** tab at
-https://admin.fluidteccontrols.in adds, edits, reorders and removes videos
+https://admin.fluidteccontrols.com adds, edits, reorders and removes videos
 with no files or commands (see admin/README.md). The rest of this guide is
 for doing it from your computer instead.
 

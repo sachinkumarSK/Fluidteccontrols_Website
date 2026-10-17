@@ -37,10 +37,11 @@ https://fluidteccontrols.in, permanently redirects to it.
 |---|---|
 | Website | Hostinger, as a Node.js web app built from this GitHub repo. In hPanel it's still listed as `fluidteccontrols.in`, with `fluidteccontrols.com` attached as a parked domain. |
 | Domain registration | Hostinger, for both domains |
-| fluidteccontrols.com DNS, HTTPS and CDN | Hostinger. Manage its DNS in hPanel. |
-| fluidteccontrols.in DNS | Cloudflare, Free plan. A Redirect Rule sends the site to .com, and the `media` and `admin` subdomains still live here. |
+| DNS for both domains | Cloudflare, Free plan. Manage every DNS record there, not in hPanel. |
+| HTTPS and CDN for fluidteccontrols.com | Hostinger's CDN. Cloudflare only answers DNS for the site (records are DNS only). |
+| fluidteccontrols.in | A Cloudflare Redirect Rule sends the site to .com. The `media` subdomain still lives here. |
 | Gallery videos | Cloudflare R2 bucket `fluidteccontrols`, served at https://media.fluidteccontrols.in |
-| Product editor | https://admin.fluidteccontrols.in, a Cloudflare Worker in [admin/](admin/README.md), behind Cloudflare Access |
+| Product editor | https://admin.fluidteccontrols.com, a Cloudflare Worker in [admin/](admin/README.md), behind Cloudflare Access |
 
 ### Deploying
 
@@ -64,20 +65,22 @@ in the sidebar. Saving there redeploys the site. The names match
 Add them one at a time. Don't use "Import .env" with your `.env.local`: it
 holds the read & write R2 keys, and its empty lines would overwrite real values.
 
-### fluidteccontrols.com DNS records (hPanel)
+### fluidteccontrols.com on Cloudflare
 
-Hostinger created the site records when the domain was parked on the
-website. You shouldn't need to touch them.
+| Type | Name | Content | Proxy status |
+|---|---|---|---|
+| CNAME | fluidteccontrols.com | fluidteccontrols.com.cdn.hstgr.net, Hostinger's CDN in front of the site | **DNS only** |
+| CNAME | www | www.fluidteccontrols.com.cdn.hstgr.net | **DNS only** |
+| Worker | admin | The product editor | Managed by the Worker's custom domain, don't edit |
+| MX, TXT (SPF), CNAME (`hostingermail-*._domainkey`, `autodiscover`, `autoconfig`), TXT `_dmarc` | | Hostinger Email | DNS only. Keep these, or mail to `@fluidteccontrols.com` stops. |
 
-| Type | Name | Content |
-|---|---|---|
-| ALIAS | @ | fluidteccontrols.com.cdn.hstgr.net, Hostinger's CDN in front of the site |
-| CNAME | www | www.fluidteccontrols.com.cdn.hstgr.net |
-| ALIAS | admin | admin.fluidteccontrols.com.cdn.hstgr.net. Also parked on the site, and `next.config.js` sends it to https://admin.fluidteccontrols.in |
-| MX, TXT (SPF), CNAME (`hostingermail-*._domainkey`, `autodiscover`, `autoconfig`), TXT `_dmarc` | | Hostinger Email. Keep these, or mail to `@fluidteccontrols.com` stops. |
+Never turn the proxy (orange cloud) on for the site records. Hostinger's CDN
+already sits in front of the site, and running both causes redirect loops.
+Hostinger's CDN also issues the site's HTTPS certificate, and it caches the
+hashed `/_next/static/` files but not pages, so a deploy shows up right away.
 
-Hostinger's CDN caches the hashed `/_next/static/` files but not pages, so a
-deploy shows up right away.
+In hPanel the website is still named `fluidteccontrols.in`, with
+`fluidteccontrols.com` attached as a parked domain. That's only a label.
 
 ### fluidteccontrols.in on Cloudflare
 
@@ -88,6 +91,7 @@ deploy shows up right away.
 | CNAME | www | fluidteccontrols.in | Proxied |
 | A | ftp | 217.21.90.64 | DNS only, because FTP can't pass through the proxy |
 | R2 | media | Bucket `fluidteccontrols` | Managed by R2, don't edit |
+| Worker | admin | The product editor, which only forwards to admin.fluidteccontrols.com | Managed by the Worker's custom domain |
 | TXT | fluidteccontrols.in, `_dmarc`, `*._domainkey` | "This domain sends no email" records | DNS only |
 
 **Rules → Redirect Rules → "Redirect .in to .com"** matches the hostnames
@@ -163,8 +167,8 @@ Once you verify your own domain in Resend
 (https://resend.com/domains), set `CONTACT_FROM_EMAIL` in `.env.local` to
 send from your own address instead, e.g.
 `Fluidteccontrols <enquiries@fluidteccontrols.com>`. Resend gives you DNS
-records to add in hPanel. Add them next to the Hostinger Email records and
-don't replace those, see "fluidteccontrols.com DNS records" above.
+records to add in Cloudflare. Add them next to the Hostinger Email records and
+don't replace those, see "fluidteccontrols.com on Cloudflare" above.
 
 Without `RESEND_API_KEY` set, submissions fail gracefully with a toast
 asking the visitor to call or email directly — the site still builds and
@@ -175,7 +179,7 @@ runs fine, the form just won't deliver until the key is added.
 | What | Where |
 |---|---|
 | Product catalog data (categories, variants, specs) | [src/content/products.json](src/content/products.json), with its types and helpers in [src/lib/products-data.ts](src/lib/products-data.ts) |
-| Product editor app (admin.fluidteccontrols.in) | [admin/](admin/README.md) |
+| Product editor app (admin.fluidteccontrols.com) | [admin/](admin/README.md) |
 | Site-wide colors / brand tokens | [src/app/globals.css](src/app/globals.css) — see the `--brand-*` and `--primary` custom properties |
 | Header / nav (incl. the Products mega-menu) | [src/components/site-header.tsx](src/components/site-header.tsx) |
 | Footer | [src/components/site-footer.tsx](src/components/site-footer.tsx) |
@@ -194,7 +198,7 @@ runs fine, the form just won't deliver until the key is added.
 
 ## Adding or editing products
 
-**Without code:** use the product editor at https://admin.fluidteccontrols.in.
+**Without code:** use the product editor at https://admin.fluidteccontrols.com.
 It adds, edits, moves and deletes products and their photos, and publishes
 each change as one commit on `master`, which Hostinger then deploys. Setup
 and the how-to guide are in [admin/README.md](admin/README.md). Because it
@@ -236,7 +240,7 @@ through Cloudflare's CDN. Storage is free up to 10 GB and about $1.35 a
 month at 100 GB. Bandwidth is always free.
 
 ```
-Gallery tab of admin.fluidteccontrols.in  (writes through the editor's R2 binding)
+Gallery tab of admin.fluidteccontrols.com  (writes through the editor's R2 binding)
   or media/gallery/ on your computer      (npm run gallery:push, read & write R2 token in .env.local)
         │
         ▼
@@ -250,7 +254,7 @@ visitor's browser           streams the video from Cloudflare's CDN
 ```
 
 The easiest way to add, edit, reorder or remove videos is the **Gallery**
-tab of the product editor at https://admin.fluidteccontrols.in, which
+tab of the product editor at https://admin.fluidteccontrols.com, which
 uploads straight to the bucket. From your computer: put the video in
 `media/gallery/`, run `npm run gallery:pull`, add an entry to
 `gallery.json` and run `npm run gallery:push`. The full guide, including

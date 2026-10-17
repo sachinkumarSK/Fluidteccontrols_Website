@@ -2,7 +2,7 @@
 # run the editor on your own computer with `npm run dev`.
 #
 # DEV_AUTH_EMAIL skips the Cloudflare sign-in, but only on localhost. It has
-# no effect on the real admin.fluidteccontrols.in, and .dev.vars is never
+# no effect on the real admin.fluidteccontrols.com, and .dev.vars is never
 # uploaded by `wrangler deploy`.
 DEV_AUTH_EMAIL=you@example.com
 

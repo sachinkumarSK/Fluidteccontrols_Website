@@ -1,4 +1,4 @@
-# Product editor (admin.fluidteccontrols.in)
+# Product editor (admin.fluidteccontrols.com)
 
 A separate, private web app for adding and editing products on
 https://fluidteccontrols.com without touching code. It is meant for someone
@@ -7,10 +7,10 @@ features, applications and specifications. Its **Gallery** tab also uploads
 videos to the website's Gallery page.
 
 The public website does not change and gets no login page. The editor runs
-on its own address, `admin.fluidteccontrols.in`, as a Cloudflare Worker.
+on its own address, `admin.fluidteccontrols.com`, as a Cloudflare Worker.
 
 ```
-Dad opens admin.fluidteccontrols.in
+Dad opens admin.fluidteccontrols.com
         │  Cloudflare Access: email one-time code; only allowed emails get through
         ▼
 Product editor (Cloudflare Worker, this folder)
@@ -92,7 +92,7 @@ even on the Free plan but does not charge. Your team domain is
    is added.
 2. **Access controls → Applications → Create new application →
    Self-hosted**, then **Add public hostname**: subdomain `admin`, domain
-   `fluidteccontrols.in`.
+   `fluidteccontrols.com`.
 3. **Access policy**: create one called "Product editors" with action
    **Allow**, and under Include pick **Emails** and add your email and your
    dad's email. (Anyone else is refused.)
@@ -120,7 +120,7 @@ None of these are secret, so commit and push the change.
 cd admin
 npm install
 npx wrangler login              # opens the browser; allow access to your Cloudflare account
-npm run deploy                  # creates admin.fluidteccontrols.in
+npm run deploy                  # creates admin.fluidteccontrols.com
 npx wrangler secret put GITHUB_TOKEN   # paste the token from step 3
 ```
 
@@ -129,7 +129,7 @@ is added the editor shows a "GitHub key" error; that's expected.
 
 ### 7. Check it
 
-1. Open https://admin.fluidteccontrols.in. Cloudflare asks for your email and
+1. Open https://admin.fluidteccontrols.com. Cloudflare asks for your email and
    sends a code. (The sign-in page's address also shows your team domain,
    if you need it for step 5.)
 2. Open any product, change one letter in the tagline, and **Publish
@@ -141,7 +141,7 @@ Then show your dad the guide below.
 
 ## Guide for the person editing products
 
-- **Open** https://admin.fluidteccontrols.in on a computer or phone. Type your
+- **Open** https://admin.fluidteccontrols.com on a computer or phone. Type your
   email, then the 6-digit code Cloudflare emails you (it comes from
   `noreply@notify.cloudflare.com`; check spam the first time).
 - **Change a product:** click **Edit** next to it, change what you need, and
@@ -240,7 +240,7 @@ change its address, and the editor warns before that.
   including the page, and checks `ALLOWED_EMAILS`. If the Access settings are
   missing it refuses everything.
 - There is no `*.workers.dev` address; the only way in is
-  admin.fluidteccontrols.in.
+  admin.fluidteccontrols.com.
 - The GitHub key is a Cloudflare secret, never sent to the browser, and can
   only change the contents of this one repository.
 - The page's security headers block other sites from embedding it or posting

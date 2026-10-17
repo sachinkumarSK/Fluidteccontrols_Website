@@ -1,5 +1,5 @@
 // Product editor for fluidteccontrols.com, running as a Cloudflare Worker at
-// admin.fluidteccontrols.in behind Cloudflare Access. It serves the editor
+// admin.fluidteccontrols.com behind Cloudflare Access. It serves the editor
 // page (public/) and a small JSON API that turns each "Publish" into one
 // commit on the website's GitHub branch; Hostinger then redeploys the site.
 
@@ -321,6 +321,14 @@ async function handleApi(request: Request, env: Env, email: string): Promise<Res
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
+    // The editor moved from admin.fluidteccontrols.in. That address is no
+    // longer behind Access and only ever sends visitors to the new one.
+    const requestUrl = new URL(request.url);
+    if (requestUrl.hostname === "admin.fluidteccontrols.in") {
+      requestUrl.hostname = "admin.fluidteccontrols.com";
+      return Response.redirect(requestUrl.toString(), 301);
+    }
+
     const auth = await authenticate(request, {
       teamDomain: env.ACCESS_TEAM_DOMAIN,
       audience: env.ACCESS_AUD,

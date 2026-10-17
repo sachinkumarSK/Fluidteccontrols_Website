@@ -1,5 +1,5 @@
 // Checks that a request really came through Cloudflare Access (the email
-// one-time-code sign-in in front of admin.fluidteccontrols.in). Cloudflare
+// one-time-code sign-in in front of admin.fluidteccontrols.com). Cloudflare
 // adds a signed token to every request it lets through; we verify that
 // signature ourselves, so the editor stays locked even if the Access
 // settings were ever removed by mistake.
@@ -45,7 +45,7 @@ export async function authenticate(request: Request, settings: AuthSettings): Pr
   }
 
   const token = request.headers.get("Cf-Access-Jwt-Assertion");
-  if (!token) return { ok: false, status: 403, message: "Please sign in through admin.fluidteccontrols.in." };
+  if (!token) return { ok: false, status: 403, message: "Please sign in through admin.fluidteccontrols.com." };
 
   let email: string;
   try {
