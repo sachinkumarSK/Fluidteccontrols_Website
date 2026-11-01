@@ -1766,8 +1766,12 @@
         ],
         "specs": [
           {
-            "label": "140",
+            "label": "Working Pressure",
             "value": "180 BAR"
+          },
+          {
+            "label": "Motor Power",
+            "value": "5 HP"
           }
         ]
       },
