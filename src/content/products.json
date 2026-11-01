@@ -1186,6 +1186,24 @@
             "value": "24V DC / 230V AC Power Supply, Custom PLC/HMI, remote I/O"
           }
         ]
+      },
+      {
+        "slug": "hydraulic-power-pack-with-accumulator-for-special-application",
+        "name": "Hydraulic power pack with Accumulator for Special Application",
+        "tagline": "Hydraulic power pack with Accumulator for Die Cushion",
+        "description": "Hydraulic power pack with Accumulator for Die Cushion Application in Mechanical Presses",
+        "highlights": [
+          "Hydraulic power pack with Accumulator for Die Cushion"
+        ],
+        "applications": [
+          "Hydraulic power pack with Accumulator for Die Cushion in Mechanical Press"
+        ],
+        "specs": [
+          {
+            "label": "140",
+            "value": "210 BAR"
+          }
+        ]
       }
     ]
   },
