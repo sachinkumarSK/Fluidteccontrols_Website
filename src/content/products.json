@@ -1726,6 +1726,24 @@
             "value": "180 BAR"
           }
         ]
+      },
+      {
+        "slug": "angular-fly-cutter",
+        "name": "Angular Fly Cutter",
+        "tagline": "Angular Fly Cutter",
+        "description": "Angular Fly Cutter",
+        "highlights": [
+          "Angular Fly Cutter"
+        ],
+        "applications": [
+          "Angular Fly Cutter for Stroage Solution"
+        ],
+        "specs": [
+          {
+            "label": "120",
+            "value": "160 BAR"
+          }
+        ]
       }
     ]
   },
