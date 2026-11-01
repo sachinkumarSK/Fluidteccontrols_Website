@@ -1204,6 +1204,28 @@
             "value": "210 BAR"
           }
         ]
+      },
+      {
+        "slug": "oil-transfering-unit",
+        "name": "Oil Transfering unit",
+        "tagline": "Oil Transfering unit",
+        "description": "Oil Transfering unit with filteration",
+        "highlights": [
+          "Oil Transfering unit"
+        ],
+        "applications": [
+          "Oil Transfering unit with filteration"
+        ],
+        "specs": [
+          {
+            "label": "Flow Capacity",
+            "value": "36 LPM"
+          },
+          {
+            "label": "Motor Power",
+            "value": "2 HP"
+          }
+        ]
       }
     ]
   },
