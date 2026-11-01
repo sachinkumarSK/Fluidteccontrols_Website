@@ -1708,6 +1708,24 @@
             "value": "415V, 3-phase"
           }
         ]
+      },
+      {
+        "slug": "extrusion-machine-for-ptfe-hoses",
+        "name": "Extrusion Machine for PTFE Hoses",
+        "tagline": "Extrusion Machine for PTFE Hoses",
+        "description": "Extrusion Machine for PTFE Hoses",
+        "highlights": [
+          "Extrusion Machine for PTFE Hoses"
+        ],
+        "applications": [
+          "PTFE Hoses"
+        ],
+        "specs": [
+          {
+            "label": "140",
+            "value": "180 BAR"
+          }
+        ]
       }
     ]
   },
