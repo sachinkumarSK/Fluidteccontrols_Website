@@ -668,7 +668,7 @@
       {
         "slug": "billet-shearing-cylinders",
         "name": "Billet/Hot Shearing Cylinders",
-        "tagline": "Designed for Steel Plant ",
+        "tagline": "Designed for Steel Plant",
         "description": "Designed for Heavy Duty Steel Industries, these cylinders are built to withstand high temperatures and the rigorous demands of billet shearing operations, ensuring consistent performance and longevity.",
         "highlights": [
           "Extended rod bearing length for side-load resistance",
@@ -716,16 +716,12 @@
             "value": "PTFE composite, Viton"
           },
           {
-            "label": "",
-            "value": ""
-          },
-          {
             "label": "Type",
             "value": "Billet Shearing Type 2"
           },
           {
             "label": "Bore diameter",
-            "value": " 250 mm"
+            "value": "250 mm"
           },
           {
             "label": "Rod diameter",
