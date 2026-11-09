@@ -1906,11 +1906,11 @@
         "specs": [
           {
             "label": "Clamping force",
-            "value": "2 TON – 30 TON per clamp"
+            "value": "2 TON – 25 TON per clamp"
           },
           {
             "label": "Stroke Range",
-            "value": "4 - 8 mm"
+            "value": "5 - 8 mm"
           },
           {
             "label": "Clamps per system",
@@ -1926,7 +1926,7 @@
           },
           {
             "label": "Actuation",
-            "value": "Hydraulic, single control station"
+            "value": "Hydraulic"
           },
           {
             "label": "Position sensing",
