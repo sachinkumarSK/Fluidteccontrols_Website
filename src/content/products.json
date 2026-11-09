@@ -770,6 +770,32 @@
             "value": "230 mm"
           }
         ]
+      },
+      {
+        "slug": "scissors-lift-cylinders",
+        "name": "Scissors Lift Cylinders",
+        "tagline": "Single acting Scissors Lift cylinder",
+        "description": "This Single acting cylinder is designed for Scissors LIft Application for ease of mounting by Locating the Pin at both the end of the clevises.",
+        "highlights": [
+          "Scissors Lift"
+        ],
+        "applications": [
+          "Scissors Lift"
+        ],
+        "specs": [
+          {
+            "label": "Rod Dia",
+            "value": "50 mm to 300 mm"
+          },
+          {
+            "label": "Stroke",
+            "value": "300 mm to 3000 mm"
+          },
+          {
+            "label": "Working Pressure",
+            "value": "250 BAR"
+          }
+        ]
       }
     ]
   },
