@@ -796,6 +796,28 @@
             "value": "250 BAR"
           }
         ]
+      },
+      {
+        "slug": "1100-ton-single-acting-hydraulic-cylinder",
+        "name": "1100 Ton Single acting Hydraulic cylinder",
+        "tagline": "1100 Ton Hydraulic Cylinders",
+        "description": "This Cylinder is designed to Produce 1100 Ton Capacity at 280 BAR Pressure",
+        "highlights": [
+          "1100 Ton Hydraulic Cylinder"
+        ],
+        "applications": [
+          "Deep Draw Application"
+        ],
+        "specs": [
+          {
+            "label": "Rod dia",
+            "value": "750 mm"
+          },
+          {
+            "label": "Working Pressure",
+            "value": "280 BAR"
+          }
+        ]
       }
     ]
   },
