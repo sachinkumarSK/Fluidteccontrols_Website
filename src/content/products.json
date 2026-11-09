@@ -748,6 +748,28 @@
             "value": "PTFE composite, Viton"
           }
         ]
+      },
+      {
+        "slug": "furnace-tilting-cylinder",
+        "name": "Furnace Tilting cylinder",
+        "tagline": "Furnace Tilting Cylinder",
+        "description": "This cylinder is designed for Furnace Tilting Application to have Precise movement.",
+        "highlights": [
+          "Furnace Tilting Application"
+        ],
+        "applications": [
+          "Furnace Tilting Application"
+        ],
+        "specs": [
+          {
+            "label": "Working Pressure",
+            "value": "250 BAR"
+          },
+          {
+            "label": "Bore",
+            "value": "230 mm"
+          }
+        ]
       }
     ]
   },
