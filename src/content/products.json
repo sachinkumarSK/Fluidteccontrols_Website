@@ -1226,6 +1226,24 @@
             "value": "2 HP"
           }
         ]
+      },
+      {
+        "slug": "50-hp-hydraulic-power-pack-for-spinning-machine",
+        "name": "50 HP Hydraulic Power pack for Spinning Machine",
+        "tagline": "Spinning Machine Power pack",
+        "description": "This Power pack Mainly designed for Spinning Machine to actuate the all 3 Axis Actuators and Hydromotor.",
+        "highlights": [
+          "Spinning Machine Power pack"
+        ],
+        "applications": [
+          "Spinning Machine"
+        ],
+        "specs": [
+          {
+            "label": "Working Pressure",
+            "value": "210 BAR"
+          }
+        ]
       }
     ]
   },
