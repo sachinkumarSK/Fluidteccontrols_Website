@@ -752,70 +752,193 @@
       {
         "slug": "furnace-tilting-cylinder",
         "name": "Furnace Tilting cylinder",
-        "tagline": "Furnace Tilting Cylinder",
-        "description": "This cylinder is designed for Furnace Tilting Application to have Precise movement.",
+        "tagline": "Smooth, controlled tilting for safe and precise pouring.",
+        "description": "Designed for induction and melting furnaces, this heavy-duty cylinder tilts the furnace body smoothly and steadily so molten metal can be poured with precise, controlled motion. With a 230 mm bore working at 250 bar, it produces around 106 tons of push force to tilt a fully charged furnace. The welded body, bolted front gland and spherical bearing rod eye are built for the demanding conditions of a working melt shop, and the spherical bearing takes up the misalignment that occurs as the furnace swings on its pivots. Furnaces are commonly tilted by a pair of cylinders, one on each side, and each cylinder is made to suit your furnace's mounting points, stroke and tilt angle.",
         "highlights": [
-          "Furnace Tilting Application"
+          "Smooth, steady tilting for precise, controlled pouring",
+          "230 mm bore at 250 bar: around 106 tons of push force",
+          "Spherical bearing rod eye takes up misalignment as the furnace pivots",
+          "Heavy-duty welded body with bolted front gland for easier servicing",
+          "Hard-chrome plated piston rod with wiper seal to keep out dust and scale",
+          "Lifting lugs on the barrel for safe handling and installation"
         ],
         "applications": [
-          "Furnace Tilting Application"
+          "Induction furnace tilting",
+          "Foundries & melt shops",
+          "Steel and non-ferrous metal plants",
+          "Ladle and crucible tilting",
+          "Heavy tilting & pivoting mechanisms"
         ],
         "specs": [
           {
-            "label": "Working Pressure",
-            "value": "250 BAR"
+            "label": "Bore diameter",
+            "value": "230 mm"
           },
           {
-            "label": "Bore",
-            "value": "230 mm"
+            "label": "Rated working pressure",
+            "value": "250 bar (3,600 psi)"
+          },
+          {
+            "label": "Push force",
+            "value": "Approx. 106 TON at 250 bar (theoretical)"
+          },
+          {
+            "label": "Stroke length",
+            "value": "To suit furnace tilt angle"
+          },
+          {
+            "label": "Cylinder action",
+            "value": "Single or double acting, to suit the tilting circuit"
+          },
+          {
+            "label": "Proof pressure",
+            "value": "1.2× rated (test certified)"
+          },
+          {
+            "label": "Construction",
+            "value": "Welded body, bolted front gland"
+          },
+          {
+            "label": "Mounting styles",
+            "value": "Pivot eyes at both ends, spherical bearing at rod end"
+          },
+          {
+            "label": "Seal material",
+            "value": "PTFE / Viton, high-temp option"
+          },
+          {
+            "label": "Rod finish",
+            "value": "Hard chrome, 0.4–0.8 µm Ra"
           }
         ]
       },
       {
         "slug": "scissors-lift-cylinders",
         "name": "Scissors Lift Cylinders",
-        "tagline": "Single acting Scissors Lift cylinder",
-        "description": "This Single acting cylinder is designed for Scissors LIft Application for ease of mounting by Locating the Pin at both the end of the clevises.",
+        "tagline": "Pin-mounted single-acting cylinders for smooth, reliable lifting.",
+        "description": "A single-acting hydraulic cylinder made for scissor lift tables, work platforms and goods lifts. Oil pressure raises the lift and the load's own weight lowers it, so only one oil line is needed and the hydraulic circuit stays simple. Pin-mounted eyes at both ends locate directly on the scissor arm pins, making installation and replacement quick. Built in rod diameters from 50 mm to 300 mm and strokes from 300 mm to 3,000 mm at 250 bar working pressure, the range covers everything from compact lift tables to heavy-duty industrial platforms. A velocity fuse can be fitted at the port to stop the platform dropping if a hose fails.",
         "highlights": [
-          "Scissors Lift"
+          "Single-acting design: powered lifting, gravity lowering, one oil line",
+          "Pin-mounted eyes at both ends for quick, easy installation",
+          "Rod diameters from 50 mm to 300 mm, strokes from 300 mm to 3,000 mm",
+          "250 bar working pressure for high lifting force from a compact cylinder",
+          "Hard-chrome plated rod and robust welded body for repeated lifting cycles",
+          "Optional velocity fuse to stop the platform dropping if a hose fails"
         ],
         "applications": [
-          "Scissors Lift"
+          "Scissor lift tables",
+          "Aerial & mobile work platforms",
+          "Goods and material handling lifts",
+          "Dock levellers",
+          "Vehicle service lifts"
         ],
         "specs": [
           {
-            "label": "Rod Dia",
+            "label": "Cylinder action",
+            "value": "Single acting (gravity return)"
+          },
+          {
+            "label": "Rod diameter",
             "value": "50 mm to 300 mm"
           },
           {
-            "label": "Stroke",
-            "value": "300 mm to 3000 mm"
+            "label": "Stroke length",
+            "value": "300 mm to 3,000 mm"
           },
           {
-            "label": "Working Pressure",
-            "value": "250 BAR"
+            "label": "Rated working pressure",
+            "value": "250 bar (3,600 psi)"
+          },
+          {
+            "label": "Proof pressure",
+            "value": "1.2× rated (test certified)"
+          },
+          {
+            "label": "Mounting styles",
+            "value": "Pin-mounted eyes at both ends"
+          },
+          {
+            "label": "Construction",
+            "value": "Welded body"
+          },
+          {
+            "label": "Seal material",
+            "value": "Polyurethane / PTFE"
+          },
+          {
+            "label": "Rod finish",
+            "value": "Hard chrome, 0.4–0.8 µm Ra"
+          },
+          {
+            "label": "Safety option",
+            "value": "Velocity fuse (hose-burst protection)"
           }
         ]
       },
       {
         "slug": "1100-ton-single-acting-hydraulic-cylinder",
         "name": "1100 Ton Single acting Hydraulic cylinder",
-        "tagline": "1100 Ton Hydraulic Cylinders",
-        "description": "This Cylinder is designed to Produce 1100 Ton Capacity at 280 BAR Pressure",
+        "tagline": "1100 tons of pressing force for heavy deep-draw presses.",
+        "description": "A large single-acting hydraulic cylinder that delivers 1100 tons of force at 280 bar, built as the main cylinder for heavy deep-drawing presses. Oil pressure drives the 750 mm rod through the working stroke, and the press's return cylinders or the ram's own weight bring it back, keeping the main cylinder simple and robust. A heavy front flange transfers the full load into the press frame, the bolted rear end cap lets the cylinder be opened for inspection and maintenance, and a flanged oil port handles the high flow needed for fast approach and pressing. Each cylinder is machined and pressure tested to suit your press frame, stroke and speed.",
         "highlights": [
-          "1100 Ton Hydraulic Cylinder"
+          "1100 tons of force at 280 bar working pressure",
+          "750 mm hard-chrome plated rod for a large, rigid working area",
+          "Heavy front flange mounting transfers the full load into the press frame",
+          "Bolted rear end cap for easier inspection and maintenance",
+          "Flanged oil port for a secure, high-flow connection",
+          "Pressure tested to 1.2× rated pressure before dispatch"
         ],
         "applications": [
-          "Deep Draw Application"
+          "Deep drawing presses",
+          "High-tonnage forming presses",
+          "Forging presses",
+          "Press rebuilds & main-cylinder replacement",
+          "Custom-built heavy presses"
         ],
         "specs": [
           {
-            "label": "Rod dia",
+            "label": "Force capacity",
+            "value": "1100 TON at 280 bar"
+          },
+          {
+            "label": "Cylinder action",
+            "value": "Single acting"
+          },
+          {
+            "label": "Rod diameter",
             "value": "750 mm"
           },
           {
-            "label": "Working Pressure",
-            "value": "280 BAR"
+            "label": "Rated working pressure",
+            "value": "280 bar (4,000 psi)"
+          },
+          {
+            "label": "Proof pressure",
+            "value": "1.2× rated (test certified)"
+          },
+          {
+            "label": "Stroke length",
+            "value": "To suit press"
+          },
+          {
+            "label": "Return",
+            "value": "Return cylinders or gravity"
+          },
+          {
+            "label": "Mounting styles",
+            "value": "Front flange"
+          },
+          {
+            "label": "Oil port",
+            "value": "Flanged"
+          },
+          {
+            "label": "Seal material",
+            "value": "PTFE composite / Polyurethane"
+          },
+          {
+            "label": "Rod finish",
+            "value": "Hard chrome, 0.4–0.8 µm Ra"
           }
         ]
       }
@@ -1256,70 +1379,193 @@
       {
         "slug": "hydraulic-power-pack-with-accumulator-for-special-application",
         "name": "Hydraulic power pack with Accumulator for Special Application",
-        "tagline": "Hydraulic power pack with Accumulator for Die Cushion",
-        "description": "Hydraulic power pack with Accumulator for Die Cushion Application in Mechanical Presses",
+        "tagline": "Accumulator-backed hydraulic power for die cushions and other demanding duties.",
+        "description": "A hydraulic power pack with bladder accumulators, built to supply the die cushion cylinders of mechanical presses. A die cushion holds the blank firmly while the press draws it, and it needs steady pressure on every stroke to prevent wrinkles and splits in the part. The accumulators store hydraulic energy and keep cushion pressure stable stroke after stroke, while the 15 HP pump only has to top them up between cycles. Valves are mounted on a compact manifold block, with panel-mounted gauges for quick pressure checks. Each unit is engineered to order for its press, and the same design suits other special applications that need stored hydraulic energy, such as pressure holding or short bursts of high flow.",
         "highlights": [
-          "Hydraulic power pack with Accumulator for Die Cushion Cylinder in Mechanical Press"
+          "Bladder accumulators keep cushion pressure steady on every press stroke",
+          "Stored energy reduces the pump and motor size needed",
+          "Manifold-mounted valves for a compact layout with fewer leak points",
+          "Panel-mounted pressure gauges for at-a-glance monitoring",
+          "Suction strainer and return-line filtration",
+          "Lifting lugs on the reservoir for easy handling and installation"
         ],
         "applications": [
-          "Hydraulic power pack with Accumulator for Die Cushion in Mechanical Press"
+          "Die cushions in mechanical presses",
+          "Sheet metal deep drawing & forming",
+          "Blank holding in press tools",
+          "Pressure holding circuits",
+          "Machines needing high peak flow for short cycles"
         ],
         "specs": [
           {
-            "label": "Working Pressure",
-            "value": "210 BAR"
+            "label": "Working pressure",
+            "value": "210 bar"
           },
           {
-            "label": "Motor Power",
+            "label": "Motor power",
             "value": "15 HP"
+          },
+          {
+            "label": "Accumulator type",
+            "value": "Bladder"
+          },
+          {
+            "label": "Gas pre-charge",
+            "value": "Nitrogen (N₂)"
+          },
+          {
+            "label": "Accumulator sizing",
+            "value": "To suit cushion stroke and press speed"
+          },
+          {
+            "label": "Valve mounting",
+            "value": "Manifold block"
+          },
+          {
+            "label": "Instrumentation",
+            "value": "Panel-mounted pressure gauges"
+          },
+          {
+            "label": "Filtration",
+            "value": "Suction strainer + return-line filter"
+          },
+          {
+            "label": "Voltage / phase",
+            "value": "415V, 3-phase (custom on request)"
+          },
+          {
+            "label": "Control",
+            "value": "24V DC / 230V AC Power Supply, Local push-button, pressure switch"
           }
         ]
       },
       {
         "slug": "oil-transfering-unit",
         "name": "Oil Transfering unit",
-        "tagline": "Oil Transfering unit",
-        "description": "Oil Transfering unit with filteration",
+        "tagline": "Portable oil transfer with built-in filtration.",
+        "description": "A portable, trolley-mounted unit for transferring hydraulic and lubricating oil from drums into machine reservoirs, filtering it on the way. New oil straight from the drum is often not clean enough for a modern hydraulic system, so filling through this unit helps protect pumps, valves and seals from contamination. A 1 to 2 HP motor and pump move oil at 20 to 42 litres per minute, depending on the model. An inlet strainer guards the pump from debris, and the main filter cleans the oil to 25 micron before it reaches the tank. With wheels, handles and a drip tray, one unit can serve every machine on the shop floor, and it can also be used to re-filter oil already in a machine's tank.",
         "highlights": [
-          "Oil Transfering unit"
+          "25 micron filtration while transferring, so only clean oil reaches the system",
+          "Transfers a 200-litre drum in about 5 to 10 minutes",
+          "Inlet strainer protects the pump from debris",
+          "Mobile trolley with wheels and handles — take it to any machine",
+          "Drip tray catches spills and keeps the floor clean",
+          "Also works as an off-line filter for oil already in the tank"
         ],
         "applications": [
-          "Oil Transfering unit with filteration"
+          "Filling and topping up hydraulic reservoirs",
+          "Transferring oil from drums and barrels",
+          "Re-filtering oil already in a machine's tank",
+          "Gearbox and lubrication system oil changes",
+          "Plant maintenance and workshops"
         ],
         "specs": [
           {
-            "label": "Flow Capacity",
+            "label": "Flow rate",
             "value": "20 to 42 LPM"
           },
           {
-            "label": "Motor Power",
+            "label": "Motor power",
             "value": "1 to 2 HP"
           },
           {
-            "label": "Working Pressure",
-            "value": "10 BAR"
+            "label": "Working pressure",
+            "value": "10 bar"
           },
           {
-            "label": "Filteration capacity",
-            "value": "25 Micron"
+            "label": "Pump type",
+            "value": "Gear pump"
+          },
+          {
+            "label": "Filtration",
+            "value": "Inlet strainer + filter"
+          },
+          {
+            "label": "Filtration rating",
+            "value": "25 micron"
+          },
+          {
+            "label": "Suitable fluids",
+            "value": "Hydraulic and lubricating oils"
+          },
+          {
+            "label": "Hoses",
+            "value": "Suction and delivery hoses, length to suit"
+          },
+          {
+            "label": "Mounting",
+            "value": "Mobile trolley with wheels, handles and drip tray"
+          },
+          {
+            "label": "Voltage / phase",
+            "value": "415V, 3-phase (custom on request)"
           }
         ]
       },
       {
         "slug": "50-hp-hydraulic-power-pack-for-spinning-machine",
         "name": "50 HP Hydraulic Power pack for Spinning Machine",
-        "tagline": "Spinning Machine Power pack",
-        "description": "This Power pack Mainly designed for Spinning Machine to actuate the all 3 Axis Actuators and Hydromotor.",
+        "tagline": "One power pack to drive every axis of your spinning machine.",
+        "description": "A 50 HP hydraulic power pack designed for metal spinning machines. One unit drives all three axis cylinders and the hydraulic motor, giving the smooth, controlled motion the spinning roller needs to form parts accurately. It works at 210 bar, and the valve arrangement is engineered from your machine's hydraulic circuit. The main pump and motor sit below the reservoir for flooded suction, which protects the pump from cavitation, and the large steel tank with inspection covers makes cleaning and servicing easy. A level gauge, pressure gauge and filtration are fitted, and an oil cooler can be added for long, continuous shifts.",
         "highlights": [
-          "Spinning Machine Power pack"
+          "Drives all three axis cylinders and the hydraulic motor from one unit",
+          "50 HP main drive at 210 bar working pressure",
+          "Pump-motor set below the tank for flooded suction, protecting the pump from cavitation",
+          "Large steel reservoir with inspection covers for easy cleaning",
+          "Level gauge, pressure gauge and filtration fitted",
+          "Optional oil cooler for long, continuous running"
         ],
         "applications": [
-          "Spinning Machine"
+          "Metal spinning machines",
+          "Flow forming machines",
+          "Multi-axis forming machines",
+          "Machines with hydraulic motor drives",
+          "Special purpose machines"
         ],
         "specs": [
           {
-            "label": "Working Pressure",
-            "value": "210 BAR"
+            "label": "Motor power",
+            "value": "50 HP"
+          },
+          {
+            "label": "Working pressure",
+            "value": "210 bar"
+          },
+          {
+            "label": "Actuators driven",
+            "value": "3 axis cylinders + hydraulic motor"
+          },
+          {
+            "label": "Pump type",
+            "value": "Piston or vane, to suit the circuit"
+          },
+          {
+            "label": "Pump mounting",
+            "value": "Below reservoir (flooded suction)"
+          },
+          {
+            "label": "Reservoir",
+            "value": "Steel tank with inspection covers"
+          },
+          {
+            "label": "Instrumentation",
+            "value": "Level gauge, pressure gauge"
+          },
+          {
+            "label": "Filtration",
+            "value": "Suction strainer + return-line filter"
+          },
+          {
+            "label": "Cooling",
+            "value": "Optional oil cooler"
+          },
+          {
+            "label": "Voltage / phase",
+            "value": "415V, 3-phase (custom on request)"
+          },
+          {
+            "label": "Control",
+            "value": "24V DC / 230V AC Power Supply, Custom PLC/HMI, remote I/O"
           }
         ]
       }
@@ -1848,44 +2094,124 @@
       {
         "slug": "extrusion-machine-for-ptfe-hoses",
         "name": "Extrusion Machine for PTFE Hoses",
-        "tagline": "Extrusion Machine for PTFE Hoses",
-        "description": "Extrusion Machine for PTFE Hoses",
+        "tagline": "Steady, controlled ram extrusion for PTFE hose tubing.",
+        "description": "A horizontal hydraulic ram extruder for making PTFE hose tubing. PTFE cannot be melted and pushed through a die like ordinary plastics, so it is formed by paste extrusion: PTFE fine powder mixed with a lubricant is pressed into a billet and pushed through the die by a ram. This machine's long-stroke hydraulic cylinder drives that ram at a steady, controlled speed, giving a tube with an even wall thickness. The hydraulic power pack is built into the machine frame, so the whole extruder is a single, compact, self-contained unit. Barrel, mandrel and die sizes are made to suit the hose sizes you produce.",
         "highlights": [
-          "Extrusion Machine for PTFE Hoses"
+          "Long-stroke hydraulic ram for steady, uniform extrusion",
+          "Smooth, adjustable ram speed for an even wall thickness",
+          "Built-in hydraulic power pack — one self-contained machine",
+          "Rigid fabricated steel frame keeps the ram, barrel and die aligned",
+          "Barrel, mandrel and die sized to your hose range",
+          "Efficient 5 HP hydraulic drive at 180 bar"
         ],
         "applications": [
-          "PTFE Hoses"
+          "PTFE hose manufacturing",
+          "PTFE tube & hose liner extrusion",
+          "Liners for stainless steel braided PTFE hoses",
+          "Paste extrusion of PTFE"
         ],
         "specs": [
           {
-            "label": "Working Pressure",
-            "value": "180 BAR"
+            "label": "Machine type",
+            "value": "Horizontal hydraulic ram extruder"
           },
           {
-            "label": "Motor Power",
+            "label": "Process",
+            "value": "PTFE paste extrusion"
+          },
+          {
+            "label": "Working pressure",
+            "value": "180 bar"
+          },
+          {
+            "label": "Motor power",
             "value": "5 HP"
+          },
+          {
+            "label": "Ram speed",
+            "value": "Adjustable (flow-controlled)"
+          },
+          {
+            "label": "Barrel & die",
+            "value": "To suit hose size"
+          },
+          {
+            "label": "Power pack",
+            "value": "Built into machine frame"
+          },
+          {
+            "label": "Frame",
+            "value": "Fabricated steel"
+          },
+          {
+            "label": "Power supply",
+            "value": "415V, 3-phase"
           }
         ]
       },
       {
         "slug": "angular-fly-cutter",
         "name": "Angular Fly Cutter",
-        "tagline": "Angular Fly Cutter",
-        "description": "Angular Fly Cutter",
+        "tagline": "Angled cut-to-length on the fly for storage rack profiles.",
+        "description": "A hydraulic flying cut-off for roll-formed profiles used in storage racking and shelving. The cutting head rides on a carriage on linear guide rails and travels with the moving section, so each cut is made without stopping the roll-forming line. The die is set at an angle, giving profiles that need an angled end a clean cut in a single stroke. A hydraulic cylinder powers the cut from a 10 HP power pack at 160 bar, a drag chain guides the hoses and cables as the carriage moves, and end-of-travel shock absorbers protect the machine. The cutting die is made to match your profile, and the cutter is built to suit your line.",
         "highlights": [
-          "Angular Fly Cutter"
+          "Cuts on the fly, so the roll-forming line keeps running",
+          "Angled cutting die for clean, angled ends on profiled sections",
+          "Cutting die made to match your rack profile",
+          "Carriage on linear guide rails for smooth, accurate travel",
+          "Drag chain guides hoses and cables as the carriage moves",
+          "End-of-travel shock absorbers protect the machine"
         ],
         "applications": [
-          "Angular Fly Cutter for Stroage Solution"
+          "Storage racking & shelving roll-forming lines",
+          "Cut-to-length of roll-formed rack profiles",
+          "Angled cutting of channel sections",
+          "Roll-formed C and lipped-channel sections"
         ],
         "specs": [
           {
-            "label": "Working Pressure",
-            "value": "160 BAR"
+            "label": "Cutting type",
+            "value": "Flying cut-off (travels with the profile)"
           },
           {
-            "label": "Motor Power",
+            "label": "Cut",
+            "value": "Angled"
+          },
+          {
+            "label": "Cutting drive",
+            "value": "Hydraulic cylinder"
+          },
+          {
+            "label": "Working pressure",
+            "value": "160 bar"
+          },
+          {
+            "label": "Motor power",
             "value": "10 HP"
+          },
+          {
+            "label": "Carriage guidance",
+            "value": "Linear guide rails"
+          },
+          {
+            "label": "Cutting die",
+            "value": "Made to suit your profile"
+          },
+          {
+            "label": "Safety",
+            "value": "End-of-travel shock absorbers"
+          },
+          {
+            "label": "Automation level",
+            "value": "Fully automatic"
+          },
+          {
+            "label": "Control system",
+            "value": "PLC + HMI"
+          },
+          {
+            "label": "Power supply",
+            "value": "415V, 3-phase"
           }
         ]
       }
