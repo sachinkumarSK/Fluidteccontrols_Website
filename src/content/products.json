@@ -1289,11 +1289,15 @@
         "specs": [
           {
             "label": "Flow Capacity",
-            "value": "36 LPM"
+            "value": "20 -42 LPM"
           },
           {
             "label": "Motor Power",
-            "value": "2 HP"
+            "value": "1 to 2 HP"
+          },
+          {
+            "label": "Working Pressure",
+            "value": "10 BAR"
           }
         ]
       },
