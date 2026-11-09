@@ -1016,6 +1016,93 @@
             "value": "Weather-resistant protective coating"
           }
         ]
+      },
+      {
+        "slug": "multi-stage-telescopic-hydraulic-cylinder",
+        "name": "Multi-Stage Telescopic Hydraulic Cylinder",
+        "tagline": "Extended reach, maximum tonnage—custom-engineered multi-stage hydraulic power for heavy industrial presses and SPM applications.",
+        "description": "A custom multi-stage telescopic cylinder that gives a long working stroke from a compact retracted height. Built for heavy presses, special purpose machines and vertical lifting systems, it has hard-chrome plated stages, a heavy bolted gland and high-pressure seals for smooth, leak-tight operation at up to 350 bar.",
+        "highlights": [
+          "Multi-stage telescopic design: long working stroke from a compact closed length",
+          "Heavy bolted gland and flange construction for strength and easy maintenance under high cyclic loads",
+          "Precision-ground, hard-chrome plated stages resist wear, scoring and corrosion",
+          "Mounting flanges, trunnions or threaded ends made to fit your press or SPM frame",
+          "Multi-lip wipers and high-pressure seal kits for longer service intervals",
+          "2 to 6 stages at up to 350 bar, every cylinder pressure tested at 1.2× rated pressure"
+        ],
+        "applications": [
+          "Heavy hydraulic presses",
+          "Special purpose machines (SPMs)",
+          "Vertical lifting systems",
+          "Low-headroom installations that need a long stroke",
+          "Hydraulic automation and handling equipment"
+        ],
+        "specs": [
+          {
+            "label": "Cylinder type",
+            "value": "Multi-stage telescopic, single or double acting"
+          },
+          {
+            "label": "Number of stages",
+            "value": "2 – 6 (to suit stroke and closed length)"
+          },
+          {
+            "label": "Operating pressure",
+            "value": "Up to 350 bar (5,000 psi), custom on request"
+          },
+          {
+            "label": "Proof pressure",
+            "value": "1.2× rated (test certified)"
+          },
+          {
+            "label": "Stage diameters",
+            "value": "50 mm – 400 mm, stepped to suit tonnage"
+          },
+          {
+            "label": "Stroke length",
+            "value": "Up to 6,000 mm, custom per machine"
+          },
+          {
+            "label": "Closed length",
+            "value": "Approx. stroke ÷ number of stages, plus end fittings"
+          },
+          {
+            "label": "Plunger finish",
+            "value": "Hard chrome, 0.4–0.8 µm Ra"
+          },
+          {
+            "label": "Chrome thickness",
+            "value": "30 µm minimum"
+          },
+          {
+            "label": "Barrel tube",
+            "value": "Seamless honed ST52 steel, bore finish ≤ 0.4 µm Ra"
+          },
+          {
+            "label": "Plunger material",
+            "value": "High-tensile alloy steel (EN8 / EN19)"
+          },
+          {
+            "label": "Seal material",
+            "value": "Polyurethane / PTFE / Viton, multi-lip wipers"
+          },
+          {
+            "label": "Mounting styles",
+            "value": "Mid flange, trunnion, threaded or custom"
+          },
+          {
+            "label": "Port type",
+            "value": "BSP / SAE"
+          },
+          {
+            "label": "Operating temperature",
+            "value": "−20 °C to +80 °C (standard seals)"
+          },
+          {
+            "label": "Finish",
+            "value": "Green epoxy / enamel protective coating"
+          }
+        ]
       }
     ]
   },
