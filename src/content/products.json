@@ -1289,7 +1289,7 @@
         "specs": [
           {
             "label": "Flow Capacity",
-            "value": "20 -42 LPM"
+            "value": "20 to 42 LPM"
           },
           {
             "label": "Motor Power",
@@ -1298,6 +1298,10 @@
           {
             "label": "Working Pressure",
             "value": "10 BAR"
+          },
+          {
+            "label": "Filteration capacity",
+            "value": "25 Micron"
           }
         ]
       },
