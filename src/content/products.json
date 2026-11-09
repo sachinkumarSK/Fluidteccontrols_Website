@@ -1354,7 +1354,7 @@
           },
           {
             "label": "Table size (L × W)",
-            "value": "300 × 300 mm – 1,600 × 1600 mm"
+            "value": "300 × 300 mm to 1600 × 1600 mm"
           },
           {
             "label": "Ram speed (approach)",
@@ -1362,11 +1362,11 @@
           },
           {
             "label": "Ram speed (working)",
-            "value": "5 – 20 mm/s"
+            "value": "5 – 25 mm/s"
           },
           {
             "label": "Motor power",
-            "value": "2 HP – 150 HP"
+            "value": "3 HP – 150 HP"
           },
           {
             "label": "Control system",
