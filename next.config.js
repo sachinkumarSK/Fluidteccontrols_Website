@@ -47,6 +47,20 @@ const nextConfig = {
     ];
   },
 
+  // www.fluidteccontrols.com served a full second copy of the site, which
+  // Google Search Console reports as duplicate pages. Send it to the one real
+  // address instead (fluidteccontrols.in already redirects at Hostinger).
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.fluidteccontrols.com" }],
+        destination: "https://fluidteccontrols.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
+
   // AI agents that ask for Markdown (`Accept: text/markdown`) get the
   // Markdown copy of the page they requested (src/app/md). Browsers never
   // send that header, so they keep getting the normal HTML pages.
