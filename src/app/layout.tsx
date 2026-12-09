@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   // Lets pages give canonical links as paths ("/about") instead of full URLs.
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Fluidteccontrols | Hydraulic Cylinders, Power Packs, Presses & SPM",
+    default: "Hydraulic Cylinder & Power Pack Manufacturer in Chennai | Fluidteccontrols",
     template: "%s | Fluidteccontrols",
   },
   description:

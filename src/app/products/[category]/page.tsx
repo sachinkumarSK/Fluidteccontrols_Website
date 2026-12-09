@@ -38,9 +38,12 @@ export async function generateMetadata({
   const { category: slug } = await params;
   const category = getCategory(slug);
   if (!category) return {};
+  // "Hydraulic Presses" -> "Hydraulic Press Manufacturer in Chennai": the
+  // words people type into Google, in the title Google shows.
+  const singular = category.name.replace(/(ss)es$|s$/, "$1");
   return {
-    title: category.name,
-    description: category.description,
+    title: `${singular} Manufacturer in Chennai`,
+    description: `${category.description} Designed, built and tested in-house in Ambattur, Chennai.`,
     alternates: { canonical: `/products/${category.slug}` },
   };
 }
