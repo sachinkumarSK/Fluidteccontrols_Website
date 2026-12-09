@@ -86,7 +86,13 @@ export function SiteFooter() {
       <div className="border-t border-brand-navy-border">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-brand-navy-muted sm:flex-row sm:px-6 lg:px-8">
           <p>© {new Date().getFullYear()} Fluidteccontrols. All rights reserved.</p>
-          <p>Engineered & manufactured in India.</p>
+          <p>
+            <Link href="/terms" className="transition-colors hover:text-brand-accent">
+              Terms of use
+            </Link>
+            <span aria-hidden className="mx-2">·</span>
+            Engineered & manufactured in India.
+          </p>
         </div>
       </div>
     </footer>

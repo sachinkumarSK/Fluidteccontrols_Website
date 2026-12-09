@@ -16,7 +16,9 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { BusinessJsonLd } from "@/components/business-json-ld";
+import { BusinessJsonLd, JsonLd } from "@/components/business-json-ld";
+import { websiteJsonLd } from "@/lib/site";
+import { productLinesJsonLd } from "@/lib/structured-data";
 import { SectionHeading } from "@/components/section-heading";
 import { SmartImage } from "@/components/smart-image";
 import { StatsStrip } from "@/components/stats-strip";
@@ -127,6 +129,8 @@ export default function Home() {
   return (
     <>
       <BusinessJsonLd />
+      <JsonLd data={websiteJsonLd} />
+      <JsonLd data={productLinesJsonLd()} />
 
       {/* Hero: "FluidTecControls" breaks into the FTC stack as you scroll (see FtcHero). */}
       <FtcHero

@@ -21,6 +21,8 @@ import { ProductModelViewer } from "@/components/product-model-viewer";
 import { resolveImage } from "@/lib/image-source";
 import { CATEGORY_MODELS } from "@/lib/product-models";
 import { getCategory, productCategories } from "@/lib/products-data";
+import { JsonLd } from "@/components/business-json-ld";
+import { categoryJsonLd } from "@/lib/structured-data";
 
 type Params = { category: string };
 
@@ -67,6 +69,7 @@ export default async function CategoryPage({
 
   return (
     <>
+      <JsonLd data={categoryJsonLd(category)} />
       <section className="relative overflow-hidden border-b bg-muted/40">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-blueprint-grid-light" />
         <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">

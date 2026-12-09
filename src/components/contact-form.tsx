@@ -64,7 +64,14 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <form
+      onSubmit={handleSubmit}
+      className="space-y-5"
+      // WebMCP: lets an AI agent in the browser fill this form for the
+      // visitor. The visitor still reviews it and presses Send themselves.
+      toolname="send_enquiry"
+      tooldescription="Fill in an enquiry or quotation request to Fluidteccontrols (hydraulic cylinders, power packs, presses, special purpose machines, quick die change systems, manifold blocks). The engineering team replies by email, typically within 48 hours."
+    >
       {/* Honeypot: hidden from sighted and keyboard/screen-reader users alike,
           so only a bot that blindly fills every field will ever set this.
           Deliberately NOT named "website"/"url"/"company" etc. — real-world
@@ -85,22 +92,35 @@ export function ContactForm() {
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-1.5">
           <Label htmlFor="name">Full name</Label>
-          <Input id="name" name="name" placeholder="Your name" required />
+          <Input id="name" name="name" placeholder="Your name" required toolparamdescription="Full name of the person enquiring" />
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="company">Company</Label>
-          <Input id="company" name="company" placeholder="Company name" />
+          <Input id="company" name="company" placeholder="Company name" toolparamdescription="Company name (optional)" />
         </div>
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-1.5">
           <Label htmlFor="email">Email</Label>
-          <Input id="email" name="email" type="email" placeholder="you@company.com" required />
+          <Input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="you@company.com"
+            required
+            toolparamdescription="Email address the reply should go to"
+          />
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="phone">Phone</Label>
-          <Input id="phone" name="phone" type="tel" placeholder="+91 12345 67890" />
+          <Input
+            id="phone"
+            name="phone"
+            type="tel"
+            placeholder="+91 12345 67890"
+            toolparamdescription="Phone number with country code (optional)"
+          />
         </div>
       </div>
 
@@ -132,6 +152,7 @@ export function ContactForm() {
           rows={5}
           placeholder="Tell us about the load, pressure, cycle time, or attach a drawing reference — the more detail, the faster we can quote."
           required
+          toolparamdescription="The requirement: product needed, load or force, pressure, stroke, cycle time, quantity and any drawing reference"
         />
       </div>
 

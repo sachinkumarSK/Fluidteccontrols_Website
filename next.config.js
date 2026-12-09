@@ -25,6 +25,53 @@ const nextConfig = {
   // config exists. The webpack setting above only matters for production
   // builds (`next build --webpack`), so Turbopack needs no options of its own.
   turbopack: {},
+
+  // Tells AI agents (RFC 8288 Link header) where the machine-readable
+  // versions of the site are: the llms.txt site map, the Markdown copy of the
+  // home page and the MCP server card.
+  async headers() {
+    return [
+      {
+        source: "/",
+        headers: [
+          {
+            key: "Link",
+            value: [
+              '</llms.txt>; rel="describedby"; type="text/plain"',
+              '</md>; rel="alternate"; type="text/markdown"',
+              '</.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"',
+            ].join(", "),
+          },
+        ],
+      },
+    ];
+  },
+
+  // AI agents that ask for Markdown (`Accept: text/markdown`) get the
+  // Markdown copy of the page they requested (src/app/md). Browsers never
+  // send that header, so they keep getting the normal HTML pages.
+  async rewrites() {
+    /** @type {{ type: "header", key: string, value: string }[]} */
+    const wantsMarkdown = [{ type: "header", key: "accept", value: "(.*)text/markdown(.*)" }];
+    return {
+      beforeFiles: [
+        { source: "/", has: wantsMarkdown, destination: "/md" },
+        {
+          source: "/:page(products|about|contact|clients|gallery|terms)",
+          has: wantsMarkdown,
+          destination: "/md/:page",
+        },
+        { source: "/products/:category", has: wantsMarkdown, destination: "/md/products/:category" },
+        {
+          source: "/products/:category/:slug",
+          has: wantsMarkdown,
+          destination: "/md/products/:category/:slug",
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
 };
 
 module.exports = nextConfig;

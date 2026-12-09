@@ -46,4 +46,20 @@ export const businessJsonLd = {
     },
   ],
   areaServed: "IN",
+  // Other places the same business is listed, so search engines and AI
+  // assistants can tell they are all one company. Add more profile URLs here
+  // (Google Business Profile, LinkedIn, Justdial, ...) as they are created.
+  sameAs: ["https://www.indiamart.com/fluidtec-controls/"],
+};
+
+/** schema.org WebSite data for the home page. */
+export const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  name: SITE_NAME,
+  alternateName: "Fluidtec Controls",
+  url: SITE_URL,
+  inLanguage: "en-IN",
+  publisher: { "@id": `${SITE_URL}/#business` },
 };

@@ -19,6 +19,8 @@ import { VariantCard } from "@/components/variant-card";
 import { CtaBand } from "@/components/cta-band";
 import { Reveal } from "@/components/reveal";
 import { getAllVariantParams, getVariant } from "@/lib/products-data";
+import { JsonLd } from "@/components/business-json-ld";
+import { productJsonLd } from "@/lib/structured-data";
 
 type Params = { category: string; slug: string };
 
@@ -55,6 +57,7 @@ export default async function VariantPage({
 
   return (
     <>
+      <JsonLd data={productJsonLd(category, variant)} />
       <section className="relative overflow-hidden border-b bg-muted/40">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-blueprint-grid-light" />
         <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
