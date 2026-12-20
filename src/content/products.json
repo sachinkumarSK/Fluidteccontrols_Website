@@ -450,23 +450,23 @@
           "Rephasing and multi-stage configurations available"
         ],
         "applications": [
-          "Hydraulic presses",
-          "Mobile & off-highway equipment",
-          "Injection & blow moulding machinery",
-          "Heavy fabrication tooling"
+          "Hydraulic Filter presses",
+          "Wastewater & Effluent Treatment (ETP/STP)",
+          "Food, Beverage & Pharma",
+          "Paper, Sugar & Steel"
         ],
         "specs": [
           {
             "label": "Bore diameter",
-            "value": "300 mm"
+            "value": "100 to 400 mm"
           },
           {
             "label": "Rod diameter",
-            "value": "220 mm"
+            "value": "80 to 320 mm"
           },
           {
             "label": "Stroke length",
-            "value": "1,000 mm"
+            "value": "300 to 1500 mm"
           },
           {
             "label": "Rated working pressure",
