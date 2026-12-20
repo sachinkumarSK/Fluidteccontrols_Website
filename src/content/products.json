@@ -398,15 +398,15 @@
         "specs": [
           {
             "label": "Bore diameter",
-            "value": "100 mm – 300 mm"
+            "value": "100 mm – 400 mm"
           },
           {
             "label": "Rod diameter",
-            "value": "63 mm – 250 mm"
+            "value": "63 mm – 300 mm"
           },
           {
             "label": "Stroke length",
-            "value": "Up to 300 mm"
+            "value": "Up to 400 mm"
           },
           {
             "label": "Rated working pressure",
