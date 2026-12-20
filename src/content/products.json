@@ -877,9 +877,9 @@
       },
       {
         "slug": "1100-ton-single-acting-hydraulic-cylinder",
-        "name": "1100 Ton Single acting Hydraulic cylinder",
-        "tagline": "1100 tons of pressing force for heavy deep-draw presses.",
-        "description": "A large single-acting hydraulic cylinder that delivers 1100 tons of force at 280 bar, built as the main cylinder for heavy deep-drawing presses. Oil pressure drives the 750 mm rod through the working stroke, and the press's return cylinders or the ram's own weight bring it back, keeping the main cylinder simple and robust. A heavy front flange transfers the full load into the press frame, the bolted rear end cap lets the cylinder be opened for inspection and maintenance, and a flanged oil port handles the high flow needed for fast approach and pressing. Each cylinder is machined and pressure tested to suit your press frame, stroke and speed.",
+        "name": "Single acting Hydraulic cylinder",
+        "tagline": "1100 Tons of pressing force for heavy deep-draw presses.",
+        "description": "A large single-acting hydraulic cylinder that delivers 1100 tons of force at 280 bar, built as the main cylinder for heavy deep-drawing presses. Oil pressure drives the 700 mm rod through the working stroke, and the press's return cylinders or the ram's own weight bring it back, keeping the main cylinder simple and robust. A heavy front flange transfers the full load into the press frame, the bolted rear end cap lets the cylinder be opened for inspection and maintenance, and a flanged oil port handles the high flow needed for fast approach and pressing. Each cylinder is machined and pressure tested to suit your press frame, stroke and speed.",
         "highlights": [
           "1100 tons of force at 280 bar working pressure",
           "750 mm hard-chrome plated rod for a large, rigid working area",
@@ -898,7 +898,7 @@
         "specs": [
           {
             "label": "Force capacity",
-            "value": "1100 TON at 280 bar"
+            "value": "10 Ton to 1500 Ton"
           },
           {
             "label": "Cylinder action",
@@ -906,7 +906,7 @@
           },
           {
             "label": "Rod diameter",
-            "value": "750 mm"
+            "value": "80 mm to 900 mm"
           },
           {
             "label": "Rated working pressure",
@@ -918,7 +918,7 @@
           },
           {
             "label": "Stroke length",
-            "value": "To suit press"
+            "value": "300 mm to 1500 mm"
           },
           {
             "label": "Return",
