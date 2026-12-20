@@ -518,11 +518,11 @@
         "specs": [
           {
             "label": "Bore diameter",
-            "value": "300 mm"
+            "value": "50 -400 mm"
           },
           {
             "label": "Rod diameter",
-            "value": "220 mm"
+            "value": "30 - 320 mm"
           },
           {
             "label": "Stroke length",
