@@ -2,9 +2,11 @@
 
 import { useEffect, useRef } from "react";
 
+import { YearsEmblem } from "@/components/years-emblem";
+
 const LINES = [
   { letter: "F", phrase: "Formulating Design into Automation" },
-  { letter: "T", phrase: "Trusted Quality for 20 Years" },
+  { letter: "T", phrase: "Trusted Quality for 25 Years" },
   { letter: "C", phrase: "Creativity Meets Functionality" },
 ];
 
@@ -32,6 +34,8 @@ const noise = (seed: number) => {
  *    glide down into a vertical stack.
  * 3. In the same scroll, each letter's phrase materialises from dust, left
  *    to right.
+ *
+ * On wide screens a "25+ YEARS" emblem sits still on the right throughout.
  *
  * Everything is driven by scroll position (no timers), so scrolling back
  * up plays it in reverse. With reduced motion turned on, the section isn't
@@ -152,7 +156,7 @@ export function FtcHero({ before, after }: { before?: React.ReactNode; after: Re
     // Tall section with a pinned panel inside: the extra height is the scroll
     // distance the animation plays over. No overflow-hidden here, or the
     // panel couldn't stick.
-    <section ref={sectionRef} className="relative h-[210svh] bg-brand-navy motion-reduce:h-auto">
+    <section ref={sectionRef} className="relative h-[165svh] bg-brand-navy motion-reduce:h-auto">
       <div
         ref={stickyRef}
         className="sticky top-[calc(4rem+1px)] flex h-[calc(100svh-4rem-1px)] flex-col justify-center overflow-hidden motion-reduce:static motion-reduce:h-auto motion-reduce:min-h-[calc(100svh-4rem-1px)]"
@@ -168,14 +172,14 @@ export function FtcHero({ before, after }: { before?: React.ReactNode; after: Re
 
             <h1 className="relative mt-6">
               <span className="sr-only">
-                FluidTecControls: Formulating Design into Automation. Trusted Quality for 20 Years. Creativity
+                FluidTecControls: Formulating Design into Automation. Trusted Quality for 25 Years. Creativity
                 Meets Functionality.
               </span>
 
               {/* Opening state: the whole name, centred on the stack it becomes. */}
               <span
                 aria-hidden
-                className="ftc-word pointer-events-none absolute top-1/2 left-0 -translate-y-1/2 text-[clamp(2.6rem,11.5vw,6rem)] leading-none font-black whitespace-nowrap"
+                className="ftc-word pointer-events-none absolute top-1/2 left-0 -translate-y-1/2 text-[clamp(1.75rem,9.8vw,6rem)] leading-none font-black whitespace-nowrap"
               >
                 {WORD.map(([cap, rest]) => (
                   <span key={cap}>
@@ -225,6 +229,18 @@ export function FtcHero({ before, after }: { before?: React.ReactNode; after: Re
 
 
             {after}
+          </div>
+
+          {/* Always visible, so it has to clear the opening word: beside it from xl up, below it on lg. */}
+          <div className="pointer-events-none absolute inset-y-0 right-8 hidden w-48 items-end pb-28 lg:flex xl:right-4 xl:w-60 xl:items-center xl:pb-0 2xl:-right-16">
+            <div data-emblem className="relative w-full">
+              {/* Darkens the machines behind the letters so they stand out. */}
+              <div
+                aria-hidden
+                className="absolute -inset-x-1/4 -inset-y-1/2 [background:radial-gradient(closest-side,rgb(5_12_28/0.8)_0%,rgb(5_12_28/0.55)_50%,transparent_100%)]"
+              />
+              <YearsEmblem className="relative w-full [filter:drop-shadow(0_0_22px_rgb(242_40_30/0.35))_drop-shadow(0_4px_2px_rgb(0_0_0/0.35))]" />
+            </div>
           </div>
         </div>
       </div>

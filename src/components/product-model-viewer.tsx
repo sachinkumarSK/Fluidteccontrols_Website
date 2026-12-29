@@ -127,7 +127,7 @@ export function ProductModelViewer({
       {reference && (
         <p className={cn("mt-3 min-h-5 text-sm text-muted-foreground", slide !== "3d" && "invisible")}>
           3D model based on{" "}
-          <Link href={reference.href} className="font-medium text-primary hover:underline">
+          <Link href={reference.href} className="font-medium text-primary-text hover:underline">
             {reference.name}
           </Link>
         </p>

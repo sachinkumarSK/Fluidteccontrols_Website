@@ -1,7 +1,7 @@
 import { Award, Clock3, Gauge, Wrench } from "lucide-react";
 
 const stats = [
-  { icon: Wrench, value: "20+", label: "Years engineering hydraulics" },
+  { icon: Wrench, value: "25+", label: "Years engineering hydraulics" },
   { icon: Award, value: "1,200+", label: "Machines commissioned" },
   { icon: Gauge, value: "350 bar", label: "Max system pressure built" },
   { icon: Clock3, value: "48 hr", label: "Typical quote turnaround" },

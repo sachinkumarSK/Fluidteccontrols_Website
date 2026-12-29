@@ -6,6 +6,10 @@
 export const SITE_URL = "https://fluidteccontrols.com";
 export const SITE_NAME = "Fluidteccontrols";
 
+/** What tapping the main phone number or the email address opens. */
+export const PHONE_HREF = "tel:+919841727799";
+export const EMAIL_HREF = "mailto:fluidteccontrols@gmail.com";
+
 /**
  * schema.org LocalBusiness data for Google (address, phone, hours, map pin).
  * Keep it in step with the contact page, the footer and contact-map.tsx.

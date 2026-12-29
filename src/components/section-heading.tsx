@@ -29,7 +29,7 @@ export function SectionHeading({
         <span
           className={cn(
             "mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em]",
-            tone === "dark" ? "text-brand-accent" : "text-primary",
+            tone === "dark" ? "text-brand-accent" : "text-primary-text",
           )}
         >
           <span

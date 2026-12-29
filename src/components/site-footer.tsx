@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { LogoMark } from "@/components/logo-mark";
 import { productCategories } from "@/lib/products-data";
+import { EMAIL_HREF, PHONE_HREF } from "@/lib/site";
 
 export function SiteFooter() {
   return (
@@ -73,11 +74,15 @@ export function SiteFooter() {
             </li>
             <li className="flex items-center gap-2.5 text-sm text-brand-navy-muted">
               <Phone className="size-4 shrink-0 text-brand-accent" />
-              +91 9841727799
+              <a href={PHONE_HREF} className="transition-colors hover:text-brand-accent max-lg:py-2">
+                +91 9841727799
+              </a>
             </li>
             <li className="flex items-center gap-2.5 text-sm text-brand-navy-muted">
               <Mail className="size-4 shrink-0 text-brand-accent" />
-              fluidteccontrols@gmail.com
+              <a href={EMAIL_HREF} className="transition-colors hover:text-brand-accent max-lg:py-2">
+                fluidteccontrols@gmail.com
+              </a>
             </li>
           </ul>
         </div>

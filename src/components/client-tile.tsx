@@ -23,7 +23,7 @@ export function ClientTile({ client, className }: { client: Client; className?: 
         ) : (
           <span
             aria-hidden
-            className="flex size-14 items-center justify-center rounded-full bg-primary/10 text-lg font-semibold tracking-wide text-primary"
+            className="flex size-14 items-center justify-center rounded-full bg-primary/10 text-lg font-semibold tracking-wide text-primary-text"
           >
             {clientInitials(client.name)}
           </span>

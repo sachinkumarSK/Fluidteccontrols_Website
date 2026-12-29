@@ -15,6 +15,8 @@ type SmartImageProps = {
   tone?: "light" | "dark";
   priority?: boolean;
   sizes?: string;
+  /** Slim photo on phones: change photo by swiping, without arrows over it. */
+  compact?: boolean;
 };
 
 /**
@@ -31,6 +33,7 @@ export function SmartImage({
   tone = "light",
   priority,
   sizes = "(min-width: 1024px) 50vw, 100vw",
+  compact,
 }: SmartImageProps) {
   const images = resolveImageGallery(src);
 
@@ -49,7 +52,7 @@ export function SmartImage({
       )}
     >
       {images.length > 1 ? (
-        <ImageSlideshow images={images} alt={alt} priority={priority} sizes={sizes} />
+        <ImageSlideshow images={images} alt={alt} priority={priority} sizes={sizes} compact={compact} />
       ) : (
         <Image
           src={images[0]}

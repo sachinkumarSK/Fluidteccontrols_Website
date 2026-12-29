@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { PlayCircle, Video as VideoIcon } from "lucide-react";
+import { Play, Video as VideoIcon } from "lucide-react";
 
 import {
   Dialog,
@@ -40,8 +40,10 @@ export function VideoGallery({ videos }: { videos: GalleryVideo[] }) {
                   <VideoIcon className="size-9 text-muted-foreground/50" strokeWidth={1.25} />
                 </div>
               )}
-              <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                <PlayCircle className="size-12 text-white drop-shadow-md" strokeWidth={1.25} />
+              <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/10 transition-colors duration-300 group-hover:bg-black/30">
+                <span className="flex size-14 items-center justify-center rounded-full bg-black/55 text-white shadow-lg ring-1 ring-white/40 backdrop-blur-sm transition-all duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground">
+                  <Play className="ml-0.5 size-6 fill-current" strokeWidth={1.5} />
+                </span>
               </div>
             </div>
             <div className="flex flex-1 flex-col gap-1.5 p-5">

@@ -114,7 +114,7 @@ export default function AboutPage() {
             {milestones.map((milestone, i) => (
               <Reveal key={milestone.title} delay={i * 80} className="relative">
                 <span className="absolute -left-9.25 top-1 size-2.5 rounded-full bg-primary ring-4 ring-muted/30" />
-                <span className="text-xs font-semibold uppercase tracking-wide text-primary">
+                <span className="text-xs font-semibold uppercase tracking-wide text-primary-text">
                   {milestone.year}
                 </span>
                 <h3 className="mt-1 text-base font-semibold text-foreground">

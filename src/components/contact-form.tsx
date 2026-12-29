@@ -8,19 +8,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { productCategories } from "@/lib/products-data";
+import { OTHER_PRODUCT, ProductInterestField } from "@/components/product-interest-field";
+import { resolveProductChoice } from "@/lib/quote-link";
 import { sendContactEnquiry } from "@/app/actions";
 
 export function ContactForm() {
   const [submitting, setSubmitting] = React.useState(false);
-  const [productInterest, setProductInterest] = React.useState("");
+  // null until the visitor touches the field; until then it follows the ?product= link.
+  const [productChoice, setProductChoice] = React.useState<string | null>(null);
   const startedAtRef = React.useRef<number | null>(null);
 
   React.useEffect(() => {
@@ -33,9 +28,9 @@ export function ContactForm() {
     const data = new FormData(form);
     setSubmitting(true);
 
+    const product = productChoice ?? new URLSearchParams(window.location.search).get("product");
     const productLabel =
-      productCategories.find((c) => c.slug === productInterest)?.name ??
-      (productInterest === "other" ? "Other / Not sure" : "");
+      product === OTHER_PRODUCT.value ? OTHER_PRODUCT.label : (resolveProductChoice(product)?.label ?? "");
 
     const result = await sendContactEnquiry({
       name: String(data.get("name") || ""),
@@ -55,7 +50,7 @@ export function ContactForm() {
         description: "Our engineering team will get back to you within 48 hours.",
       });
       form.reset();
-      setProductInterest("");
+      setProductChoice("");
     } else {
       toast.error("Couldn't send your enquiry", {
         description: result.error,
@@ -66,7 +61,7 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5"
+      className="flex flex-1 flex-col gap-5"
       // WebMCP: lets an AI agent in the browser fill this form for the
       // visitor. The visitor still reviews it and presses Send themselves.
       toolname="send_enquiry"
@@ -124,39 +119,23 @@ export function ContactForm() {
         </div>
       </div>
 
-      <div className="space-y-1.5">
-        <Label htmlFor="product">Product of interest</Label>
-        <Select
-          value={productInterest}
-          onValueChange={(value) => setProductInterest(value ?? "")}
-        >
-          <SelectTrigger id="product" className="w-full">
-            <SelectValue placeholder="Select a product line" />
-          </SelectTrigger>
-          <SelectContent>
-            {productCategories.map((category) => (
-              <SelectItem key={category.slug} value={category.slug}>
-                {category.name}
-              </SelectItem>
-            ))}
-            <SelectItem value="other">Other / Not sure</SelectItem>
-          </SelectContent>
-        </Select>
-      </div>
+      <ProductInterestField choice={productChoice} onChoice={setProductChoice} />
 
-      <div className="space-y-1.5">
+      {/* Grows to fill the card, so there's no empty space beside the map and address. */}
+      <div className="flex flex-1 flex-col gap-1.5">
         <Label htmlFor="message">Requirement details</Label>
         <Textarea
           id="message"
           name="message"
           rows={5}
+          className="min-h-36 flex-1"
           placeholder="Tell us about the load, pressure, cycle time, or attach a drawing reference — the more detail, the faster we can quote."
           required
           toolparamdescription="The requirement: product needed, load or force, pressure, stroke, cycle time, quantity and any drawing reference"
         />
       </div>
 
-      <Button type="submit" size="lg" disabled={submitting} className="w-full gap-2 sm:w-auto">
+      <Button type="submit" size="lg" disabled={submitting} className="w-full gap-2 sm:w-auto sm:self-start">
         {submitting ? (
           <Loader2 className="size-4 animate-spin" />
         ) : (

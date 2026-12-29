@@ -15,6 +15,7 @@ import {
 import { SectionHeading } from "@/components/section-heading";
 import { SmartImage } from "@/components/smart-image";
 import { VariantCard } from "@/components/variant-card";
+import { VariantFilter } from "@/components/variant-filter";
 import { CtaBand } from "@/components/cta-band";
 import { Reveal } from "@/components/reveal";
 import { ProductModelViewer } from "@/components/product-model-viewer";
@@ -22,9 +23,13 @@ import { resolveImage } from "@/lib/image-source";
 import { CATEGORY_MODELS } from "@/lib/product-models";
 import { getCategory, productCategories } from "@/lib/products-data";
 import { JsonLd } from "@/components/business-json-ld";
+import { quoteHref } from "@/lib/quote-link";
 import { categoryJsonLd } from "@/lib/structured-data";
 
 type Params = { category: string };
+
+// Short lists are quick to scan, so they don't get a search box.
+const MIN_VARIANTS_FOR_FILTER = 6;
 
 export function generateStaticParams() {
   return productCategories.map((category) => ({ category: category.slug }));
@@ -165,17 +170,37 @@ export default async function CategoryPage({
             title={`${category.name} we manufacture`}
             description="Each variant is available across the bore, tonnage or capacity range shown — open a variant for the full specification sheet."
           />
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            {category.variants.map((variant, i) => (
-              <Reveal key={variant.slug} delay={i * 60}>
-                <VariantCard categorySlug={category.slug} variant={variant} />
-              </Reveal>
-            ))}
-          </div>
+          {category.variants.length >= MIN_VARIANTS_FOR_FILTER ? (
+            <VariantFilter
+              label={`Search ${category.name.toLowerCase()}`}
+              items={category.variants.map((variant) => ({
+                key: variant.slug,
+                searchText: [
+                  variant.name,
+                  variant.tagline,
+                  ...variant.applications,
+                  ...variant.specs.map((spec) => `${spec.label} ${spec.value}`),
+                ].join(" "),
+                card: (
+                  <Reveal>
+                    <VariantCard categorySlug={category.slug} variant={variant} />
+                  </Reveal>
+                ),
+              }))}
+            />
+          ) : (
+            <div className="mt-10 grid gap-4 sm:gap-6 lg:grid-cols-2">
+              {category.variants.map((variant, i) => (
+                <Reveal key={variant.slug} delay={i * 60}>
+                  <VariantCard categorySlug={category.slug} variant={variant} />
+                </Reveal>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
-      <CtaBand />
+      <CtaBand quoteHref={quoteHref(category.slug)} />
     </>
   );
 }

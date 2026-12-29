@@ -171,46 +171,6 @@ export default function Home() {
         }
       />
 
-      {/* Full-screen scroll showcases — one per machine type, alternating sides.
-          None gets `priority`: the hero sits above them, so all start below the fold. */}
-      {showcases.map((showcase, i) => (
-        <ProductScrollShowcase
-          key={showcase.key}
-          imageSrc={showcase.imageSrc}
-          imageAlt={showcase.imageAlt}
-          eyebrow={showcase.eyebrow}
-          title={showcase.title}
-          description={showcase.description}
-          specs={showcase.specs}
-          href={showcase.href}
-          direction={showcase.direction}
-          ctaLabel="View full specifications"
-          className={i > 0 ? "border-t" : undefined}
-        />
-      ))}
-
-      <StatsStrip />
-
-      {/* Clients */}
-      <section className="border-b py-14">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Our clients"
-            title="Trusted by leading manufacturers"
-          />
-          <Link
-            href="/clients"
-            className="group inline-flex items-center gap-1.5 text-sm font-medium text-primary"
-          >
-            View all clients
-            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-        </div>
-        <div className="mt-8">
-          <ClientMarquee clients={clientsWithLogos().length >= 8 ? clientsWithLogos() : clients.slice(0, 16)} />
-        </div>
-      </section>
-
       {/* Product categories */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <SectionHeading
@@ -218,7 +178,7 @@ export default function Home() {
           title="Six product lines, one engineering team"
           description="From a single cylinder to a fully automated press line, every product is engineered against your drawing and duty cycle."
         />
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {productCategories.map((category, i) => (
             <Reveal key={category.slug} delay={i * 60}>
               <CategoryCard
@@ -244,6 +204,46 @@ export default function Home() {
               </span>
             </Link>
           </Reveal>
+        </div>
+      </section>
+
+      {/* Full-screen scroll showcases — one per machine type, alternating sides.
+          None gets `priority`: the hero sits above them, so all start below the fold. */}
+      {showcases.map((showcase) => (
+        <ProductScrollShowcase
+          key={showcase.key}
+          imageSrc={showcase.imageSrc}
+          imageAlt={showcase.imageAlt}
+          eyebrow={showcase.eyebrow}
+          title={showcase.title}
+          description={showcase.description}
+          specs={showcase.specs}
+          href={showcase.href}
+          direction={showcase.direction}
+          ctaLabel="View full specifications"
+          className="border-t"
+        />
+      ))}
+
+      <StatsStrip />
+
+      {/* Clients */}
+      <section className="py-14">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="Our clients"
+            title="Trusted by leading manufacturers"
+          />
+          <Link
+            href="/clients"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium text-primary-text"
+          >
+            View all clients
+            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+        </div>
+        <div className="mt-8">
+          <ClientMarquee clients={clientsWithLogos().length >= 8 ? clientsWithLogos() : clients.slice(0, 16)} />
         </div>
       </section>
 
@@ -298,7 +298,7 @@ export default function Home() {
           />
           {process.map((item, i) => (
             <Reveal key={item.step} delay={i * 100} className="relative pl-14 sm:pl-0 sm:text-center">
-              <span className="relative z-10 flex size-10 items-center justify-center rounded-full border-4 border-background bg-primary/10 text-sm font-semibold text-primary sm:mx-auto sm:mb-4">
+              <span className="relative z-10 flex size-10 items-center justify-center rounded-full border-4 border-background bg-primary/10 text-sm font-semibold text-primary-text sm:mx-auto sm:mb-4">
                 {item.step}
               </span>
               <h3 className="text-base font-semibold text-foreground">
@@ -327,7 +327,7 @@ export default function Home() {
               <Badge
                 key={industry}
                 variant="secondary"
-                className="px-4 py-2 text-sm font-normal transition-colors hover:bg-primary/10 hover:text-primary"
+                className="px-4 py-2 text-sm font-normal transition-colors hover:bg-primary/10 hover:text-primary-text"
               >
                 {industry}
               </Badge>

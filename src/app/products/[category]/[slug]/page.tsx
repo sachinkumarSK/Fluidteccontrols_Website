@@ -20,6 +20,7 @@ import { CtaBand } from "@/components/cta-band";
 import { Reveal } from "@/components/reveal";
 import { getAllVariantParams, getVariant } from "@/lib/products-data";
 import { JsonLd } from "@/components/business-json-ld";
+import { quoteHref } from "@/lib/quote-link";
 import { productJsonLd } from "@/lib/structured-data";
 
 type Params = { category: string; slug: string };
@@ -89,7 +90,7 @@ export default async function VariantPage({
                 {variant.description}
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                <Button size="lg" nativeButton={false} render={<Link href="/contact" />} className="gap-2">
+                <Button size="lg" nativeButton={false} render={<Link href={quoteHref(category.slug, variant.slug)} />} className="gap-2">
                   Request a Quote
                   <ArrowRight className="size-4" />
                 </Button>
@@ -162,7 +163,7 @@ export default async function VariantPage({
               eyebrow={category.shortName}
               title={`More ${category.name.toLowerCase()}`}
             />
-            <div className="mt-10 grid gap-6 lg:grid-cols-2">
+            <div className="mt-10 grid gap-4 sm:gap-6 lg:grid-cols-2">
               {otherVariants.map((v, i) => (
                 <Reveal key={v.slug} delay={i * 60}>
                   <VariantCard categorySlug={category.slug} variant={v} />
@@ -173,7 +174,7 @@ export default async function VariantPage({
         </section>
       )}
 
-      <CtaBand />
+      <CtaBand quoteHref={quoteHref(category.slug, variant.slug)} />
     </>
   );
 }

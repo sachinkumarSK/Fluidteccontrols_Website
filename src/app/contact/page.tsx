@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 
@@ -5,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { BusinessJsonLd } from "@/components/business-json-ld";
 import { ContactForm } from "@/components/contact-form";
 import { ContactMap } from "@/components/contact-map";
+import { EMAIL_HREF, PHONE_HREF } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -13,7 +15,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-const contactDetails = [
+type ContactLink = { text: string; href: string };
+
+// A line is plain text, or one or more tappable numbers/addresses.
+const contactDetails: {
+  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
+  title: string;
+  lines: (string | ContactLink[])[];
+}[] = [
   {
     icon: MapPin,
     title: "Factory & Head Office",
@@ -23,13 +32,22 @@ const contactDetails = [
   {
     icon: Phone,
     title: "Phone",
-    lines: ["+91 9841727799 / 7397733347", "+044 – 26250854 / 48553352"],
+    lines: [
+      [
+        { text: "+91 9841727799", href: PHONE_HREF },
+        { text: "7397733347", href: "tel:+917397733347" },
+      ],
+      [
+        { text: "+044 – 26250854", href: "tel:+914426250854" },
+        { text: "48553352", href: "tel:+914448553352" },
+      ],
+    ],
 
   },
   {
     icon: Mail,
     title: "Email",
-    lines: ["fluidteccontrols@gmail.com"],
+    lines: [[{ text: "fluidteccontrols@gmail.com", href: EMAIL_HREF }]],
   },
   {
     icon: Clock,
@@ -55,11 +73,11 @@ export default function ContactPage() {
       </div>
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[1.1fr_1fr]">
-        <div className="rounded-2xl border bg-card p-6 shadow-sm sm:p-8">
+        <div className="flex min-w-0 flex-col rounded-2xl border bg-card p-6 shadow-sm sm:p-8">
           <ContactForm />
         </div>
 
-        <div className="space-y-8">
+        <div className="min-w-0 space-y-8">
           <ContactMap />
           <div className="grid gap-6 sm:grid-cols-2">
             {contactDetails.map((detail) => (
@@ -72,8 +90,23 @@ export default function ContactPage() {
                 </h3>
                 <div className="mt-1 space-y-0.5">
                   {detail.lines.map((line) => (
-                    <p key={line} className="text-sm text-muted-foreground">
-                      {line}
+                    <p
+                      key={typeof line === "string" ? line : line[0].href}
+                      className="text-sm text-muted-foreground"
+                    >
+                      {typeof line === "string"
+                        ? line
+                        : line.map((link, i) => (
+                            <Fragment key={link.href}>
+                              {i > 0 && " / "}
+                              <a
+                                href={link.href}
+                                className="inline-block whitespace-nowrap transition-colors hover:text-primary-text max-lg:py-2"
+                              >
+                                {link.text}
+                              </a>
+                            </Fragment>
+                          ))}
                     </p>
                   ))}
                 </div>

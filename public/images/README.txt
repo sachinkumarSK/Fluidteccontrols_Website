@@ -25,8 +25,8 @@ FILE NAME RULES
 
 WANT MORE THAN ONE PHOTO IN THE SAME SPOT? (slideshow)
 ---------------------------------------------------------
-Any slot can hold extra photos that automatically play as a slideshow
-in that exact same spot, crossfading to the next one every 10 seconds.
+Any slot can hold extra photos in that exact same spot. Visitors change
+photo with the arrows or by swiping; nothing moves on its own.
 No new folders, no code changes — just drop extra files right next to
 the original one, adding "-2", "-3", "-4"... before the extension:
 

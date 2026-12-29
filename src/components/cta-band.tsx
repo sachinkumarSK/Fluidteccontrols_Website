@@ -1,13 +1,17 @@
 import Link from "next/link";
 import { ArrowRight, Phone, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { PHONE_HREF } from "@/lib/site";
 
 export function CtaBand({
   title = "Have a spec sheet or a problem to solve?",
   description = "Send us your drawing, duty cycle or a description of the process — our engineering team will get back with a configuration and a quote.",
+  quoteHref = "/contact",
 }: {
   title?: string;
   description?: string;
+  /** Where "Request a Quote" goes; product pages pass a link that pre-selects the product. */
+  quoteHref?: string;
 }) {
   return (
     <section className="relative overflow-hidden bg-brand-navy py-16 sm:py-20">
@@ -31,7 +35,7 @@ export function CtaBand({
           <Button
             size="lg"
             nativeButton={false}
-            render={<Link href="/contact" />}
+            render={<Link href={quoteHref} />}
             className="gap-2"
           >
             Request a Quote
@@ -41,7 +45,7 @@ export function CtaBand({
             size="lg"
             variant="outline"
             nativeButton={false}
-            render={<a href="tel:+91 9841727799" />}
+            render={<a href={PHONE_HREF} />}
             className="gap-2 border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white"
           >
             <Phone className="size-4" />
